@@ -299,3 +299,40 @@ test("the winning computer token drops after the player's token and before the w
     await page.emulateMedia({ reducedMotion: "reduce" });
   }
 });
+
+test("a forced desktop viewport on a phone fills the screen without moving the controls", async () => {
+  // Given a narrow touch screen whose browser lays the page out at desktop width.
+  const phone = await browser.newPage({
+    viewport: { width: 393, height: 850 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  try {
+    await phone.route("**/sunset.html", async route => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace("width=device-width, initial-scale=1.0", "width=980");
+      await route.fulfill({ response, body });
+    });
+
+    // When the desktop layout opens.
+    await phone.goto(baseURL + "sunset.html");
+    await phone.locator(".cell").last().waitFor();
+
+    // Then the board occupies most of the visible width, below the game controls.
+    const { widthRatio, boardTop, controlsBottom, desktopWidth } = await phone.evaluate(() => {
+      const board = document.querySelector("#board")!.getBoundingClientRect();
+      const controls = document.querySelector(".controls")!.getBoundingClientRect();
+      return {
+        widthRatio: board.width / innerWidth,
+        boardTop: board.top,
+        controlsBottom: controls.bottom,
+        desktopWidth: innerWidth,
+      };
+    });
+    assert.equal(desktopWidth, 980);
+    assert(widthRatio >= 0.85, `Board fills only ${Math.round(widthRatio * 100)}% of the screen`);
+    assert(boardTop >= controlsBottom);
+  } finally {
+    await phone.close();
+  }
+});

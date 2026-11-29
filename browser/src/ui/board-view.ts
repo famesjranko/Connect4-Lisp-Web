@@ -65,8 +65,8 @@ export class BoardView {
       cell.classList.add(piece === game.humanPiece ? "player" : "ai");
       if (game.status.kind === "resigned") continue;
 
-      const row = index % HEIGHT;
-      cell.style.setProperty("--drop-distance", `${-(HEIGHT - row) * 58}px`);
+      const dropDistance = this.board.getBoundingClientRect().top - cell.getBoundingClientRect().bottom;
+      cell.style.setProperty("--drop-distance", `${dropDistance}px`);
       cell.classList.add("dropping");
       dropped.push(cell);
     }

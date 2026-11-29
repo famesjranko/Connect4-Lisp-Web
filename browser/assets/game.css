@@ -3,6 +3,44 @@ body {
   overflow-y: auto;
 }
 
+.container {
+  max-inline-size: clamp(460px, 70vh, 680px);
+}
+
+.board,
+.columns {
+  inline-size: 100%;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.board .cell {
+  inline-size: auto;
+  block-size: auto;
+  min-inline-size: 0;
+  aspect-ratio: 1;
+}
+
+/* Requesting a desktop site on a phone can expose a wide layout viewport.
+   Keep the desktop control order but use more of that width on touch screens. */
+@media (min-width: 601px) and (max-width: 1100px) and (hover: none) and (pointer: coarse) {
+  html {
+    font-size: clamp(16px, 3vw, 28px);
+  }
+
+  body {
+    align-items: flex-start;
+    padding-block-start: 2.5rem;
+  }
+
+  .container {
+    max-inline-size: clamp(460px, 80vh, 920px);
+  }
+
+  #settings-row {
+    flex-wrap: wrap;
+  }
+}
+
 #retry-search[hidden] {
   display: none;
 }
