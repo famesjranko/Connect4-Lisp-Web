@@ -1,0 +1,85 @@
+name: Browser game
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-pages-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CONNECT4_NODE_VERSION: "22.23.3"
+
+jobs:
+  check:
+    name: Check browser game
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.CONNECT4_NODE_VERSION }}
+          package-manager-cache: false
+      - run: npm --prefix browser ci
+      - run: npm --prefix browser exec -- playwright install --with-deps chromium
+      - run: npm --prefix browser run check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-pages
+          path: dist/browser/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    name: Deploy to Cloudflare Pages
+    needs: check
+    if: >-
+      (github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+      url: ${{ steps.pages.outputs.url }}
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.CONNECT4_NODE_VERSION }}
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: browser-pages
+          path: site
+      - name: Upload the checked build
+        id: pages
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CONNECT4_PR_NUMBER: ${{ github.event.pull_request.number }}
+          CONNECT4_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set the CLOUDFLARE_ACCOUNT_ID repository secret}"
+          : "${CLOUDFLARE_API_TOKEN:?Set the CLOUDFLARE_API_TOKEN repository secret}"
+          branch=main
+          url=https://connect4-lisp-web.pages.dev
+          if [[ -n "$CONNECT4_PR_NUMBER" ]]; then
+            branch="pr-$CONNECT4_PR_NUMBER"
+            url="https://$branch.connect4-lisp-web.pages.dev"
+          fi
+          npx --yes wrangler@4.169.0 pages deploy site \
+            --project-name=connect4-lisp-web --branch="$branch" \
+            --commit-hash="$CONNECT4_SHA" --commit-dirty=false
+          printf 'url=%s\n' "$url" >> "$GITHUB_OUTPUT"
+          printf '[Open Connect Four](%s)\n' "$url" >> "$GITHUB_STEP_SUMMARY"

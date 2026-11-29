@@ -51,6 +51,9 @@ and invalidates the current request.
 
 ## Checks
 
+Run `npm --prefix browser run check` after installing Chromium to run the same
+browser and CPU checks as GitHub Actions.
+
 ```sh
 npm --prefix browser test
 npm --prefix browser exec -- playwright install chromium
