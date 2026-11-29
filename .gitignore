@@ -15,3 +15,7 @@
 *.sx32fsl
 *.wx64fsl
 *.wx32fsl
+
+/browser/node_modules/
+/dist/browser/
+/browser/.test-build/
