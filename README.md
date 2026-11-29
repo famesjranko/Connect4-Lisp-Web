@@ -62,6 +62,7 @@ depth to 4 and caps it at 8. To change the port, AI settings, Redis
 connection, or game limits, see the settings in the
 [Compose file](docker-compose.yml), [server](web-server.lisp), and
 [Redis adapter](src/redis.lisp).
+[Server configuration and API reference](docs/lisp-web-server.md)
 
 | Route | Purpose |
 | --- | --- |
