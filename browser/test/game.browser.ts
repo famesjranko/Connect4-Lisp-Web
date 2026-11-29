@@ -62,7 +62,7 @@ async function openGame(): Promise<void> {
 }
 
 const games = [
-  { outcome: "You win!", humanMoves: "46321", pieces: 9 },
+  { outcome: "You win!", humanMoves: "41434567", pieces: 15 },
   { outcome: "Draw", humanMoves: "541425625754261131377", pieces: 42 },
 ];
 
@@ -88,6 +88,28 @@ for (const { outcome, humanMoves, pieces } of games) {
     assert.deepEqual(requests.filter(path => !path.startsWith(prefix) && path !== "/favicon.ico"), []);
   });
 }
+
+test("an untimed game blocks the player's immediate win and reports the block", async () => {
+  // Given a depth-one game with the time limit off and Debug open.
+  await openGame();
+  await page.locator("#depth").selectOption("1");
+  await page.locator("#search-time-limit").uncheck();
+  await page.locator("#debug-mode").check();
+  await page.locator("#new-game").click();
+
+  // When the player threatens to win on the bottom row in column one.
+  for (const key of "4632") {
+    await waitForStatus("Your turn");
+    await page.keyboard.press(key);
+  }
+  await waitForStatus("Your turn");
+
+  // Then the AI occupies column one and Debug shows an immediate block.
+  assert(await page.locator("#board .cell").nth(35).evaluate(cell => cell.classList.contains("ai")));
+  assert.equal(await page.locator("#dbg-chose").textContent(), "Column 1");
+  assert.equal(await page.locator("#dbg-reason").textContent(), "Immediate block");
+  assert.equal(await page.locator("#dbg-depth").textContent(), "—");
+});
 
 test("Tab, Right Arrow, and Enter select and play the same column", async () => {
   // Given a new human-first game with focus on the board.
@@ -302,12 +324,12 @@ test("Terminal shows long score bounds without truncating them on a phone", asyn
   await page.locator("#mobile-debug-toggle").click();
   await page.locator("#new-game").click();
 
-  // When the player drops three pieces in column three.
-  for (let turn = 0; turn < 3; turn++) {
+  // When the player reaches a position with a forced loss in one of the searched branches.
+  for (const key of "317544") {
     await waitForStatus("Your turn");
-    await page.keyboard.press("3");
+    await page.keyboard.press(key);
   }
-  await page.waitForFunction(() => document.querySelector("#status-text")?.textContent !== "AI thinking...");
+  await waitForStatus("Your turn");
 
   // Then the terminal-score bounds and the other column scores fit their cells.
   const scores = page.locator("#dbg-scores .score");
@@ -316,12 +338,13 @@ test("Terminal shows long score bounds without truncating them on a phone", asyn
 });
 
 test("the winning computer token drops after the player's token and before the win is shown", async () => {
-  // Given a game one turn away from a computer win.
+  // Given an untimed game one turn away from a computer win.
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   try {
     await openGame();
     await page.locator("#depth").selectOption("1");
+    await page.locator("#search-time-limit").uncheck();
     await page.locator("#new-game").click();
     for (const key of "4255") {
       await waitForStatus("Your turn");
@@ -358,6 +381,7 @@ test("the winning computer token drops after the player's token and before the w
     assert.equal(await page.locator(".cell.winning").count(), 4);
     assert.equal(await page.locator("#new-game").innerText(), "New Game");
     assert.equal(await page.locator("#new-game").isEnabled(), true);
+    assert.equal(await page.locator("#dbg-reason").textContent(), "Instant win");
   } finally {
     await page.emulateMedia({ reducedMotion: "reduce" });
   }

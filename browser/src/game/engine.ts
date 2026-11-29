@@ -1,4 +1,4 @@
-import { winningColumns, type ColumnScore, type SearchDiagnostics } from "./search-diagnostics.js";
+import { WIN_SCORE, winningColumns, type ColumnScore, type SearchDiagnostics } from "./search-diagnostics.js";
 import {
   CAPACITY, HEIGHT, LINES, MOVE_ORDER, canDrop, drop, opposite, replay, undoDrop,
   type Board, type Column, type Piece, type Player, type Position,
@@ -19,10 +19,10 @@ interface SearchMetrics {
 
 export type TimedResult = SearchMetrics & (
   | { readonly reason: "depth-limit" | "deadline"; readonly score: number; readonly completedDepth: number }
-  | { readonly reason: "fallback"; readonly score: null; readonly completedDepth: null }
+  | { readonly reason: "immediate-win"; readonly score: typeof WIN_SCORE; readonly completedDepth: null }
+  | { readonly reason: "immediate-block" | "fallback"; readonly score: null; readonly completedDepth: null }
 );
 
-const WIN_SCORE = 50_000;
 const DEFENSIVE_WEIGHT = Math.fround(1.91000008);
 
 const DEFAULT_VALUES = [
@@ -184,6 +184,32 @@ export function searchWithinBudget(
     throw new RangeError("Cannot search for a move in a finished game");
   }
 
+  const instantWins = winningColumns(position.board, position.turn);
+  const winningColumn = instantWins[0];
+  if (winningColumn !== undefined) {
+    const columns = MOVE_ORDER.map((column): ColumnScore => {
+      if (instantWins.includes(column)) return { column, kind: "exact", score: WIN_SCORE };
+      return { column, kind: canDrop(position.board, column) ? "unsearched" : "full" };
+    });
+    return {
+      reason: "immediate-win", column: winningColumn, score: WIN_SCORE, completedDepth: null,
+      evaluations: 0, elapsedMs: now() - start, diagnostics: { columns, instantWins, threats: [] },
+    };
+  }
+
+  const unsearchedColumns = (): ColumnScore[] => MOVE_ORDER.map(column => ({
+    column, kind: canDrop(position.board, column) ? "unsearched" : "full",
+  }));
+  const threats = winningColumns(position.board, opposite(position.turn));
+  const blockingColumn = threats[0];
+  if (blockingColumn !== undefined) {
+    return {
+      reason: "immediate-block", column: blockingColumn, score: null, completedDepth: null,
+      evaluations: 0, elapsedMs: now() - start,
+      diagnostics: { columns: unsearchedColumns(), instantWins, threats },
+    };
+  }
+
   const deadline = budgetMs === null ? null : start + budgetMs;
   const traversal: Traversal = { evaluations: 0 };
   let visits = 0;
@@ -194,8 +220,6 @@ export function searchWithinBudget(
       if (++visits % 32 === 0) checkTime();
     };
   }
-  const instantWins = winningColumns(position.board, position.turn);
-  const threats = instantWins.length === 0 ? winningColumns(position.board, opposite(position.turn)) : [];
   let completed: { column: Column; score: number; completedDepth: number; columns: ColumnScore[] } | undefined;
   const cap = Math.min(maxDepth, position.emptyCells);
   try {
@@ -218,11 +242,8 @@ export function searchWithinBudget(
     const reason = result.completedDepth === cap ? "depth-limit" : "deadline";
     return { ...result, ...metrics, diagnostics: { columns, instantWins, threats }, reason };
   }
-  const columns: ColumnScore[] = MOVE_ORDER.map(column => ({
-    column, kind: canDrop(position.board, column) ? "unsearched" : "full",
-  }));
   return {
     column: fallback, score: null, completedDepth: null, ...metrics,
-    diagnostics: { columns, instantWins, threats }, reason: "fallback",
+    diagnostics: { columns: unsearchedColumns(), instantWins, threats }, reason: "fallback",
   };
 }

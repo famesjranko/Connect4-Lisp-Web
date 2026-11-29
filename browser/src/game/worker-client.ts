@@ -48,7 +48,9 @@ export class WorkerSearchClient implements SearchClient {
           const depth = reply.result.completedDepth;
           const depthCap = Math.min(request.maxDepth, CAPACITY - request.moves.length);
           if (depth !== null && depth > depthCap) throw new Error("Computer exceeded the depth cap");
-          if (request.budgetMs === null && (reply.result.reason !== "depth-limit" || depth !== depthCap)) {
+          if (request.budgetMs === null && reply.result.reason !== "immediate-win" &&
+              reply.result.reason !== "immediate-block" &&
+              (reply.result.reason !== "depth-limit" || depth !== depthCap)) {
             throw new Error("Computer search stopped before the selected depth");
           }
 

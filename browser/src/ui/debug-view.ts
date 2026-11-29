@@ -1,5 +1,5 @@
 import type { SearchStats } from "../game/controller.js";
-import type { ColumnScore } from "../game/search-diagnostics.js";
+import { WIN_SCORE, type ColumnScore } from "../game/search-diagnostics.js";
 import type { Column } from "../game/rules.js";
 
 function columnsLabel(columns: readonly Column[]): string {
@@ -14,8 +14,8 @@ function scoreLabel(row: ColumnScore): string {
     const bound = Math.abs(row.score) >= 10_000 ? `${Math.ceil(row.score / 1_000)}k` : Math.ceil(row.score);
     return `≤${bound}`;
   }
-  if (row.score === 50_000) return "WIN";
-  if (row.score === -50_000) return "LOSS";
+  if (row.score === WIN_SCORE) return "WIN";
+  if (row.score === -WIN_SCORE) return "LOSS";
   return Number.isInteger(row.score) ? String(row.score) : row.score.toFixed(1);
 }
 
@@ -68,6 +68,8 @@ export class DebugView {
 
 function completionLabel(reason: SearchStats["reason"]): string {
   switch (reason) {
+    case "immediate-win": return "Instant win";
+    case "immediate-block": return "Immediate block";
     case "depth-limit": return "Depth limit";
     case "deadline": return "Time limit";
     case "fallback": return "Legal move · no depth completed";

@@ -26,6 +26,8 @@ the fallback has no search score.
 The depth selector defaults to 10 and can be set as high as 11. Time limit is on by default and gives
 each AI move up to 3 seconds to search. Turn it off before starting a game
 to search to the selected depth, or to the end when fewer moves remain.
+The AI takes an immediate win or blocks an immediate threat before searching.
+Debug reports these moves without a completed search depth.
 New Game and Resign remain available below the board on mobile. Press `N`
 to start a new game from the keyboard.
 
