@@ -23,7 +23,7 @@ the completed depth, and timings. A score marked `≤` is an upper bound
 from a pruned search. When the deadline interrupts the first iteration,
 the fallback has no search score.
 
-The depth selector defaults to 10. Time limit is on by default and gives
+The depth selector defaults to 10 and can be set as high as 11. Time limit is on by default and gives
 each AI move up to 3 seconds to search. Turn it off before starting a game
 to search to the selected depth, or to the end when fewer moves remain.
 New Game and Resign remain available below the board on mobile. Press `N`
@@ -76,6 +76,11 @@ The Samsung Galaxy A52s completed a full game in Brave over Tailscale.
 The final move reached depth 7 with 91,456 evaluations, 250.0 ms search
 time, and 250.9 ms round-trip time. The phone run informed the board-first layout. The browser tests verify
 the layout at a 390 px viewport across all eight themes.
+
+A separate A52s benchmark ran four fixed-depth samples on the empty board,
+a midgame position, and a forced block. At depth 11, the median round trips
+were 2.70 s, 1.53 s, and 5.45 s respectively. With the time limit enabled,
+the game also spends time on shallower searches, so it can stop below 11.
 
 An ordinary laptop, Firefox, and Safari remain to be checked. The
 [benchmark report](../experiments/browser-ai/REPORT.md) contains the

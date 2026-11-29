@@ -37,7 +37,7 @@ function adaptTheme(source: string, theme: string): string {
   html = html.replace(themeMenu, "").replace("</header>", `    ${themeMenu}\n        </header>`);
   html = replaceOne(html, /<option value="4" selected>4<\/option>/g, '<option value="4">4</option>');
   html = replaceOne(html, /<option value="8">8<\/option>/g,
-    '<option value="8">8</option>\n                        <option value="9">9</option>\n                        <option value="10" selected>10</option>');
+    '<option value="8">8</option>\n                        <option value="9">9</option>\n                        <option value="10" selected>10</option>\n                        <option value="11">11</option>');
   html = replaceOne(html, /<input type="checkbox" id="ai-first-toggle">/g,
     '<input type="checkbox" id="ai-first-toggle" aria-label="Computer moves first">');
   html = replaceOne(html, /(<span(?: class="setting-label")?>:?first[:=]?<\/span>)(?=\s*<div class="toggle)/gi,

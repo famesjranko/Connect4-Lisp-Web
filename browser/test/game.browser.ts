@@ -353,6 +353,8 @@ test("phone settings explain search depth and apply both choices to the next gam
   const depth = page.locator("#depth");
   assert.equal(await page.locator("#depth-help").isVisible(), true);
   assert.equal(await depth.getAttribute("aria-describedby"), "depth-help");
+  assert.equal(await depth.inputValue(), "10");
+  assert.equal(await depth.locator("option").last().getAttribute("value"), "11");
   const toggle = await page.locator("label.toggle-switch").boundingBox();
   const select = await depth.boundingBox();
   assert(toggle && select && toggle.x + toggle.width < select.x && Math.abs(toggle.y - select.y) < 20);

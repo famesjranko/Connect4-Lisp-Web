@@ -2,7 +2,7 @@ import type { ColumnScore, SearchDiagnostics } from "./search-diagnostics.js";
 import type { TimedResult } from "./engine.js";
 import { CAPACITY, WIDTH, isColumn, type Column } from "./rules.js";
 
-export const MAX_DEPTH = 10;
+export const MAX_DEPTH = 11;
 export const SEARCH_BUDGET_MS = 3_000;
 
 export interface SearchIdentity {
