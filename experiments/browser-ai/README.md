@@ -157,3 +157,8 @@ The follow-up `results/phone-a52s-alpha-beta.json` contains 180 paired CPU/GPU
 alpha-beta samples at depths 4, 6, and 8. The same summary script checks those
 samples and their run order. CPU was faster in every paired case; see the
 report for timings and the GPU implementation's limits.
+
+The wider GPU follow-up is saved in `results/phone-a52s-frontier.json`. All
+240 samples passed; CPU was faster in all 30 position/depth cases. The summary
+script checks those results and recomputes the saved latency profiles. See
+`phone-frontier-comparison.html` and the report for the threshold comparison.

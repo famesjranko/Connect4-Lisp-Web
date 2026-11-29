@@ -16,6 +16,48 @@ and alpha-beta pruning in WGSL. CPU alpha-beta was faster in all 15 paired
 cases at depths 4, 6, and 8. This is evidence about the tested GPU design,
 not a proof that every possible GPU implementation would be slower.
 
+## A52s wider GPU follow-up
+
+The wider GPU design was tested at 2026-11-29T02:27:33.862Z. All 240 samples
+matched the native references: three positions, depths 1–10, four samples per
+engine and case, in alternating AB/BA order. CPU had the lower median in all
+30 cases. Timings include the hybrid engine's CPU seed, frontier preparation,
+GPU dispatches, readbacks, and worker messages.
+
+| Position | CPU depth 8 | Wider GPU depth 8 | CPU depth 10 | Wider GPU depth 10 |
+| --- | ---: | ---: | ---: | ---: |
+| Empty | 55.7 ms | 533.8 ms | 681.4 ms | 3,476.5 ms |
+| Midgame | 116.1 ms | 805.9 ms | 555.1 ms | 4,563.5 ms |
+| Block | 85.3 ms | 822.5 ms | 979.7 ms | 2,152.0 ms |
+
+The largest tested depths for which **every recorded sample** fit the
+threshold were:
+
+| Threshold | Empty CPU / GPU | Midgame CPU / GPU | Block CPU / GPU |
+| --- | ---: | ---: | ---: |
+| 100 ms | 8 / 6 | 7 / 6 | 8 / 6 |
+| 250 ms | 9 / 7 | 9 / 6 | 8 / 6 |
+| 1 second | 10 / 8 | 10 / 8 | 9 / 8 |
+
+Using medians instead, Block CPU reaches depth 10 within one second; one
+sample took 1,003 ms. Depth 10 is the test ceiling. These measurements exclude
+initialization and iterative-deepening overhead and do not guarantee deadlines.
+
+The previous seven-task GPU's depth-eight medians were 1,849.5, 5,200.2, and
+2,575.4 ms for these positions. The wider design's medians were about 3.1–6.5
+times lower. Those are separate runs, not an interleaved comparison between
+the two GPU designs. The paired CPU comparison above is the stronger evidence
+for the next implementation decision. Adapter identifiers remain masked and
+the fallback flag is false; the specific GPU and driver remain unverified.
+
+The wider design improves observed GPU latency but still does not justify
+using it for this phone game. Continue with CPU alpha-beta in a Web Worker.
+Laptop measurements remain pending; they should not be inferred from this run.
+
+Raw data: `results/phone-a52s-frontier.json`. The summary script rechecks all
+samples, timing statistics, alternating order, and saved budget profiles.
+`phone-frontier-comparison.html` shows the threshold comparison.
+
 ## A52s full GPU alpha-beta follow-up
 
 The run started at 2026-11-29T02:08:42.644Z. All 180 measured moves and scores
