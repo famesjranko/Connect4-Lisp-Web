@@ -7,7 +7,7 @@
     "build:engine": "tsc -p tsconfig.engine.json",
     "build": "tsc -p tsconfig.tools.json && node --experimental-strip-types scripts/build-themes.ts && tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
     "test": "npm run build && tsc -p tsconfig.test.json && node --test .test-build/test/*.test.js",
-    "check": "npm test && node --test .test-build/test/*.browser.js && npm --prefix ../experiments/browser-ai/cpu test && node ../experiments/browser-ai/check-parity.mjs ../experiments/browser-ai/cpu/dist/engine.js",
+    "check": "npm test && node --test .test-build/test/*.browser.js ../experiments/browser-ai/serve.test.mjs && npm --prefix ../experiments/browser-ai/cpu test && node ../experiments/browser-ai/check-parity.mjs ../experiments/browser-ai/cpu/dist/engine.js",
     "test:browser": "npm run build && tsc -p tsconfig.test.json && node --test .test-build/test/*.browser.js"
   },
   "devDependencies": {
