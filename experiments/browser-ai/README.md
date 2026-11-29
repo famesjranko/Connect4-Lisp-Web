@@ -61,9 +61,15 @@ For developer-console use, call `connect4Bench.probe()` or
 The latter returns a JSON report. Options include `depths`, `repeats`, and `names`
 (fixture names). A secure context and an available adapter are required for GPU
 tests. Plain HTTP on a LAN address normally does not satisfy this requirement.
-For a hardware test, serve the harness through an HTTPS test host or use a
-local browser tunnel. Point any phone-facing proxy or tunnel at the LAN
-listener to keep uploads disabled.
+For Tailscale Serve or another HTTPS proxy, start a download-only loopback
+listener and point the proxy at it.
+
+```sh
+node experiments/browser-ai/serve.mjs 8765 --download-only
+```
+
+Open the proxy's HTTPS URL on the phone. This mode disables uploads even
+if the proxy forwards a local Host header. Use **Download JSON** after the run.
 
 Each engine exports `search(moves, depth)`, returning `column`, `score`, and
 `evaluations`. An optional `init()` supplies engine metadata. The worker accepts

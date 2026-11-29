@@ -82,10 +82,26 @@ test('Given the default server, when a local browser uploads a valid report, the
 
   // Then the response names the saved report and the harness refuses to serve it.
   assert.equal(response.status, 201);
+  assert.deepEqual(JSON.parse((await send(loopback, port, {path: '/device-results'})).body), {uploads: true});
   const {file} = JSON.parse(response.body);
   assert.deepEqual(JSON.parse(await readFile(path.join(directory, 'device-results', file), 'utf8')), report);
   const saved = await send(loopback, port, {path: `/device-results/${file}`});
   assert.equal(saved.status, 403);
+});
+
+test('Given a download-only loopback listener, when a proxy forwards local headers, then uploads stay disabled', async t => {
+  // Given a loopback listener for a phone-facing proxy.
+  const {directory, port} = await startServer(t, '--download-only');
+
+  // When the proxy queries the result options and attempts an upload with local headers.
+  const options = await send(loopback, port, {path: '/device-results'});
+  const response = await upload(loopback, port);
+
+  // Then the page can select download mode and the server writes no report.
+  assert.equal(options.status, 200);
+  assert.deepEqual(JSON.parse(options.body), {uploads: false});
+  assert.equal(response.status, 403);
+  await assert.rejects(stat(path.join(directory, 'device-results')), {code: 'ENOENT'});
 });
 
 test('Given the default server, when an upload uses a nonlocal hostname, then the server refuses it', async t => {
@@ -112,6 +128,7 @@ test('Given an explicitly selected LAN address, when a phone uses the harness, t
 
   // Then only the selected address serves the page and no report directory is created.
   assert.deepEqual(pageResponse, {status: 200, body: page});
+  assert.deepEqual(JSON.parse((await send(lan, port, {path: '/device-results'})).body), {uploads: false});
   assert.equal(response.status, 403);
   await assert.rejects(stat(path.join(directory, 'device-results')), {code: 'ENOENT'});
   await assert.rejects(send(loopback, port), {code: 'ECONNREFUSED'});
