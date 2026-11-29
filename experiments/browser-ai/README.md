@@ -125,3 +125,8 @@ one test environment, not a representative sample of users' devices.
 The report also includes a completed user-run A52s test with a working WebGPU
 adapter, retained in `results/phone-a52s.json`. Adapter identity was masked.
 `summarize.mjs` validates its 300 search samples as well as the workbench data.
+
+The follow-up `results/phone-a52s-alpha-beta.json` contains 180 paired CPU/GPU
+alpha-beta samples at depths 4, 6, and 8. The same summary script checks those
+samples and their run order. CPU was faster in every paired case; see the
+report for timings and the GPU implementation's limits.

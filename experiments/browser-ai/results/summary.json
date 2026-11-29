@@ -307,6 +307,296 @@
     ],
     "samplesChecked": 300
   },
+  "phoneAlphaBeta": {
+    "environment": {
+      "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hardwareConcurrency": 6,
+      "secureContext": true,
+      "gpu": {
+        "available": true,
+        "info": {
+          "vendor": "",
+          "architecture": "",
+          "device": "",
+          "description": "",
+          "isFallbackAdapter": false
+        }
+      }
+    },
+    "timings": [
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "empty",
+        "depth": 4,
+        "medianMs": 3.6000000089406967,
+        "minMs": 2.399999976158142,
+        "maxMs": 12.800000011920929,
+        "evaluations": 120
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "empty",
+        "depth": 6,
+        "medianMs": 17.049999997019768,
+        "minMs": 9.5,
+        "maxMs": 20.099999994039536,
+        "evaluations": 1221
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "empty",
+        "depth": 8,
+        "medianMs": 83.65000000596046,
+        "minMs": 48.29999998211861,
+        "maxMs": 91.89999997615814,
+        "evaluations": 15353
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "opening",
+        "depth": 4,
+        "medianMs": 2.5499999970197678,
+        "minMs": 1.800000011920929,
+        "maxMs": 2.7000000178813934,
+        "evaluations": 132
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "opening",
+        "depth": 6,
+        "medianMs": 13.950000002980232,
+        "minMs": 13.099999994039536,
+        "maxMs": 14.199999988079071,
+        "evaluations": 1085
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "opening",
+        "depth": 8,
+        "medianMs": 53.6000000089407,
+        "minMs": 31.700000017881393,
+        "maxMs": 59,
+        "evaluations": 8312
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "midgame",
+        "depth": 4,
+        "medianMs": 3.250000014901161,
+        "minMs": 3.2000000178813934,
+        "maxMs": 3.699999988079071,
+        "evaluations": 166
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "midgame",
+        "depth": 6,
+        "medianMs": 21.74999998509884,
+        "minMs": 12.5,
+        "maxMs": 22,
+        "evaluations": 2071
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "midgame",
+        "depth": 8,
+        "medianMs": 113.9500000178814,
+        "minMs": 76.19999998807907,
+        "maxMs": 130.30000001192093,
+        "evaluations": 26030
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "win",
+        "depth": 4,
+        "medianMs": 1.3500000089406967,
+        "minMs": 1,
+        "maxMs": 2.4000000059604645,
+        "evaluations": 43
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "win",
+        "depth": 6,
+        "medianMs": 4.600000008940697,
+        "minMs": 4.200000017881393,
+        "maxMs": 4.9000000059604645,
+        "evaluations": 295
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "win",
+        "depth": 8,
+        "medianMs": 10.950000002980232,
+        "minMs": 10.400000005960464,
+        "maxMs": 12.700000017881393,
+        "evaluations": 2041
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "block",
+        "depth": 4,
+        "medianMs": 1.9000000059604645,
+        "minMs": 1.199999988079071,
+        "maxMs": 2.7000000178813934,
+        "evaluations": 85
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "block",
+        "depth": 6,
+        "medianMs": 12.049999982118607,
+        "minMs": 7.5,
+        "maxMs": 12.400000005960464,
+        "evaluations": 964
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "block",
+        "depth": 8,
+        "medianMs": 85.40000000596046,
+        "minMs": 50.80000001192093,
+        "maxMs": 94,
+        "evaluations": 15618
+      },
+      {
+        "engine": "WebGPU alpha-beta",
+        "fixture": "empty",
+        "depth": 4,
+        "medianMs": 28.299999982118607,
+        "minMs": 26.5,
+        "maxMs": 29.099999994039536,
+        "evaluations": 459
+      },
+      {
+        "engine": "WebGPU alpha-beta",
+        "fixture": "empty",
+        "depth": 6,
+        "medianMs": 167.70000000298023,
+        "minMs": 166.39999997615814,
+        "maxMs": 170.80000001192093,
+        "evaluations": 5485
+      },
+      {
+        "engine": "WebGPU alpha-beta",
+        "fixture": "empty",
+        "depth": 8,
+        "medianMs": 1849.5,
+        "minMs": 1846.1000000238419,
+        "maxMs": 1851.2999999821186,
+        "evaluations": 45938
+      },
+      {
+        "engine": "WebGPU alpha-beta",
+        "fixture": "opening",
+        "depth": 4,
+        "medianMs": 19.099999994039536,
+        "minMs": 17.599999994039536,
+        "maxMs": 23.30000001192093,
+        "evaluations": 461
+      },
+      {
+        "engine": "WebGPU alpha-beta",
+        "fixture": "opening",
+        "depth": 6,
+        "medianMs": 87.15000002086163,
+        "minMs": 86.19999998807907,
+        "maxMs": 87.2999999821186,
+        "evaluations": 3115
+      },
+      {
+        "engine": "WebGPU alpha-beta",
+        "fixture": "opening",
+        "depth": 8,
+        "medianMs": 1029.199999988079,
+        "minMs": 1025.699999988079,
+        "maxMs": 1050,
+        "evaluations": 36573
+      },
+      {
+        "engine": "WebGPU alpha-beta",
+        "fixture": "midgame",
+        "depth": 4,
+        "medianMs": 31.899999991059303,
+        "minMs": 31.099999994039536,
+        "maxMs": 33.19999998807907,
+        "evaluations": 646
+      },
+      {
+        "engine": "WebGPU alpha-beta",
+        "fixture": "midgame",
+        "depth": 6,
+        "medianMs": 339.25000001490116,
+        "minMs": 338.09999999403954,
+        "maxMs": 340,
+        "evaluations": 7603
+      },
+      {
+        "engine": "WebGPU alpha-beta",
+        "fixture": "midgame",
+        "depth": 8,
+        "medianMs": 5200.1500000059605,
+        "minMs": 5179,
+        "maxMs": 5227.300000011921,
+        "evaluations": 88817
+      },
+      {
+        "engine": "WebGPU alpha-beta",
+        "fixture": "win",
+        "depth": 4,
+        "medianMs": 20.05000001192093,
+        "minMs": 19.5,
+        "maxMs": 22.200000017881393,
+        "evaluations": 199
+      },
+      {
+        "engine": "WebGPU alpha-beta",
+        "fixture": "win",
+        "depth": 6,
+        "medianMs": 99.95000000298023,
+        "minMs": 99.19999998807907,
+        "maxMs": 100.40000000596046,
+        "evaluations": 2248
+      },
+      {
+        "engine": "WebGPU alpha-beta",
+        "fixture": "win",
+        "depth": 8,
+        "medianMs": 1028.5000000149012,
+        "minMs": 1027.0999999940395,
+        "maxMs": 1029.9000000059605,
+        "evaluations": 26525
+      },
+      {
+        "engine": "WebGPU alpha-beta",
+        "fixture": "block",
+        "depth": 4,
+        "medianMs": 18.099999994039536,
+        "minMs": 16.900000005960464,
+        "maxMs": 21.799999982118607,
+        "evaluations": 301
+      },
+      {
+        "engine": "WebGPU alpha-beta",
+        "fixture": "block",
+        "depth": 6,
+        "medianMs": 165.8999999910593,
+        "minMs": 165.5,
+        "maxMs": 166.39999997615814,
+        "evaluations": 2440
+      },
+      {
+        "engine": "WebGPU alpha-beta",
+        "fixture": "block",
+        "depth": 8,
+        "medianMs": 2575.3999999910593,
+        "minMs": 2571.199999988079,
+        "maxMs": 2577.2999999821186,
+        "evaluations": 25841
+      }
+    ],
+    "samplesChecked": 180
+  },
   "bundleSizes": [
     {
       "engine": "typescript",

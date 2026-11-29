@@ -10,12 +10,46 @@ come from one desktop Linux Chromium environment and a user-run Samsung Galaxy
 A52s test. Safari, Firefox, and other physical devices remain untested. The next
 release decision needs broader device checks and a search time budget.
 
-The recommendation covers the measured prototypes below. A new `gpu-ab/`
-prototype now performs move generation, terminal checks, heuristic evaluation,
-and alpha-beta pruning in WGSL. It passed software-GPU correctness checks;
-hardware timings remain pending. The earlier A52s results do not compare CPU
-alpha-beta against GPU alpha-beta. Use `?suite=alpha-beta` on the device test
-page for that comparison at depths 4, 6, and 8.
+The follow-up A52s comparison also supports this recommendation. The `gpu-ab/`
+prototype performs move generation, terminal checks, heuristic evaluation,
+and alpha-beta pruning in WGSL. CPU alpha-beta was faster in all 15 paired
+cases at depths 4, 6, and 8. This is evidence about the tested GPU design,
+not a proof that every possible GPU implementation would be slower.
+
+## A52s full GPU alpha-beta follow-up
+
+The run started at 2026-11-29T02:08:42.644Z. All 180 measured moves and scores
+matched the sequential SBCL references. Each position/depth had one warmup
+per engine followed by six samples per engine in alternating AB/BA order.
+The following medians include worker messages, dispatch, and result readback.
+
+| Depth-eight position | TypeScript CPU | GPU alpha-beta | GPU / CPU time |
+| --- | ---: | ---: | ---: |
+| Empty | 83.7 ms | 1,849.5 ms | 22.1× |
+| Opening | 53.6 ms | 1,029.2 ms | 19.2× |
+| Midgame | 114.0 ms | 5,200.2 ms | 45.6× |
+| Win | 11.0 ms | 1,028.5 ms | 93.9× |
+| Block | 85.4 ms | 2,575.4 ms | 30.2× |
+
+Initialization took 50.1 ms for CPU and 322.0 ms for GPU, including worker
+startup. These local-load values are excluded from move timings.
+Adapter identity was masked and its fallback flag was false. No specific
+GPU model or driver is established by this report.
+
+The shader launches seven independent root branches. It shares no pruning
+bounds between them, visits more leaves than sequential CPU search, and
+uses integer operations to preserve Lisp's exact floating-point results.
+Long searches also require multiple dispatch/readback rounds. These are
+design costs; this run does not isolate how much each contributes.
+
+CPU timings differed from the earlier phone run. Use the paired timings here
+for this comparison; the evidence does not establish why timings changed.
+The browser-worker CPU engine remains the next playable version to build.
+A wider GPU frontier or shared pruning bounds would be a new experiment.
+
+Raw data: `results/phone-a52s-alpha-beta.json`. `summarize.mjs` verifies every
+sample, the medians and ranges, and the alternating run order. The depth-eight
+chart is `phone-alpha-beta-comparison.html`.
 
 ## What was built
 
