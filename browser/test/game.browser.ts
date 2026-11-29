@@ -89,6 +89,64 @@ for (const { outcome, humanMoves, pieces } of games) {
   });
 }
 
+test("Tab, Right Arrow, and Enter select and play the same column", async () => {
+  // Given a new human-first game with focus on the board.
+  await openGame();
+  await page.locator("#depth").selectOption("1");
+  await page.locator("#new-game").click();
+  const selection = () => page.evaluate(() => ({
+    focused: document.querySelector(".col-num:focus")?.textContent,
+    highlighted: document.querySelector(".col-num.selected")?.textContent,
+  }));
+
+  // When the player tabs to column one, moves right, and presses Enter.
+  await page.keyboard.press("Tab");
+  const afterTab = await selection();
+  await page.keyboard.press("ArrowRight");
+  const afterArrow = await selection();
+  await page.keyboard.press("Enter");
+  await waitForStatus("Your turn");
+
+  // Then focus and highlight agree at each step and the token lands in column two.
+  const played = await page.locator("#board .cell").evaluateAll(cells =>
+    cells.slice(-7).findIndex(cell => cell.classList.contains("player")) + 1
+  );
+  assert.deepEqual({ afterTab, afterArrow, played }, {
+    afterTab: { focused: "1", highlighted: "1" },
+    afterArrow: { focused: "2", highlighted: "2" },
+    played: 2,
+  });
+});
+
+test("arrow keys leave a full column and skip it on the way back", async () => {
+  // Given a depth-one game where the player fills the focused fourth column with Space.
+  await openGame();
+  await page.locator("#depth").selectOption("1");
+  await page.locator("#new-game").click();
+  for (const key of "444") {
+    await page.keyboard.press(key);
+    await waitForStatus("Your turn");
+  }
+  const fourth = page.getByRole("button", { name: "Drop in column 4" });
+  await fourth.focus();
+  await page.keyboard.press("Space");
+  await waitForStatus("Your turn");
+
+  // When the player presses Enter on the full column and then moves left and right.
+  await page.keyboard.press("Enter");
+  const played = await page.locator("#board .cell.player").count();
+  await page.keyboard.press("ArrowLeft");
+  const afterLeft = await page.locator(".col-num:focus.selected").allTextContents();
+  await page.keyboard.press("ArrowRight");
+  const afterRight = await page.locator(".col-num:focus.selected").allTextContents();
+
+  // Then the full column stays disabled, Enter adds no token, and focus skips from three to five.
+  assert.equal(await fourth.getAttribute("aria-disabled"), "true");
+  assert.equal(await fourth.getAttribute("tabindex"), "-1");
+  assert.equal(played, 4);
+  assert.deepEqual({ afterLeft, afterRight }, { afterLeft: ["3"], afterRight: ["5"] });
+});
+
 test("a computer-first game makes a move in a real worker", async () => {
   // Given the static game with the computer set to go first.
   await openGame();

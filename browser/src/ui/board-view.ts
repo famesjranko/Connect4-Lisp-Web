@@ -1,5 +1,5 @@
 import type { GameView } from "../game/controller.js";
-import { COLUMNS, HEIGHT, WIDTH, isColumn, type Cell, type Column } from "../game/rules.js";
+import { COLUMNS, HEIGHT, isColumn, type Cell, type Column } from "../game/rules.js";
 
 export class BoardView {
   private readonly cells: HTMLDivElement[] = [];
@@ -28,6 +28,7 @@ export class BoardView {
       this.columns.set(column, element);
       element.setAttribute("role", "button");
       element.setAttribute("aria-label", `Drop in column ${column + 1}`);
+      element.addEventListener("focus", () => this.select(column));
       element.addEventListener("click", () => this.play(column));
       element.addEventListener("keydown", event => {
         if (event.key !== "Enter" && event.key !== " ") return;
@@ -95,14 +96,27 @@ export class BoardView {
     this.renderColumns(game.legalColumns);
   }
 
-  selectAdjacent(offset: number, legalColumns: readonly Column[]): void {
-    const column = Math.max(0, Math.min(WIDTH - 1, this.selected + offset));
-    if (isColumn(column)) this.selected = column;
-    this.renderColumns(legalColumns);
+  selectAdjacent(offset: -1 | 1, legalColumns: readonly Column[]): void {
+    for (let column = this.selected + offset; isColumn(column); column += offset) {
+      if (!legalColumns.includes(column)) continue;
+
+      const moveFocus = this.columns.get(this.selected) === document.activeElement;
+      this.select(column);
+      if (moveFocus) this.columns.get(column)?.focus({ preventScroll: true });
+      return;
+    }
   }
 
   playSelected(): void {
     this.play(this.selected);
+  }
+
+  private select(column: Column): void {
+    if (column === this.selected) return;
+    this.columns.get(this.selected)?.classList.remove("selected");
+    this.selected = column;
+    const element = this.columns.get(column);
+    if (element?.getAttribute("aria-disabled") === "false") element.classList.add("selected");
   }
 
   private renderColumns(legalColumns: readonly Column[]): void {
