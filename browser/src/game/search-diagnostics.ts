@@ -1,5 +1,7 @@
 import { MOVE_ORDER, canDrop, drop, undoDrop, type Board, type Column, type Piece } from "./rules.js";
 
+export const WIN_SCORE = 50_000;
+
 export type ColumnScore =
   | { readonly column: Column; readonly kind: "full" | "unsearched" }
   | { readonly column: Column; readonly kind: "exact" | "upper-bound"; readonly score: number };

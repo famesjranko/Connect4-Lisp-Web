@@ -2,6 +2,44 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { search, searchWithinBudget } from "../src/game/engine.js";
 
+test("an immediate win takes priority over a deeper winning line", () => {
+  // Given the A52s game position with a winning drop in column one.
+  const moves = [7, 4, 7, 4, 4, 2, 6, 3, 5].map(column => column - 1);
+
+  // When the AI considers its move without a time limit or with an exhausted budget.
+  const results = [null, 0].map(budget => searchWithinBudget(moves, 11, budget, () => 0));
+
+  // Then it plays the immediate win without searching and scores only the proven win.
+  for (const result of results) {
+    assert.equal(result.column, 0);
+    assert.equal(result.completedDepth, null);
+    assert.equal(result.evaluations, 0);
+    assert.deepEqual(result.diagnostics.instantWins, [0]);
+    assert.deepEqual(result.diagnostics.columns.filter(row => "score" in row), [
+      { column: 0, kind: "exact", score: 50_000 },
+    ]);
+    assert.equal(result.reason, "immediate-win");
+  }
+});
+
+test("an immediate block takes priority over search", () => {
+  // Given a game where the human threatens a vertical win in column two.
+  const moves = [2, 7, 1, 5, 2, 3, 2].map(column => column - 1);
+
+  // When the AI chooses a move at depth one or with no time left.
+  const results = [null, 0].map(budget => searchWithinBudget(moves, 1, budget, () => 0));
+
+  // Then it blocks column two without claiming a depth or a score.
+  for (const result of results) {
+    assert.equal(result.column, 1);
+    assert.equal(result.completedDepth, null);
+    assert.equal(result.score, null);
+    assert.equal(result.evaluations, 0);
+    assert.deepEqual(result.diagnostics.threats, [1]);
+    assert.equal(result.reason, "immediate-block");
+  }
+});
+
 test("timed search matches fixed-depth search at the completed depth", () => {
   // Given a playable position and a clock that stays within the budget.
   const moves = [1, 2, 1, 2, 5];
@@ -66,16 +104,16 @@ test("expiry at the first iteration falls back to an open column when the center
 });
 
 
-test("debug scores describe the completed search and identify the immediate threat", () => {
-  // Given a position where X threatens a vertical win in column four.
-  const moves = [3, 2, 3, 5, 3];
+test("debug scores describe the completed search", () => {
+  // Given a position where neither player can win in one move.
+  const moves = [3, 2, 3, 5, 2];
   const maxDepth = 3;
 
   // When the computer searches to the cap.
   const result = searchWithinBudget(moves, maxDepth, 10, () => 0);
 
-  // Then the threat is identified and each score agrees with a full-window search or bounds it.
-  assert.deepEqual(result.diagnostics.threats, [3]);
+  // Then each score agrees with a full-window search or is an upper bound.
+  assert.deepEqual(result.diagnostics.threats, []);
   assert.deepEqual(result.diagnostics.instantWins, []);
   assert.equal(result.diagnostics.columns.length, 7);
   assert.ok(result.diagnostics.columns.some(row => row.kind === "upper-bound"));

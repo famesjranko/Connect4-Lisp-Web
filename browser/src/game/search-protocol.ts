@@ -1,4 +1,4 @@
-import type { ColumnScore, SearchDiagnostics } from "./search-diagnostics.js";
+import { WIN_SCORE, type ColumnScore, type SearchDiagnostics } from "./search-diagnostics.js";
 import type { TimedResult } from "./engine.js";
 import { CAPACITY, WIDTH, isColumn, type Column } from "./rules.js";
 
@@ -97,7 +97,18 @@ function readResult(value: unknown): TimedResult {
   const diagnostics = readDiagnostics(value.diagnostics);
   const chosen = diagnostics.columns.find(row => row.column === column);
   const metrics = { column, evaluations, elapsedMs, diagnostics };
-  if (reason === "fallback" && score === null && completedDepth === null &&
+  if (reason === "immediate-win" && score === WIN_SCORE && completedDepth === null && evaluations === 0 &&
+      diagnostics.instantWins[0] === column && diagnostics.threats.length === 0 &&
+      diagnostics.columns.every(row => diagnostics.instantWins.includes(row.column)
+        ? row.kind === "exact" && row.score === WIN_SCORE
+        : row.kind === "unsearched" || row.kind === "full")) {
+    return { ...metrics, reason, score, completedDepth };
+  }
+  if ((reason === "immediate-block" || reason === "fallback") &&
+      score === null && completedDepth === null && diagnostics.instantWins.length === 0 &&
+      (reason === "immediate-block"
+        ? evaluations === 0 && diagnostics.threats[0] === column
+        : diagnostics.threats.length === 0) &&
       chosen?.kind === "unsearched" && !diagnostics.columns.some(row => "score" in row)) {
     return { ...metrics, reason, score, completedDepth };
   }
