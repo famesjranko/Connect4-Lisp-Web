@@ -1,0 +1,56 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect 4 engine timings</title>
+<style>
+#connect4-comparison {font-family:var(--font-sans);color:var(--foreground)}
+#connect4-comparison p {margin:8px 0;font-size:14px}
+#connect4-comparison .legend {display:flex;flex-wrap:wrap;gap:18px}
+#connect4-comparison svg {display:block;width:100%;height:350px}
+#connect4-comparison svg text {font-family:var(--font-sans);font-size:12px;fill:var(--foreground)}
+</style>
+<div id="connect4-comparison">
+  <p>Depth-six move latency · median of five browser-worker samples</p>
+  <div class="legend">
+    <span><span style="color:var(--chart-1)">●</span> TypeScript CPU</span>
+    <span><span style="color:var(--chart-2)">■</span> JSCL CPU</span>
+  </div>
+  <svg role="img" aria-label="Logarithmic latency plot. TypeScript medians are 1.2 to 6.2 milliseconds; JSCL medians are 492.2 to 6871.9 milliseconds across five positions."></svg>
+  <p>Milliseconds, logarithmic scale · lower is faster</p>
+  <p>Desktop Chromium; hardware GPU and phone performance unmeasured.</p>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('connect4-comparison');
+  const svg = root.querySelector('svg');
+  const rows = [['Empty',4.4,3302.1],['Opening',3.7,2925.5],['Midgame',6.2,6871.9],['Win',1.2,492.2],['Block',3.3,3249.4]];
+  function draw() {
+    const width = root.clientWidth;
+    const left = 75, right = width - 32;
+    const x = value => left + Math.log10(value) / 4 * (right - left);
+    svg.replaceChildren();
+    svg.setAttribute('viewBox', `0 0 ${width} 350`);
+    function el(tag, attrs, text) {
+      const element = document.createElementNS('http://www.w3.org/2000/svg',tag);
+      for(const [key,value] of Object.entries(attrs)) element.setAttribute(key,value);
+      if(text !== undefined) element.textContent = text;
+      svg.append(element);
+    }
+    for (const tick of [1,10,100,1000,10000]) {
+      el('line',{x1:x(tick),x2:x(tick),y1:15,y2:310,stroke:'var(--border)'});
+      el('text',{x:x(tick),y:335,'text-anchor':'middle'}, tick >= 1000 ? `${tick/1000}k` : tick);
+    }
+    rows.forEach(([label,cpu,lisp],index) => {
+      const y=45+index*58;
+      el('text',{x:0,y:y+4},label);
+      el('line',{x1:x(cpu),x2:x(lisp),y1:y,y2:y,stroke:'var(--border)','stroke-width':2});
+      el('circle',{cx:x(cpu),cy:y,r:5,fill:'var(--chart-1)'});
+      el('rect',{x:x(lisp)-5,y:y-5,width:10,height:10,fill:'var(--chart-2)'});
+      el('text',{x:x(cpu),y:y-12,'text-anchor':'start'},cpu.toFixed(1));
+      el('text',{x:x(lisp),y:y+22,'text-anchor':'end'},lisp.toLocaleString('en-US',{minimumFractionDigits:1}));
+    });
+  }
+  new ResizeObserver(draw).observe(root);
+  draw();
+})();
+</script>

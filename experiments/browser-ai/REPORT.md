@@ -1,0 +1,122 @@
+# Browser engine comparison
+
+Use the TypeScript engine in a Web Worker for the next playable browser version.
+It preserves the tested search results, has a small download, and already runs
+the depth-six cases quickly. Keep the Lisp implementation as the reference for
+future changes to the heuristic.
+
+This is a prototype decision for phones and ordinary laptops. The measurements
+come from one desktop Linux Chromium environment. No physical phone, Safari,
+Firefox, or hardware GPU was tested. The next release decision needs those
+device checks and a search time budget.
+
+## What was built
+
+- `cpu/`: TypeScript rules, heuristic, and sequential alpha-beta search. It
+  reuses a mutable board during search and omits the original transposition table.
+- `lisp/`: JSCL compilation of the original Common Lisp source, with adapters
+  for unsupported structures, hashing, single-float arithmetic, and table clearing.
+  It retains the sequential search and transposition table.
+- `gpu/`: CPU tree construction, WGSL leaf evaluation, and CPU reduction. A
+  second CPU engine performs the same exhaustive search as a control.
+
+These are engine prototypes, not replacements for the existing application.
+The themes, server, Redis setup, and deployment remain unchanged.
+
+## Results
+
+Median move latency in milliseconds at depth six, including worker messages:
+
+| Position | TypeScript CPU | Compiled Lisp CPU | Exhaustive CPU control |
+| --- | ---: | ---: | ---: |
+| Empty | 4.4 | 3,302.1 | 214.2 |
+| Opening | 3.7 | 2,925.5 | 216.7 |
+| Midgame | 6.2 | 6,871.9 | 212.9 |
+| Immediate win | 1.2 | 492.2 | 136.2 |
+| Forced block | 3.3 | 3,249.4 | 140.9 |
+
+The final TypeScript and Lisp runs used the same harness and browser, a fresh
+worker per engine, one warm-up per position/depth, and five measured samples.
+Each search RPC was collected separately to stay below the automation tool's
+15-second response limit. The exhaustive control used the same warm-up and
+sample counts in an earlier run. All raw samples are in `results/`.
+
+These compare the implementations as delivered, not language execution speed
+in isolation. The TypeScript port does less allocation and uses a different
+board representation. JSCL includes a general Lisp runtime and creates a new
+million-slot cache per search because its `FILL` does not clear this table.
+The observed gap does not establish a limit for every Lisp compiler or Wasm
+implementation. Worker results also differed from the earlier main-thread
+smoke tests; use these final worker measurements for this decision.
+
+Local worker startup and module loading took 15.6 ms for TypeScript and
+543.8 ms for Lisp in the final runs. These are single local measurements,
+not mobile download estimates. Engine asset sizes, excluding shared UI and
+worker glue, were:
+
+| Prototype | Raw bytes | Gzip level 9 bytes |
+| --- | ---: | ---: |
+| TypeScript | 6,046 | 1,913 |
+| JSCL | 2,737,303 | 370,613 |
+| WebGPU modules and shader | 15,566 | 5,328 |
+
+An exploratory TypeScript run at depths eight and ten on the empty and midgame
+positions took about 45–73 ms and 607–642 ms respectively. Those deeper cases
+were not part of the cross-engine parity suite. They show why a playable
+version should choose moves within a time budget instead of promising a fixed
+depth on every device.
+
+## What the GPU test establishes
+
+The browser returned no WebGPU adapter. Its missing results are recorded as
+an error, not as zero latency or a performance failure.
+
+The GPU experiment separately ran the actual shader through Dawn 0.6.2 and
+SwiftShader 5.0.0. Its 15 fixture/depth combinations matched the CPU control
+and a Lisp exhaustive oracle exactly. The experiment README records the
+software-renderer timings. They establish a working compute path; they cannot
+predict hardware GPU speed, phone energy use, or browser compatibility.
+
+The design trades pruning for batches. On the empty board at depth six, the
+TypeScript search evaluates 1,221 positions, the Lisp search 828, and the GPU
+design 117,649. The GPU also requires CPU tree construction, upload, readback,
+and reduction. Its CPU control is useful for isolating the cost of GPU leaf
+evaluation, but it is not a substitute for comparing against alpha-beta.
+
+There is no measured reason to require WebGPU for the next playable version.
+A hardware run could inform a later GPU redesign; it would not remove the need
+for a CPU fallback on the target devices.
+
+## Correctness and an existing server discrepancy
+
+- The integrated suites passed: 29 TypeScript, 26 Lisp, and 24 GPU CPU-control tests.
+- All 225 retained browser timing samples matched the original sequential
+  Lisp reference on chosen column and score within 0.00005. The decimal native
+  output limits comparison precision; the ports explicitly reproduce binary32
+  arithmetic rather than accepting large score changes.
+- Each of the three CPU paths matched 90 searches over 45 fixed and seeded
+  positions. TypeScript and JSCL also matched 90 static evaluations each.
+- The parity checker rejected a deliberately broken engine returning NaN
+  for every score. Individual experiment notes describe their mutation checks.
+
+The separate project-mode Lisp benchmark found different results from the
+existing parallel root search: column 4 / score 2 on empty at depths four and
+six, and column 4 / score 12 on opening at depth four. Sequential Lisp and the
+exhaustive oracle chose column 3, with scores 1, 1, and 6.7300004959106445.
+Reproduction commands are in `gpu/README.md`. This is an existing correctness
+finding, not a browser-port regression. Its cause is not established by this
+experiment, and the production search has not been changed. Do not use that
+parallel path as the correctness oracle until the discrepancy is resolved.
+
+## Next implementation
+
+Connect the existing UI to the TypeScript worker. Add iterative deepening,
+cancel/reset handling, and a modest per-move time budget. Keep the last fully
+completed search result and limit cache memory if a cache is added. Test real
+phones and ordinary laptops, including Safari and Firefox, before choosing
+difficulty labels. Retain the current Lisp server as a separate runnable version.
+
+JSCL remains a viable source-preservation experiment, especially at shallow
+depths, but this build is a poor default for the target devices. WebAssembly
+and other Common Lisp compilers were not benchmarked; no result here rules
+them out. They are not needed to establish a viable static-hosted prototype.

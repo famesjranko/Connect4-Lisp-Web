@@ -1,0 +1,7 @@
+{
+  "module": "experiments/browser-ai/gpu/cpu.mjs",
+  "searches": 90,
+  "evaluations": 0,
+  "scoreTolerance": 0.00005,
+  "failures": []
+}

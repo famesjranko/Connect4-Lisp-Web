@@ -1,0 +1,173 @@
+{
+  "timings": [
+    {
+      "engine": "cpu",
+      "fixture": "empty",
+      "medianMs": 4.4000000059604645,
+      "minMs": 4.299999982118607,
+      "maxMs": 4.9000000059604645,
+      "evaluations": 1221
+    },
+    {
+      "engine": "cpu",
+      "fixture": "opening",
+      "medianMs": 3.699999988079071,
+      "minMs": 3.5999999940395355,
+      "maxMs": 4,
+      "evaluations": 1085
+    },
+    {
+      "engine": "cpu",
+      "fixture": "midgame",
+      "medianMs": 6.199999988079071,
+      "minMs": 5.799999982118607,
+      "maxMs": 6.5999999940395355,
+      "evaluations": 2071
+    },
+    {
+      "engine": "cpu",
+      "fixture": "win",
+      "medianMs": 1.199999988079071,
+      "minMs": 1.100000023841858,
+      "maxMs": 1.5,
+      "evaluations": 295
+    },
+    {
+      "engine": "cpu",
+      "fixture": "block",
+      "medianMs": 3.300000011920929,
+      "minMs": 3.2000000178813934,
+      "maxMs": 4,
+      "evaluations": 964
+    },
+    {
+      "engine": "lisp",
+      "fixture": "empty",
+      "medianMs": 3302.100000023842,
+      "minMs": 3276.100000023842,
+      "maxMs": 3330.4000000059605,
+      "evaluations": 828
+    },
+    {
+      "engine": "lisp",
+      "fixture": "opening",
+      "medianMs": 2925.5,
+      "minMs": 2916.4000000059605,
+      "maxMs": 3037,
+      "evaluations": 655
+    },
+    {
+      "engine": "lisp",
+      "fixture": "midgame",
+      "medianMs": 6871.9000000059605,
+      "minMs": 6475.4000000059605,
+      "maxMs": 8148.799999982119,
+      "evaluations": 1499
+    },
+    {
+      "engine": "lisp",
+      "fixture": "win",
+      "medianMs": 492.19999998807907,
+      "minMs": 489.90000000596046,
+      "maxMs": 604.9000000059605,
+      "evaluations": 105
+    },
+    {
+      "engine": "lisp",
+      "fixture": "block",
+      "medianMs": 3249.4000000059605,
+      "minMs": 3079.0999999940395,
+      "maxMs": 3768,
+      "evaluations": 771
+    },
+    {
+      "engine": "exhaustive",
+      "fixture": "empty",
+      "medianMs": 214.19999998807907,
+      "minMs": 208,
+      "maxMs": 217.5,
+      "evaluations": 117649
+    },
+    {
+      "engine": "exhaustive",
+      "fixture": "opening",
+      "medianMs": 216.69999998807907,
+      "minMs": 216.2000000178814,
+      "maxMs": 217.69999998807907,
+      "evaluations": 112540
+    },
+    {
+      "engine": "exhaustive",
+      "fixture": "midgame",
+      "medianMs": 212.89999997615814,
+      "minMs": 212.5,
+      "maxMs": 213.30000001192093,
+      "evaluations": 113566
+    },
+    {
+      "engine": "exhaustive",
+      "fixture": "win",
+      "medianMs": 136.2000000178814,
+      "minMs": 136.09999999403954,
+      "maxMs": 137.69999998807907,
+      "evaluations": 76193
+    },
+    {
+      "engine": "exhaustive",
+      "fixture": "block",
+      "medianMs": 140.90000000596046,
+      "minMs": 140,
+      "maxMs": 141.09999999403954,
+      "evaluations": 80835
+    }
+  ],
+  "correctness": [
+    {
+      "engine": "cpu",
+      "browserSamplesChecked": 75,
+      "corpusSearches": 90,
+      "corpusEvaluations": 90
+    },
+    {
+      "engine": "lisp",
+      "browserSamplesChecked": 75,
+      "corpusSearches": 90,
+      "corpusEvaluations": 90
+    },
+    {
+      "engine": "exhaustive",
+      "browserSamplesChecked": 75,
+      "corpusSearches": 90,
+      "corpusEvaluations": 0
+    }
+  ],
+  "hardwareGpuMeasured": false,
+  "bundleSizes": [
+    {
+      "engine": "typescript",
+      "files": [
+        "cpu/dist/engine.js"
+      ],
+      "rawBytes": 6046,
+      "gzip9Bytes": 1913
+    },
+    {
+      "engine": "lisp",
+      "files": [
+        "lisp/dist/engine.mjs"
+      ],
+      "rawBytes": 2737303,
+      "gzip9Bytes": 370613
+    },
+    {
+      "engine": "webgpu",
+      "files": [
+        "gpu/gpu.mjs",
+        "gpu/core.mjs",
+        "gpu/evaluate.wgsl"
+      ],
+      "rawBytes": 15566,
+      "gzip9Bytes": 5328
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "module": "./experiments/browser-ai/cpu/dist/engine.js",
+  "searches": 90,
+  "evaluations": 90,
+  "scoreTolerance": 0.00005,
+  "failures": []
+}

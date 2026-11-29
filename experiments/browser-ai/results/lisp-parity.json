@@ -1,0 +1,7 @@
+{
+  "module": "experiments/browser-ai/lisp/dist/engine.mjs",
+  "searches": 90,
+  "evaluations": 90,
+  "scoreTolerance": 5e-05,
+  "failures": []
+}

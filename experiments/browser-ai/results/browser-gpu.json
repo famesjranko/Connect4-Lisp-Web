@@ -1,0 +1,10 @@
+{
+  "module": "./gpu/gpu.mjs",
+  "timestamp": "2026-11-29T01:08:23.483Z",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "hardwareConcurrency": 8,
+  "secureContext": true,
+  "repeats": 5,
+  "rows": [],
+  "error": "Error: Error: WebGPU initialization failed: WebGPU returned no adapter\n    at http://localhost:8765/gpu/gpu.mjs:107:11\n    at async Module.init (http://localhost:8765/gpu/gpu.mjs:113:17)\n    at async self.onmessage (http://localhost:8765/benchmark-worker.mjs:7:38)"
+}
