@@ -1,0 +1,13 @@
+{
+  "name": "connect4-browser-jscl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run build && node --test engine.test.mjs",
+    "benchmark": "node benchmark.mjs"
+  },
+  "devDependencies": {
+    "jscl": "0.9.0-alpha.0"
+  }
+}
