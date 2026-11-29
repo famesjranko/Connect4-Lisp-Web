@@ -6,9 +6,9 @@ the depth-six cases quickly. Keep the Lisp implementation as the reference for
 future changes to the heuristic.
 
 This is a prototype decision for phones and ordinary laptops. The measurements
-come from one desktop Linux Chromium environment. No physical phone, Safari,
-Firefox, or hardware GPU was tested. The next release decision needs those
-device checks and a search time budget.
+come from one desktop Linux Chromium environment and a user-run Samsung Galaxy
+A52s test. Safari, Firefox, and other physical devices remain untested. The next
+release decision needs broader device checks and a search time budget.
 
 ## What was built
 
@@ -23,7 +23,7 @@ device checks and a search time budget.
 These are engine prototypes, not replacements for the existing application.
 The themes, server, Redis setup, and deployment remain unchanged.
 
-## Results
+## Workbench results
 
 Median move latency in milliseconds at depth six, including worker messages:
 
@@ -66,9 +66,47 @@ were not part of the cross-engine parity suite. They show why a playable
 version should choose moves within a time budget instead of promising a fixed
 depth on every device.
 
+## A52s phone results
+
+The user completed the same fixture suite on the A52s through a private HTTPS
+endpoint, including the optional Lisp engine. One report contains all four
+engines. Each case has one warm-up and five measured samples, including worker
+messages. All 300 samples matched the native reference moves and scores within
+the stated tolerance. The raw report is `results/phone-a52s.json`.
+
+Median depth-six latency in milliseconds:
+
+| Position | TypeScript CPU | WebGPU | Exhaustive CPU control | Compiled Lisp CPU |
+| --- | ---: | ---: | ---: | ---: |
+| Empty | 4.7 | 66.7 | 221.4 | 1,176.2 |
+| Opening | 4.0 | 99.1 | 224.7 | 979.2 |
+| Midgame | 6.2 | 97.0 | 219.5 | 2,071.6 |
+| Immediate win | 1.1 | 59.6 | 142.4 | 188.9 |
+| Forced block | 3.3 | 61.4 | 146.7 | 1,023.7 |
+
+WebGPU was about 2.3–3.3 times faster than its equivalent exhaustive CPU control
+at depth six. It was still about 14–54 times slower than the TypeScript
+alpha-beta implementation. This supports using pruning on the CPU for the game
+as built; it does not show that every possible GPU search would lose.
+
+The phone exposed a WebGPU adapter and reported `isFallbackAdapter: false`,
+but hid vendor, device, architecture, and description. These are real-device
+WebGPU measurements; the adapter's hardware identity is not independently
+verified. The reported browser user agent is privacy-reduced and does not
+establish the actual Android version or browser brand. No battery or thermal
+measurements were collected, and the fixed engine order can affect later runs.
+The phone's Lisp results were faster than the workbench's, illustrating why
+absolute timings should not be extrapolated across runtimes and devices.
+
+The connection failure was resolved when the user corrected Android Tailscale
+app split tunneling. Both routing to the Tailscale IP and hostname resolution
+had failed from the browsers. Browser Secure DNS changes did not resolve it.
+After collecting the result, the temporary port-8445 Tailscale Serve endpoint
+and port-8765 test server were stopped. Existing endpoints were preserved.
+
 ## What the GPU test establishes
 
-The browser returned no WebGPU adapter. Its missing results are recorded as
+The workbench browser returned no WebGPU adapter. Its missing results are recorded as
 an error, not as zero latency or a performance failure.
 
 The GPU experiment separately ran the actual shader through Dawn 0.6.2 and
@@ -83,9 +121,9 @@ design 117,649. The GPU also requires CPU tree construction, upload, readback,
 and reduction. Its CPU control is useful for isolating the cost of GPU leaf
 evaluation, but it is not a substitute for comparing against alpha-beta.
 
-There is no measured reason to require WebGPU for the next playable version.
-A hardware run could inform a later GPU redesign; it would not remove the need
-for a CPU fallback on the target devices.
+The phone run provides no reason to require WebGPU for the next playable
+version. Further device runs could inform a later GPU redesign; they would not
+remove the need for a CPU fallback on the target devices.
 
 ## Correctness and an existing server discrepancy
 
@@ -113,7 +151,7 @@ parallel path as the correctness oracle until the discrepancy is resolved.
 Connect the existing UI to the TypeScript worker. Add iterative deepening,
 cancel/reset handling, and a modest per-move time budget. Keep the last fully
 completed search result and limit cache memory if a cache is added. Test real
-phones and ordinary laptops, including Safari and Firefox, before choosing
+additional phones and ordinary laptops, including Safari and Firefox, before choosing
 difficulty labels. Retain the current Lisp server as a separate runnable version.
 
 JSCL remains a viable source-preservation experiment, especially at shallow

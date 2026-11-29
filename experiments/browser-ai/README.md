@@ -87,3 +87,7 @@ The initial native run used SBCL 2.5.2, extracted into a temporary directory fro
 Debian's package without a system installation. The test browser reports
 Chrome 158 on Linux, eight logical processors, and no WebGPU adapter. This is
 one test environment, not a representative sample of users' devices.
+
+The report also includes a completed user-run A52s test with a working WebGPU
+adapter, retained in `results/phone-a52s.json`. Adapter identity was masked.
+`summarize.mjs` validates its 300 search samples as well as the workbench data.

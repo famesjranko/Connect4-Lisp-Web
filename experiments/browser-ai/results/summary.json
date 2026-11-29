@@ -141,7 +141,172 @@
       "corpusEvaluations": 0
     }
   ],
-  "hardwareGpuMeasured": false,
+  "gpuEvidence": {
+    "workbenchAdapterAvailable": false,
+    "phoneWebGpuMeasured": true,
+    "phoneAdapterIdentityVerified": false
+  },
+  "phone": {
+    "device": "Samsung Galaxy A52s (user-reported)",
+    "environment": {
+      "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hardwareConcurrency": 6,
+      "secureContext": true,
+      "gpu": {
+        "available": true,
+        "info": {
+          "vendor": "",
+          "architecture": "",
+          "device": "",
+          "description": "",
+          "isFallbackAdapter": false
+        }
+      }
+    },
+    "timings": [
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "empty",
+        "medianMs": 4.699999988079071,
+        "minMs": 4.5,
+        "maxMs": 6.299999982118607
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "opening",
+        "medianMs": 4,
+        "minMs": 3.899999976158142,
+        "maxMs": 6
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "midgame",
+        "medianMs": 6.200000017881393,
+        "minMs": 6.199999988079071,
+        "maxMs": 6.5
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "win",
+        "medianMs": 1.0999999940395355,
+        "minMs": 1,
+        "maxMs": 1.2000000178813934
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "block",
+        "medianMs": 3.2999999821186066,
+        "minMs": 3.2000000178813934,
+        "maxMs": 3.5999999940395355
+      },
+      {
+        "engine": "WebGPU",
+        "fixture": "empty",
+        "medianMs": 66.7000000178814,
+        "minMs": 59.30000001192093,
+        "maxMs": 75.19999998807907
+      },
+      {
+        "engine": "WebGPU",
+        "fixture": "opening",
+        "medianMs": 99.10000002384186,
+        "minMs": 94.5,
+        "maxMs": 106.19999998807907
+      },
+      {
+        "engine": "WebGPU",
+        "fixture": "midgame",
+        "medianMs": 97,
+        "minMs": 80.59999999403954,
+        "maxMs": 100.59999999403954
+      },
+      {
+        "engine": "WebGPU",
+        "fixture": "win",
+        "medianMs": 59.60000002384186,
+        "minMs": 53.400000005960464,
+        "maxMs": 64.89999997615814
+      },
+      {
+        "engine": "WebGPU",
+        "fixture": "block",
+        "medianMs": 61.400000005960464,
+        "minMs": 55,
+        "maxMs": 84.09999999403954
+      },
+      {
+        "engine": "Exhaustive CPU control",
+        "fixture": "empty",
+        "medianMs": 221.40000000596046,
+        "minMs": 220.69999998807907,
+        "maxMs": 222.5
+      },
+      {
+        "engine": "Exhaustive CPU control",
+        "fixture": "opening",
+        "medianMs": 224.69999998807907,
+        "minMs": 224.5,
+        "maxMs": 225.60000002384186
+      },
+      {
+        "engine": "Exhaustive CPU control",
+        "fixture": "midgame",
+        "medianMs": 219.5,
+        "minMs": 219.09999999403954,
+        "maxMs": 219.7999999821186
+      },
+      {
+        "engine": "Exhaustive CPU control",
+        "fixture": "win",
+        "medianMs": 142.40000000596046,
+        "minMs": 142,
+        "maxMs": 143
+      },
+      {
+        "engine": "Exhaustive CPU control",
+        "fixture": "block",
+        "medianMs": 146.7000000178814,
+        "minMs": 146.69999998807907,
+        "maxMs": 147
+      },
+      {
+        "engine": "Compiled Lisp CPU",
+        "fixture": "empty",
+        "medianMs": 1176.199999988079,
+        "minMs": 1165.7000000178814,
+        "maxMs": 1190.5999999940395
+      },
+      {
+        "engine": "Compiled Lisp CPU",
+        "fixture": "opening",
+        "medianMs": 979.1999999880791,
+        "minMs": 956.1999999880791,
+        "maxMs": 993.4000000059605
+      },
+      {
+        "engine": "Compiled Lisp CPU",
+        "fixture": "midgame",
+        "medianMs": 2071.5999999940395,
+        "minMs": 2031.199999988079,
+        "maxMs": 2085.699999988079
+      },
+      {
+        "engine": "Compiled Lisp CPU",
+        "fixture": "win",
+        "medianMs": 188.90000000596046,
+        "minMs": 187,
+        "maxMs": 192.09999999403954
+      },
+      {
+        "engine": "Compiled Lisp CPU",
+        "fixture": "block",
+        "medianMs": 1023.6999999880791,
+        "minMs": 1014.5,
+        "maxMs": 1028
+      }
+    ],
+    "samplesChecked": 300
+  },
   "bundleSizes": [
     {
       "engine": "typescript",
