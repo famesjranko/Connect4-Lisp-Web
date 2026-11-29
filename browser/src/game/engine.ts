@@ -195,7 +195,7 @@ export function searchWithinBudget(
     },
   };
   const instantWins = winningColumns(position.board, position.turn);
-  const threats = winningColumns(position.board, opposite(position.turn));
+  const threats = instantWins.length === 0 ? winningColumns(position.board, opposite(position.turn)) : [];
   let completed: { column: Column; score: number; completedDepth: number; columns: ColumnScore[] } | undefined;
   const cap = Math.min(maxDepth, position.emptyCells);
   try {

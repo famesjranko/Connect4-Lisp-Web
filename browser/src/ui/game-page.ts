@@ -97,7 +97,8 @@ mobileDebugToggle.addEventListener("click", () => {
 });
 showDebug();
 document.addEventListener("keydown", event => {
-  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
+      event.target instanceof HTMLSelectElement) return;
 
   if (event.key.toLowerCase() === "n") {
     event.preventDefault();
@@ -105,7 +106,7 @@ document.addEventListener("keydown", event => {
     return;
   }
 
-  if (event.target instanceof HTMLElement && event.target.closest("select, input, button")) return;
+  if (event.target instanceof HTMLElement && event.target.closest("input, button")) return;
   const { legalColumns } = controller.view;
   if (legalColumns.length === 0) return;
   if (/^[1-7]$/.test(event.key)) {

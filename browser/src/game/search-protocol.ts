@@ -76,7 +76,13 @@ function readDiagnostics(value: unknown): SearchDiagnostics {
     } else throw new TypeError("Invalid column score");
   }
   if (new Set(columns.map(row => row.column)).size !== WIDTH) throw new TypeError("Duplicate scored column");
-  return { columns, instantWins: readColumns(value.instantWins), threats: readColumns(value.threats) };
+  const instantWins = readColumns(value.instantWins);
+  const threats = readColumns(value.threats);
+  const full = new Set(columns.filter(row => row.kind === "full").map(row => row.column));
+  if ([...instantWins, ...threats].some(column => full.has(column))) {
+    throw new TypeError("Tactical column is full");
+  }
+  return { columns, instantWins, threats };
 }
 
 function readResult(value: unknown): TimedResult {
@@ -86,13 +92,17 @@ function readResult(value: unknown): TimedResult {
       !isNonnegativeFinite(evaluations) || !Number.isSafeInteger(evaluations)) {
     throw new TypeError("Invalid computer search metrics");
   }
-  const metrics = { column, evaluations, elapsedMs, diagnostics: readDiagnostics(value.diagnostics) };
-  if (reason === "fallback" && score === null && completedDepth === null) {
+  const diagnostics = readDiagnostics(value.diagnostics);
+  const chosen = diagnostics.columns.find(row => row.column === column);
+  const metrics = { column, evaluations, elapsedMs, diagnostics };
+  if (reason === "fallback" && score === null && completedDepth === null &&
+      chosen?.kind === "unsearched" && !diagnostics.columns.some(row => "score" in row)) {
     return { ...metrics, reason, score, completedDepth };
   }
-  if ((reason === "deadline" || reason === "depth-limit") &&
-      typeof score === "number" && Number.isFinite(score) && isPositiveInteger(completedDepth)) {
-    return { ...metrics, reason, score, completedDepth };
+  if ((reason === "deadline" || reason === "depth-limit") && isPositiveInteger(completedDepth) &&
+      chosen?.kind === "exact" && chosen.score === score &&
+      !diagnostics.columns.some(row => row.kind === "unsearched")) {
+    return { ...metrics, reason, score: chosen.score, completedDepth };
   }
   throw new TypeError("Invalid computer search completion");
 }

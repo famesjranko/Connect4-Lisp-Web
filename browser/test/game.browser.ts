@@ -209,3 +209,45 @@ test("mobile Debug stays open and shows the scores for the next completed move",
   assert.match(await page.locator("#dbg-chose").innerText(), /Column [1-7]/);
   assert.match(await page.locator("#dbg-round-trip").innerText(), /^\d+\.\d ms$/);
 });
+
+test("desktop players can scroll to the timing rows in Hacker and Midnight", async () => {
+  // Given short desktop viewports in the two themes that use fixed backgrounds.
+  await page.setViewportSize({ width: 1366, height: 768 });
+  for (const theme of ["hacker", "midnight"]) {
+    await page.goto(baseURL + theme + ".html");
+    await page.locator(".cell").last().waitFor();
+    await page.locator("#debug-mode").check();
+
+    // When the player scrolls down to see Debug.
+    await page.mouse.wheel(0, 700);
+
+    // Then the round-trip row is inside the viewport.
+    await page.waitForFunction(() => {
+      const row = document.querySelector("#dbg-round-trip")?.getBoundingClientRect();
+      return row && row.top >= 0 && row.bottom <= innerHeight && window.scrollY > 0;
+    });
+  }
+});
+
+test("Terminal shows long score bounds without truncating them on a phone", async () => {
+  // Given AI Debug open in Terminal at phone width and depth three.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(baseURL + "terminal.html");
+  await page.locator("#game-settings-toggle").click();
+  await page.locator("#depth").selectOption("3");
+  await page.locator("#game-settings-toggle").click();
+  await page.locator("#mobile-debug-toggle").click();
+  await page.locator("#new-game").click();
+
+  // When the player drops three pieces in column three.
+  for (let turn = 0; turn < 3; turn++) {
+    await waitForStatus("Your turn");
+    await page.keyboard.press("3");
+  }
+  await page.waitForFunction(() => document.querySelector("#status-text")?.textContent !== "AI thinking...");
+
+  // Then the terminal-score bounds and the other column scores fit their cells.
+  const scores = page.locator("#dbg-scores .score");
+  assert((await scores.allInnerTexts()).includes("≤-50k"));
+  assert(await scores.evaluateAll(fields => fields.every(field => field.scrollWidth <= field.clientWidth)));
+});

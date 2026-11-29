@@ -10,7 +10,10 @@ function columnsLabel(columns: readonly Column[]): string {
 
 function scoreLabel(row: ColumnScore): string {
   if (!("score" in row)) return row.kind === "full" ? "Full" : "—";
-  if (row.kind === "upper-bound") return `≤${Math.ceil(row.score)}`;
+  if (row.kind === "upper-bound") {
+    const bound = Math.abs(row.score) >= 10_000 ? `${Math.ceil(row.score / 1_000)}k` : Math.ceil(row.score);
+    return `≤${bound}`;
+  }
   if (row.score === 50_000) return "WIN";
   if (row.score === -50_000) return "LOSS";
   return Number.isInteger(row.score) ? String(row.score) : row.score.toFixed(1);
@@ -58,7 +61,7 @@ export class DebugView {
       field.textContent = row ? scoreLabel(row) : "—";
       field.classList.toggle("best", result?.column === column);
       field.classList.toggle("x", row?.kind === "full");
-      field.title = row?.kind === "upper-bound" ? "Upper bound" : "";
+      field.title = row?.kind === "upper-bound" ? `Upper bound ${row.score}` : "";
     }
   }
 }
