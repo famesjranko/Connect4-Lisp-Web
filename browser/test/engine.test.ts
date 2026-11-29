@@ -50,10 +50,12 @@ test("expiry at the first iteration falls back to an open column when the center
   const now = () => ++reads <= 2 ? 0 : budgetMs;
 
   // When depth one runs and reaches the deadline before its result is accepted.
-  const { evaluations, ...result } = searchWithinBudget(moves, 4, budgetMs, now);
+  const { evaluations, diagnostics, ...result } = searchWithinBudget(moves, 4, budgetMs, now);
 
   // Then it reports the first open move in center-first order without a search score or depth.
   assert.ok(evaluations > 0);
+  assert.deepEqual(diagnostics.columns.find(row => row.column === 3), { column: 3, kind: "full" });
+  assert.ok(diagnostics.columns.every(row => row.kind === "unsearched" || row.kind === "full"));
   assert.deepEqual(result, {
     reason: "fallback",
     column: 2,
@@ -61,4 +63,26 @@ test("expiry at the first iteration falls back to an open column when the center
     completedDepth: null,
     elapsedMs: budgetMs,
   });
+});
+
+
+test("debug scores describe the completed search and identify the immediate threat", () => {
+  // Given a position where X threatens a vertical win in column four.
+  const moves = [3, 2, 3, 5, 3];
+  const maxDepth = 3;
+
+  // When the computer searches to the cap.
+  const result = searchWithinBudget(moves, maxDepth, 10, () => 0);
+
+  // Then the threat is identified and each score agrees with a full-window search or bounds it.
+  assert.deepEqual(result.diagnostics.threats, [3]);
+  assert.deepEqual(result.diagnostics.instantWins, []);
+  assert.equal(result.diagnostics.columns.length, 7);
+  assert.ok(result.diagnostics.columns.some(row => row.kind === "upper-bound"));
+  for (const row of result.diagnostics.columns) {
+    assert.ok("score" in row);
+    const exact = -search([...moves, row.column], maxDepth - 1).score;
+    if (row.kind === "exact") assert.equal(row.score + 0, exact + 0);
+    else assert.ok(row.score >= exact);
+  }
 });

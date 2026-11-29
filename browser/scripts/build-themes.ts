@@ -4,11 +4,14 @@ const themeSource = new URL("../../static/", import.meta.url);
 const output = new URL("../../dist/browser/", import.meta.url);
 const themes = ["modern", "arcade", "terminal", "neon", "paper", "midnight", "sunset", "hacker"];
 
-const debugRows = `<div class="debug-row"><span>Completed depth:</span><span id="dbg-depth">—</span></div>
-            <div class="debug-row"><span>Search time:</span><span id="dbg-time">—</span></div>
+const debugTiming = `<div class="debug-row"><span>Search time:</span><span id="dbg-time">—</span></div>
             <div class="debug-row"><span>Round trip:</span><span id="dbg-round-trip">—</span></div>
-            <div class="debug-row"><span>Score:</span><span id="dbg-score">—</span></div>
             <div class="debug-row"><span>Completion:</span><span id="dbg-reason">—</span></div>`;
+
+const mobileControls = `<button type="button" class="btn mobile-only" id="restart-game" hidden>New Game</button>
+            $1
+            <button type="button" class="mobile-only disclosure" id="game-settings-toggle" aria-expanded="false" aria-controls="settings-row">Game settings</button>
+            <button type="button" class="mobile-only disclosure" id="mobile-debug-toggle" aria-expanded="false" aria-controls="debug-panel">AI Debug</button>`;
 
 function replaceOne(html: string, pattern: RegExp, replacement: string): string {
   const matches = [...html.matchAll(pattern)];
@@ -24,8 +27,14 @@ function adaptTheme(source: string, theme: string): string {
   html = replaceOne(html, /<span class="status" id="status">/g, '<span class="status" id="status" role="status">');
   html = replaceOne(html, /<span class="stats" id="stats"><\/span>/g,
     '<span class="stats" id="stats"></span>\n            <button type="button" class="btn" id="retry-search" hidden>Retry</button>');
-  html = replaceOne(html, /(<div class="debug-panel" id="debug-panel">)[\s\S]*?(<div class="debug-chose">)/g,
-    `$1\n            ${debugRows}\n            $2`);
+  html = replaceOne(html, /<span>Depth:<\/span>(<span id="dbg-depth">)/g, '<span>Completed depth:</span>$1');
+  html = replaceOne(html, /(<div class="debug-chose">[^\n]+<\/div>)/g,
+    `<p id="dbg-bound-note" hidden>≤ means the score may be lower.</p>\n            $1\n            ${debugTiming}`);
+  html = replaceOne(html, /(<button class="btn" id="new-game">[^<]+<\/button>)/g, mobileControls);
+  html = replaceOne(html, /<select id="theme-dropdown"/g, '<select id="theme-dropdown" aria-label="Theme"');
+  const themeMenu = html.match(/<div class="theme-select">[\s\S]*?<\/select>\s*<\/div>/)?.[0];
+  if (!themeMenu) throw new Error(`Missing theme menu in ${theme}`);
+  html = html.replace(themeMenu, "").replace("</header>", `    ${themeMenu}\n        </header>`);
   html = replaceOne(html, /<option value="4" selected>4<\/option>/g, '<option value="4">4</option>');
   html = replaceOne(html, /<option value="8">8<\/option>/g,
     '<option value="8">8</option>\n                        <option value="9">9</option>\n                        <option value="10" selected>10</option>');

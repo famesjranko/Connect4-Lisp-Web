@@ -14,10 +14,18 @@ is `index.html`, which opens the Sunset theme. The build includes the other
 seven themes and their Latin webfonts. Open the HTTP URL in a browser that
 supports module workers.
 
-The Debug toggle shows the last search's completed depth, score, evaluation
-count, completion reason, search time, and main-thread round-trip time. The
-depth selector sets a cap. The default is 10, with 250 ms for each move. During
-a search, Resign remains available and `N` starts a new game from the keyboard.
+On a phone, the board comes before the game controls. Game settings
+opens the first-player and depth controls. AI Debug opens separately and
+stays open across moves. On desktop, use the Debug checkbox.
+
+Debug shows immediate wins and threats, scores by column, the chosen move,
+the completed depth, and timings. A score marked `≤` is an upper bound
+from a pruned search. When the deadline interrupts the first iteration,
+the fallback has no search score.
+
+The depth selector sets a cap. The default is 10, with 250 ms for each move.
+New Game and Resign remain available below the board on mobile. Press `N`
+to start a new game from the keyboard.
 
 ## Source map
 
@@ -50,7 +58,7 @@ node experiments/browser-ai/check-parity.mjs
 The Chromium suite serves the production build under a URL subpath. It
 plays a win and draw from the keyboard, opens and plays all eight themes at
 1366 px and 390 px widths, and covers computer-first play, reset, and retry
-after a worker load failure. The CPU checks compare fixed-depth search with
+after a worker load failure. It also checks the phone layout and Debug. The CPU checks compare fixed-depth search with
 the retained sequential Lisp fixture and seeded corpus.
 
 ## Timing and device coverage
@@ -64,9 +72,8 @@ gap of 16.8 ms in this sample.
 
 The Samsung Galaxy A52s completed a full game in Brave over Tailscale.
 The final move reached depth 7 with 91,456 evaluations, 250.0 ms search
-time, and 250.9 ms round-trip time. The phone run exposed a collision
-between the theme picker and the title. The browser tests now verify
-their separation at a 390 px viewport across all eight themes.
+time, and 250.9 ms round-trip time. The phone run informed the board-first layout. The browser tests verify
+the layout at a 390 px viewport across all eight themes.
 
 An ordinary laptop, Firefox, and Safari remain to be checked. The
 [benchmark report](../experiments/browser-ai/REPORT.md) contains the

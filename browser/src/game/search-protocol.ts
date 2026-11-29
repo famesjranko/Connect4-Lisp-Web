@@ -1,5 +1,6 @@
+import type { ColumnScore, SearchDiagnostics } from "./search-diagnostics.js";
 import type { TimedResult } from "./engine.js";
-import { CAPACITY, isColumn, type Column } from "./rules.js";
+import { CAPACITY, WIDTH, isColumn, type Column } from "./rules.js";
 
 export const MAX_DEPTH = 10;
 export const SEARCH_BUDGET_MS = 250;
@@ -50,6 +51,34 @@ export function readRequest(value: unknown): SearchRequest {
   return { ...identity, moves: columns, maxDepth, budgetMs };
 }
 
+function readColumns(value: unknown): Column[] {
+  if (!Array.isArray(value)) throw new TypeError("Invalid tactical columns");
+  const columns: readonly unknown[] = value;
+  const copy = Array.from(columns);
+  if (!copy.every(isColumn) || new Set(copy).size !== copy.length) {
+    throw new TypeError("Invalid tactical columns");
+  }
+  return copy;
+}
+
+function readDiagnostics(value: unknown): SearchDiagnostics {
+  if (!isRecord(value) || !Array.isArray(value.columns) || value.columns.length !== WIDTH) {
+    throw new TypeError("Invalid computer search diagnostics");
+  }
+  const rows: readonly unknown[] = value.columns;
+  const columns: ColumnScore[] = [];
+  for (const row of rows) {
+    if (!isRecord(row) || !isColumn(row.column)) throw new TypeError("Invalid scored column");
+    const { column, kind, score } = row;
+    if (kind === "full" || kind === "unsearched") columns.push({ column, kind });
+    else if ((kind === "exact" || kind === "upper-bound") && typeof score === "number" && Number.isFinite(score)) {
+      columns.push({ column, kind, score });
+    } else throw new TypeError("Invalid column score");
+  }
+  if (new Set(columns.map(row => row.column)).size !== WIDTH) throw new TypeError("Duplicate scored column");
+  return { columns, instantWins: readColumns(value.instantWins), threats: readColumns(value.threats) };
+}
+
 function readResult(value: unknown): TimedResult {
   if (!isRecord(value)) throw new TypeError("Invalid computer search result");
   const { column, score, evaluations, elapsedMs, completedDepth, reason } = value;
@@ -57,7 +86,7 @@ function readResult(value: unknown): TimedResult {
       !isNonnegativeFinite(evaluations) || !Number.isSafeInteger(evaluations)) {
     throw new TypeError("Invalid computer search metrics");
   }
-  const metrics = { column, evaluations, elapsedMs };
+  const metrics = { column, evaluations, elapsedMs, diagnostics: readDiagnostics(value.diagnostics) };
   if (reason === "fallback" && score === null && completedDepth === null) {
     return { ...metrics, reason, score, completedDepth };
   }

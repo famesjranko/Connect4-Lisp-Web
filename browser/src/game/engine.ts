@@ -1,3 +1,4 @@
+import { winningColumns, type ColumnScore, type SearchDiagnostics } from "./search-diagnostics.js";
 import {
   CAPACITY, HEIGHT, LINES, MOVE_ORDER, canDrop, drop, opposite, replay, undoDrop,
   type Board, type Column, type Piece, type Player, type Position,
@@ -13,6 +14,7 @@ interface SearchMetrics {
   readonly column: Column;
   readonly evaluations: number;
   readonly elapsedMs: number;
+  readonly diagnostics: SearchDiagnostics;
 }
 
 export type TimedResult = SearchMetrics & (
@@ -107,6 +109,7 @@ function searchDepth(
   { board, turn, emptyCells, outcome }: Position,
   depth: number,
   traversal: Traversal,
+  rootScores?: ColumnScore[],
 ): { column: Column | null; score: number } {
   let column: Column | null = null;
 
@@ -120,14 +123,23 @@ function searchDepth(
       return heuristic(board, player);
     }
 
+    const scores = ply === 0 ? rootScores : undefined;
     for (const move of MOVE_ORDER) {
-      if (!canDrop(board, move)) continue;
+      if (!canDrop(board, move)) {
+        scores?.push({ column: move, kind: "full" });
+        continue;
+      }
       const win = drop(board, move, player);
       let score: number;
       try {
         score = -negamax(opposite(player), empty - 1, win !== undefined, -beta, -alpha);
       } finally {
         undoDrop(board, move);
+      }
+      if (scores) {
+        // A child that fails low may have cut off before proving an exact score.
+        const exact = score > alpha || depth === 1 || win !== undefined || empty === 1;
+        scores.push({ column: move, kind: exact ? "exact" : "upper-bound", score });
       }
       if (score > alpha) {
         alpha = score;
@@ -182,15 +194,18 @@ export function searchWithinBudget(
       if (++visits % 32 === 0) checkTime();
     },
   };
-  let completed: { column: Column; score: number; completedDepth: number } | undefined;
+  const instantWins = winningColumns(position.board, position.turn);
+  const threats = winningColumns(position.board, opposite(position.turn));
+  let completed: { column: Column; score: number; completedDepth: number; columns: ColumnScore[] } | undefined;
   const cap = Math.min(maxDepth, position.emptyCells);
   try {
     checkTime();
     for (let depth = 1; depth <= cap; depth++) {
-      const { column, score } = searchDepth(position, depth, traversal);
+      const columns: ColumnScore[] = [];
+      const { column, score } = searchDepth(position, depth, traversal, columns);
       checkTime();
       if (column === null) throw new Error("Search returned no move for a playable position");
-      completed = { column, score, completedDepth: depth };
+      completed = { column, score, completedDepth: depth, columns };
     }
   } catch (error) {
     if (error !== DEADLINE) throw error;
@@ -198,8 +213,15 @@ export function searchWithinBudget(
 
   const metrics = { evaluations: traversal.evaluations, elapsedMs: now() - start };
   if (completed) {
-    const reason = completed.completedDepth === cap ? "depth-limit" : "deadline";
-    return { ...completed, ...metrics, reason };
+    const { columns, ...result } = completed;
+    const reason = result.completedDepth === cap ? "depth-limit" : "deadline";
+    return { ...result, ...metrics, diagnostics: { columns, instantWins, threats }, reason };
   }
-  return { column: fallback, score: null, completedDepth: null, ...metrics, reason: "fallback" };
+  const columns: ColumnScore[] = MOVE_ORDER.map(column => ({
+    column, kind: canDrop(position.board, column) ? "unsearched" : "full",
+  }));
+  return {
+    column: fallback, score: null, completedDepth: null, ...metrics,
+    diagnostics: { columns, instantWins, threats }, reason: "fallback",
+  };
 }

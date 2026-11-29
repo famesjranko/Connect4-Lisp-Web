@@ -1,8 +1,8 @@
-import { GameController, type GameStatus, type GameView, type SearchStats } from "../game/controller.js";
+import { GameController, type GameStatus, type GameView } from "../game/controller.js";
 import { isColumn } from "../game/rules.js";
-import { SEARCH_BUDGET_MS } from "../game/search-protocol.js";
 import { WorkerSearchClient } from "../game/worker-client.js";
 import { BoardView } from "./board-view.js";
+import { DebugView } from "./debug-view.js";
 
 function element<K extends keyof HTMLElementTagNameMap>(id: string, tag: K): HTMLElementTagNameMap[K] {
   const node = document.querySelector(tag + "#" + id);
@@ -13,6 +13,9 @@ function element<K extends keyof HTMLElementTagNameMap>(id: string, tag: K): HTM
 
 const newGameButton = element("new-game", "button");
 const newGameLabel = newGameButton.textContent;
+const restartButton = element("restart-game", "button");
+const settingsToggle = element("game-settings-toggle", "button");
+const mobileDebugToggle = element("mobile-debug-toggle", "button");
 const retryButton = element("retry-search", "button");
 const depth = element("depth", "select");
 const aiFirst = element("ai-first-toggle", "input");
@@ -23,14 +26,7 @@ const initialStatus = statusText.textContent;
 const spinner = element("spinner", "span");
 const stats = element("stats", "span");
 const debug = element("debug-mode", "input");
-const debugPanel = element("debug-panel", "div");
-const debugDepth = element("dbg-depth", "span");
-const debugTime = element("dbg-time", "span");
-const debugRoundTrip = element("dbg-round-trip", "span");
-const debugScore = element("dbg-score", "span");
-const debugReason = element("dbg-reason", "span");
-const debugChose = element("dbg-chose", "span");
-
+const debugView = new DebugView(element("debug-panel", "div"));
 const controller = new GameController(new WorkerSearchClient(), render);
 const boardElement = element("board", "div");
 boardElement.tabIndex = -1;
@@ -52,21 +48,6 @@ function statusMessage(game: GameStatus): string | null {
   }
 }
 
-function renderSearch(result: SearchStats | null): void {
-  stats.textContent = result ? `${result.evaluations.toLocaleString()} positions` : "";
-  debugDepth.textContent = result?.completedDepth?.toString() ?? "—";
-  debugTime.textContent = result ? `${result.elapsedMs.toFixed(1)} ms` : "—";
-  debugRoundTrip.textContent = result ? `${result.roundTripMs.toFixed(1)} ms` : "—";
-  debugScore.textContent = result?.score?.toFixed(2) ?? "—";
-  debugChose.textContent = result ? `Column ${result.column + 1}` : "—";
-  switch (result?.reason) {
-    case "depth-limit": debugReason.textContent = "Depth limit"; break;
-    case "deadline": debugReason.textContent = `${SEARCH_BUDGET_MS} ms deadline`; break;
-    case "fallback": debugReason.textContent = "Legal fallback"; break;
-    default: debugReason.textContent = "—";
-  }
-}
-
 function render(game: GameView): void {
   const { kind } = game.status;
   const active = isActive(kind);
@@ -77,12 +58,14 @@ function render(game: GameView): void {
   settings.classList.toggle("locked", active);
   depth.disabled = aiFirst.disabled = active;
   retryButton.hidden = kind !== "error";
+  restartButton.hidden = !active;
 
   statusText.textContent = statusMessage(game.status);
   spinner.classList.toggle("active", kind === "computer");
   status.classList.toggle("win", kind === "win" && game.status.winner === "human");
   status.classList.toggle("lose", kind === "win" && game.status.winner === "computer");
-  renderSearch(game.search);
+  stats.textContent = game.search ? `${game.search.evaluations.toLocaleString()} positions` : "";
+  debugView.render(game.search, Number(depth.value));
 }
 
 function startGame(): void {
@@ -94,14 +77,25 @@ newGameButton.addEventListener("click", () => {
   if (isActive(controller.view.status.kind)) controller.resign();
   else startGame();
 });
+restartButton.addEventListener("click", startGame);
+settingsToggle.addEventListener("click", () => {
+  settingsToggle.setAttribute("aria-expanded", String(settingsToggle.getAttribute("aria-expanded") !== "true"));
+});
 retryButton.addEventListener("click", () => controller.retry());
 aiFirst.addEventListener("change", () => {
   element("label-you", "span").classList.toggle("active", !aiFirst.checked);
   element("label-ai", "span").classList.toggle("active", aiFirst.checked);
 });
-debug.addEventListener("change", () => {
-  debugPanel.style.display = debug.checked ? "block" : "none";
+function showDebug(): void {
+  debugView.setVisible(debug.checked);
+  mobileDebugToggle.setAttribute("aria-expanded", String(debug.checked));
+}
+debug.addEventListener("change", showDebug);
+mobileDebugToggle.addEventListener("click", () => {
+  debug.checked = !debug.checked;
+  showDebug();
 });
+showDebug();
 document.addEventListener("keydown", event => {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
 

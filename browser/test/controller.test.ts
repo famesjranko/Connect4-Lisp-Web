@@ -33,6 +33,7 @@ function resultFor(column: Column): TimedResult {
     score: 3,
     completedDepth: 2,
     reason: "depth-limit",
+    diagnostics: { columns: [], instantWins: [], threats: [] },
     evaluations: 13,
     elapsedMs: 1,
   };

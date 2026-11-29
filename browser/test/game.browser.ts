@@ -167,6 +167,7 @@ test("every theme can be opened and played at desktop and phone widths", async (
     for (const theme of themes) {
       await page.locator("#theme-dropdown").selectOption(theme);
       await page.waitForURL(baseURL + theme);
+      if (width === 390) await page.locator("#game-settings-toggle").click();
       await page.locator("#depth").selectOption("1");
       await page.locator("#new-game").click();
       await page.keyboard.press("ArrowLeft");
@@ -179,9 +180,32 @@ test("every theme can be opened and played at desktop and phone widths", async (
       if (width === 390) {
         const picker = await page.locator(".theme-select").boundingBox();
         const title = await page.locator("h1").boundingBox();
-        assert(picker && title && picker.y + picker.height <= title.y, theme);
+        assert(picker && title && title.x + title.width <= picker.x, theme);
+        const board = await page.locator("#board").boundingBox();
+        const action = await page.locator("#new-game").boundingBox();
+        assert(board && action && board.y + board.height <= action.y, theme);
       }
     }
   }
   assert.equal(themes.length, 8);
+});
+
+test("mobile Debug stays open and shows the scores for the next completed move", async () => {
+  // Given a phone-width game with Debug open while settings remain collapsed.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openGame();
+  await page.locator("#mobile-debug-toggle").click();
+  assert.equal(await page.locator("#settings-row").isVisible(), false);
+  await page.locator("#new-game").click();
+
+  // When the player selects a column.
+  await page.locator('[data-col="3"]').click();
+  await waitForStatus("Your turn");
+
+  // Then Debug shows all seven scores, the chosen move, and the measured round trip.
+  assert.equal(await page.locator("#mobile-debug-toggle").getAttribute("aria-expanded"), "true");
+  assert.equal(await page.locator("#dbg-scores .score").count(), 7);
+  assert.equal(await page.locator("#dbg-scores .score.best").count(), 1);
+  assert.match(await page.locator("#dbg-chose").innerText(), /Column [1-7]/);
+  assert.match(await page.locator("#dbg-round-trip").innerText(), /^\d+\.\d ms$/);
 });
