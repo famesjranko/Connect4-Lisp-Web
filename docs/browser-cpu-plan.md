@@ -1,6 +1,7 @@
 # Browser CPU game: decision and implementation plan
 
-Status: engine design accepted; playable integration not implemented.
+Status: engine design accepted. See the [browser implementation](../browser/README.md)
+for build instructions, verification, and device coverage.
 Decision date: 2026-11-29.
 Target: phones and ordinary laptops.
 

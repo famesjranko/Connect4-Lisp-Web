@@ -6,7 +6,8 @@
   "scripts": {
     "build:engine": "tsc -p tsconfig.engine.json",
     "build": "tsc -p tsconfig.tools.json && node --experimental-strip-types scripts/build-themes.ts && tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
-    "test": "npm run build && tsc -p tsconfig.test.json && node --test .test-build/test/*.test.js"
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test .test-build/test/*.test.js",
+    "test:browser": "npm run build && tsc -p tsconfig.test.json && node --test .test-build/test/*.browser.js"
   },
   "devDependencies": {
     "@types/node": "22.20.7",

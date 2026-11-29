@@ -1,0 +1,180 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { extname, resolve, sep } from "node:path";
+import { after, before, test } from "node:test";
+import { chromium, type Browser, type Page } from "playwright";
+
+const prefix = "/games/connect4/";
+const assets = resolve(import.meta.dirname, "../../../dist/browser");
+const mimeTypes: Record<string, string> = {
+  ".html": "text/html",
+  ".css": "text/css",
+  ".js": "text/javascript",
+  ".woff2": "font/woff2",
+};
+let blockWorker = false;
+const requests: string[] = [];
+const server = createServer(async (request, response) => {
+  const path = request.url ?? "";
+  requests.push(path);
+  const relative = path.slice(prefix.length) || "index.html";
+  const file = resolve(assets, relative);
+  if (!path.startsWith(prefix) || !file.startsWith(assets + sep) ||
+      (blockWorker && relative === "game/worker.js")) {
+    response.writeHead(404).end();
+    return;
+  }
+  try {
+    const body = await readFile(file);
+    response.writeHead(200, { "Content-Type": mimeTypes[extname(file)] ?? "text/plain" }).end(body);
+  } catch {
+    response.writeHead(404).end();
+  }
+});
+
+let browser: Browser;
+let baseURL: string;
+let page: Page;
+
+before(async () => {
+  await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
+  const address = server.address();
+  assert(address && typeof address !== "string");
+  baseURL = `http://127.0.0.1:${address.port}${prefix}`;
+  browser = await chromium.launch();
+  page = await browser.newPage();
+  page.setDefaultTimeout(2_500);
+});
+
+after(async () => {
+  await browser?.close();
+  server.close();
+});
+
+async function waitForStatus(text: string): Promise<void> {
+  await page.waitForFunction(expected => document.querySelector("#status-text")?.textContent === expected, text);
+}
+
+async function openGame(): Promise<void> {
+  await page.goto(baseURL);
+  await page.locator(".cell").last().waitFor();
+}
+
+const games = [
+  { outcome: "You win!", humanMoves: "46321", pieces: 9 },
+  { outcome: "Draw", humanMoves: "541425625754261131377", pieces: 42 },
+];
+
+for (const { outcome, humanMoves, pieces } of games) {
+  test(`the static game completes with ${outcome}`, async () => {
+    // Given a subpath host that serves only static files and a depth-one opponent.
+    requests.length = 0;
+    await openGame();
+    await page.locator("#depth").selectOption("1");
+    await page.locator("#new-game").click();
+
+    // When the player uses the keyboard to complete the fixture game.
+    for (const key of humanMoves) {
+      await waitForStatus("Your turn");
+      await page.keyboard.press(key);
+    }
+    await waitForStatus(outcome);
+
+    // Then the final board and worker request match the fixture without game API calls.
+    assert.equal(await page.locator(".cell.player, .cell.ai").count(), pieces);
+    assert.equal(await page.locator(".cell.winning").count(), outcome === "Draw" ? 0 : 4);
+    assert(requests.includes(prefix + "game/worker.js"));
+    assert.deepEqual(requests.filter(path => !path.startsWith(prefix) && path !== "/favicon.ico"), []);
+  });
+}
+
+test("a computer-first game makes a move in a real worker", async () => {
+  // Given the static game with the computer set to go first.
+  await openGame();
+  await page.locator("label.toggle-switch").click();
+
+  // When the player starts the game.
+  const worker = page.waitForEvent("worker");
+  await page.locator("#new-game").click();
+  await waitForStatus("Your turn");
+
+  // Then the worker is loaded below the same URL subpath and the board contains its opening move.
+  assert.equal((await worker).url(), baseURL + "game/worker.js");
+  assert.equal(await page.locator(".cell.ai").count(), 1);
+  assert.equal(await page.locator(".cell.player").count(), 0);
+});
+
+test("reset during search leaves an empty board for the next game", async () => {
+  // Given an active human-first game with a worker ready to load.
+  await openGame();
+  await page.locator("#new-game").click();
+
+  // When the player makes a move and resets before the worker can reply.
+  const statuses = await page.evaluate(() => {
+    const status = document.querySelector("#status-text");
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "4" }));
+    const before = status?.textContent;
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "n" }));
+    return [before, status?.textContent];
+  });
+
+  // Then input locks during search and the new game can complete its own turn without a stale piece.
+  assert.deepEqual(statuses, ["AI thinking...", "Your turn"]);
+  assert.equal(await page.locator(".cell.player, .cell.ai").count(), 0);
+  await page.keyboard.press("4");
+  await waitForStatus("Your turn");
+  assert.equal(await page.locator(".cell.player, .cell.ai").count(), 2);
+});
+
+test("a failed worker can be retried from the board at the time it failed", async () => {
+  // Given a host that temporarily fails to load the worker.
+  blockWorker = true;
+  try {
+    await openGame();
+
+    // When the player moves and then retries after the worker becomes available.
+    await page.locator("#new-game").click();
+    await page.keyboard.press("4");
+    await page.locator("#retry-search").waitFor();
+    assert.equal(await page.locator(".cell.player").count(), 1);
+    assert.equal(await page.locator(".cell.ai").count(), 0);
+    blockWorker = false;
+    await page.locator("#retry-search").click();
+    await waitForStatus("Your turn");
+
+    // Then the computer completes the original turn and the busy indicator clears.
+    assert.equal(await page.locator(".cell.player").count(), 1);
+    assert.equal(await page.locator(".cell.ai").count(), 1);
+    assert.equal(await page.locator("#spinner.active").count(), 0);
+  } finally {
+    blockWorker = false;
+  }
+});
+
+test("every theme can be opened and played at desktop and phone widths", async () => {
+  // Given the theme menu on the default static page.
+  await openGame();
+  const themes = await page.locator("#theme-dropdown option").evaluateAll(options =>
+    options.map(option => (option as HTMLOptionElement).value)
+  );
+
+  // When each theme is selected at both viewport sizes.
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const theme of themes) {
+      await page.locator("#theme-dropdown").selectOption(theme);
+      await page.waitForURL(baseURL + theme);
+      await page.locator("#depth").selectOption("1");
+      await page.locator("#new-game").click();
+      await page.keyboard.press("ArrowLeft");
+      await page.keyboard.press("Enter");
+      await waitForStatus("Your turn");
+
+      // Then the board renders one move for each side and the document fits the viewport.
+      assert.equal(await page.locator(".cell.player, .cell.ai").count(), 2, theme);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), theme);
+    }
+  }
+  assert.equal(themes.length, 8);
+});
