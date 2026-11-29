@@ -10,10 +10,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: browser-pages-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 env:
   CONNECT4_NODE_VERSION: "22.23.3"
 
@@ -44,12 +40,18 @@ jobs:
   deploy:
     name: Deploy to Cloudflare Pages
     needs: check
+    permissions:
+      contents: read
+      pull-requests: read
     if: >-
       (github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository) ||
       (github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    concurrency:
+      group: browser-pages-deploy-${{ github.event.pull_request.number || github.ref }}
+      queue: max
     environment:
       name: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
       url: ${{ steps.pages.outputs.url }}
@@ -62,6 +64,22 @@ jobs:
         with:
           name: browser-pages
           path: site
+      - run: npm install --no-save --no-package-lock wrangler@4.169.0
+      - name: Verify the commit is current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONNECT4_PR_NUMBER: ${{ github.event.pull_request.number }}
+          CONNECT4_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [[ -n "$CONNECT4_PR_NUMBER" ]]; then
+            current=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$CONNECT4_PR_NUMBER" --jq 'select(.state == "open") | .head.sha')
+          else
+            current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          fi
+          if [[ "$current" != "$CONNECT4_SHA" ]]; then
+            echo "::error::This build is superseded or its pull request has closed."
+            exit 1
+          fi
       - name: Upload the checked build
         id: pages
         env:
@@ -78,7 +96,7 @@ jobs:
             branch="pr-$CONNECT4_PR_NUMBER"
             url="https://$branch.connect4-lisp-web.pages.dev"
           fi
-          npx --yes wrangler@4.169.0 pages deploy site \
+          ./node_modules/.bin/wrangler pages deploy site \
             --project-name=connect4-lisp-web --branch="$branch" \
             --commit-hash="$CONNECT4_SHA" --commit-dirty=false
           printf 'url=%s\n' "$url" >> "$GITHUB_OUTPUT"
