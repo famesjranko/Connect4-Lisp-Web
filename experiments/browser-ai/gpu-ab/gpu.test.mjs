@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test, { after, before, mock } from "node:test";
 import { create, globals } from "./.dawn/node_modules/webgpu/index.js";
-import { search as cpuSearch } from "../cpu/src/engine.ts";
+import { search as cpuSearch } from "../cpu/dist/engine.js";
 import { fixtures } from "../fixtures.mjs";
 import { init, search } from "./gpu.mjs";
 

@@ -123,8 +123,12 @@ then call `session.close()`. This is how the final CPU/Lisp worker runs were
 collected. Do not run engines concurrently when measuring speed.
 
 Build the Lisp module with `npm ci` and `npm run build` in `lisp/` before using
-it. The TypeScript build output is checked in; rebuild with those commands in
-`cpu/` after changing its source.
+it. Build the TypeScript CPU module before starting the benchmark server:
+
+```sh
+npm --prefix browser ci
+npm --prefix experiments/browser-ai/cpu run build
+```
 
 Run `node experiments/browser-ai/check-parity.mjs <module-path> <output-json>`
 from the repository root to compare an engine with the retained native corpus.

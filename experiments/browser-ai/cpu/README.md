@@ -1,12 +1,13 @@
-# Connect Four browser CPU prototype
+# Connect Four browser CPU benchmark
 
-The checked-in `dist/` directory contains ES modules with no runtime dependencies. Copy it as a unit to a static host or import the engine directly from this directory. Use Node 22 for the build and local checks.
+The benchmark builds the [browser engine](../../../browser/src/game/engine.ts) into
+`dist/` so the experiment server can load it alongside the other engines.
+Run these commands from the repository root with Node 22.
 
 ```sh
-npm ci
-npm run build
-npm test
-npm run bench
+npm --prefix browser ci
+npm --prefix experiments/browser-ai/cpu test
+npm --prefix experiments/browser-ai/cpu run bench
 ```
 
 ```js
@@ -15,13 +16,9 @@ import { evaluate, search } from "./dist/engine.js";
 const moves = [3, 2, 3, 4];
 const scoreForX = evaluate(moves, "x");
 const { column, score, evaluations } = search(moves, 4);
-
-const worker = new Worker(new URL("./dist/worker.js", import.meta.url), { type: "module" });
-worker.addEventListener("message", ({ data }) => console.log(data));
-worker.postMessage({ id: 1, moves, depth: 4 });
 ```
 
-Moves alternate starting with X and use columns 0 through 6. Both functions throw on malformed histories, moves into full columns, and moves after a win or draw. `evaluate` scores the position from the supplied player's perspective. `search` scores from the next player's perspective and counts terminal and horizon evaluations. Depth is a nonnegative safe integer in plies from the supplied position. A finished game or depth zero returns `column: null` and one evaluation. The worker echoes `id` with the search result or an `error` string.
+Moves alternate starting with X and use columns 0 through 6. Both functions throw on malformed histories, moves into full columns, and moves after a win or draw. `evaluate` scores the position from the supplied player's perspective. `search` scores from the next player's perspective and counts terminal and horizon evaluations. Depth is a nonnegative safe integer in plies from the supplied position. A finished game or depth zero returns `column: null` and one evaluation.
 
 ## Comparison with Lisp
 
@@ -30,7 +27,7 @@ Moves alternate starting with X and use columns 0 through 6. Both functions thro
 - The port rounds the weight and each mixed integer and single-float operation with `Math.fround` to reproduce the default SBCL arithmetic. Plain JavaScript double arithmetic changes scores and can change the order of close scores. A Lisp compiler or GPU kernel that changes literal precision, fuses operations, or changes rounding could diverge.
 - The port uses one sequential alpha-beta search without a transposition table. The Lisp reference uses a randomized Zobrist transposition table even in its sequential search. The service dispatches to a parallel root search at depth 4 and above. Search counts and timings include those algorithm differences. Treat parity as observed for the cases below.
 
-I compared the port with SBCL 2.5.2 using the repository's `static` and sequential `minimax-a-b` functions. All 15 shared search cases matched exactly for column and numeric score. A separate seeded sample of 100 legal histories yielded 200 matching static evaluations and 400 matching search results at depths 1, 2, 4, and 6. All 29 tests passed, and each failed under at least one deliberate change in a temporary copy. The worker test exercises the message handler with a Node shim.
+I compared the port with SBCL 2.5.2 using the repository's `static` and sequential `minimax-a-b` functions. All 15 shared search cases matched exactly for column and numeric score. A separate seeded sample of 100 legal histories yielded 200 matching static evaluations and 400 matching search results at depths 1, 2, 4, and 6. All 29 tests passed, and each failed under at least one deliberate change in a temporary copy. That prototype included a worker message-handler test.
 
 ## Fixture benchmark
 

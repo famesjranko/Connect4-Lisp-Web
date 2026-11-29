@@ -1,18 +1,10 @@
 {
-  "name": "connect4-browser-cpu",
-  "version": "0.1.0",
+  "name": "connect4-browser-cpu-benchmarks",
   "private": true,
   "type": "module",
-  "exports": {
-    ".": "./dist/engine.js",
-    "./worker": "./dist/worker.js"
-  },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "npm --prefix ../../../browser run build:engine -- --outDir ../experiments/browser-ai/cpu/dist",
     "test": "npm run build && node --test test/*.test.mjs",
     "bench": "node bench.mjs"
-  },
-  "devDependencies": {
-    "typescript": "5.9.3"
   }
 }
