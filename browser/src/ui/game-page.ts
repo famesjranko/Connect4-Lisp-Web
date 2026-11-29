@@ -30,7 +30,13 @@ const debugView = new DebugView(element("debug-panel", "div"));
 const controller = new GameController(new WorkerSearchClient(), render);
 const boardElement = element("board", "div");
 boardElement.tabIndex = -1;
-const board = new BoardView(boardElement, column => controller.play(column));
+let inputReady = false;
+let revision = -1;
+let renderVersion = 0;
+let pendingDrop: Promise<void> | null = null;
+const board = new BoardView(boardElement, column => {
+  if (inputReady) controller.play(column);
+});
 
 function isActive(kind: GameStatus["kind"]): boolean {
   return kind === "human" || kind === "computer" || kind === "error";
@@ -48,24 +54,56 @@ function statusMessage(game: GameStatus): string | null {
   }
 }
 
-function render(game: GameView): void {
-  const { kind } = game.status;
+function renderControls(kind: GameStatus["kind"]): void {
   const active = isActive(kind);
-  board.render(game);
-
   newGameButton.textContent = active ? "Resign" : newGameLabel;
   newGameButton.classList.toggle("game-active", active);
   settings.classList.toggle("locked", active);
   depth.disabled = aiFirst.disabled = active;
   retryButton.hidden = kind !== "error";
   restartButton.hidden = !active;
+}
 
+function renderStatus(game: GameView): void {
+  const { kind } = game.status;
   statusText.textContent = statusMessage(game.status);
   spinner.classList.toggle("active", kind === "computer");
   status.classList.toggle("win", kind === "win" && game.status.winner === "human");
   status.classList.toggle("lose", kind === "win" && game.status.winner === "computer");
   stats.textContent = game.search ? `${game.search.evaluations.toLocaleString()} positions` : "";
   debugView.render(game.search, Number(depth.value));
+}
+
+function render(game: GameView): void {
+  const version = ++renderVersion;
+  if (revision !== game.revision) {
+    revision = game.revision;
+    board.cancelDrop();
+    pendingDrop = null;
+  }
+  inputReady = false;
+  board.lock();
+  renderControls(game.status.kind);
+
+  const present = () => {
+    if (version !== renderVersion) return;
+    const drop = board.paint(game);
+    pendingDrop = drop;
+    // Search can start while the human token falls. The reply waits for its turn to render.
+    if (game.status.kind === "computer") renderStatus(game);
+    const finish = () => {
+      if (version !== renderVersion) return;
+      pendingDrop = null;
+      board.finish(game);
+      inputReady = game.status.kind === "human";
+      if (game.status.kind !== "computer") renderStatus(game);
+    };
+    if (drop) void drop.then(finish);
+    else finish();
+  };
+
+  if (pendingDrop) void pendingDrop.then(present);
+  else present();
 }
 
 function startGame(): void {
@@ -106,7 +144,7 @@ document.addEventListener("keydown", event => {
     return;
   }
 
-  if (event.target instanceof HTMLElement && event.target.closest("input, button")) return;
+  if (!inputReady || (event.target instanceof HTMLElement && event.target.closest("input, button"))) return;
   const { legalColumns } = controller.view;
   if (legalColumns.length === 0) return;
   if (/^[1-7]$/.test(event.key)) {

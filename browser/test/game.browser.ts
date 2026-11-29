@@ -43,7 +43,7 @@ before(async () => {
   assert(address && typeof address !== "string");
   baseURL = `http://127.0.0.1:${address.port}${prefix}`;
   browser = await chromium.launch();
-  page = await browser.newPage();
+  page = await browser.newPage({ reducedMotion: "reduce" });
   page.setDefaultTimeout(2_500);
 });
 
@@ -250,4 +250,45 @@ test("Terminal shows long score bounds without truncating them on a phone", asyn
   const scores = page.locator("#dbg-scores .score");
   assert((await scores.allInnerTexts()).includes("≤-50k"));
   assert(await scores.evaluateAll(fields => fields.every(field => field.scrollWidth <= field.clientWidth)));
+});
+
+test("the winning computer token drops after the player's token and before the win is shown", async () => {
+  // Given a game one turn away from a computer win.
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  try {
+    await openGame();
+    await page.locator("#depth").selectOption("1");
+    await page.locator("#new-game").click();
+    for (const key of "4255") {
+      await waitForStatus("Your turn");
+      await page.keyboard.press(key);
+    }
+    await waitForStatus("Your turn");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    const events = await page.evaluateHandle(() => {
+      const events: string[] = [];
+      for (const type of ["animationstart", "animationend"]) {
+        document.querySelector("#board")?.addEventListener(type, event => {
+          if (!(event instanceof AnimationEvent) || event.animationName !== "warm-drop" ||
+              !(event.target instanceof HTMLElement)) return;
+          const role = event.target.classList.contains("ai") ? "AI" : "player";
+          events.push(`${role} ${event.type}`);
+        });
+      }
+      return events;
+    });
+
+    // When the player makes the last move and the computer replies.
+    await page.keyboard.press("7");
+    await waitForStatus("AI wins");
+
+    // Then both tokens have landed in order and the winning line is visible.
+    assert.deepEqual(await events.jsonValue(), [
+      "player animationstart", "player animationend", "AI animationstart", "AI animationend",
+    ]);
+    assert.equal(await page.locator(".cell.winning").count(), 4);
+  } finally {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+  }
 });

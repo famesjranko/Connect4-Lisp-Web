@@ -6,6 +6,7 @@ export class BoardView {
   private readonly columns = new Map<Column, HTMLElement>();
   private previousCells: readonly Cell[] = [];
   private revision = -1;
+  private dropVersion = 0;
   private selected: Column = 3;
 
   constructor(
@@ -17,7 +18,6 @@ export class BoardView {
         const cell = document.createElement("div");
         cell.className = "cell";
         cell.addEventListener("click", () => this.play(column));
-        cell.addEventListener("animationend", () => cell.classList.remove("dropping"));
         this.cells[column * HEIGHT + row] = cell;
         this.board.append(cell);
       }
@@ -37,28 +37,61 @@ export class BoardView {
     }
   }
 
-  render(game: GameView): void {
+  lock(): void {
+    this.board.classList.add("input-locked");
+    this.renderColumns([]);
+  }
+
+  cancelDrop(): void {
+    this.dropVersion++;
+    for (const cell of this.cells) cell.classList.remove("dropping");
+  }
+
+  paint(game: GameView): Promise<void> | null {
     if (this.revision !== game.revision && game.cells.every(piece => piece === 0)) {
       this.selected = 3;
       this.previousCells = [];
     }
     this.revision = game.revision;
-
-    const winningLine = game.status.kind === "win" ? game.status.line : undefined;
-    this.board.classList.toggle("input-locked", game.status.kind !== "human");
+    const dropVersion = ++this.dropVersion;
+    const dropped: HTMLElement[] = [];
     for (const [index, cell] of this.cells.entries()) {
       const piece = game.cells[index];
-      if (piece !== this.previousCells[index]) {
-        cell.className = "cell";
-        if (piece) {
-          const row = index % HEIGHT;
-          cell.style.setProperty("--drop-distance", `${-(HEIGHT - row) * 58}px`);
-          cell.classList.add(piece === game.humanPiece ? "player" : "ai", "dropping");
-        }
-      }
-      cell.classList.toggle("winning", winningLine?.includes(index) ?? false);
+      cell.classList.remove("winning");
+      if (piece === this.previousCells[index]) continue;
+
+      cell.className = "cell";
+      if (!piece) continue;
+      cell.classList.add(piece === game.humanPiece ? "player" : "ai");
+      if (game.status.kind === "resigned") continue;
+
+      const row = index % HEIGHT;
+      cell.style.setProperty("--drop-distance", `${-(HEIGHT - row) * 58}px`);
+      cell.classList.add("dropping");
+      dropped.push(cell);
     }
     this.previousCells = game.cells;
+
+    const animations = dropped.flatMap(cell =>
+      cell.getAnimations().filter(animation => animation instanceof CSSAnimation)
+    );
+    const settle = () => {
+      if (dropVersion === this.dropVersion) {
+        for (const cell of dropped) cell.classList.remove("dropping");
+      }
+    };
+    if (animations.length === 0) {
+      settle();
+      return null;
+    }
+    return Promise.allSettled(animations.map(animation => animation.finished)).then(settle);
+  }
+
+  finish(game: GameView): void {
+    if (game.status.kind === "win") {
+      for (const index of game.status.line) this.cells[index]?.classList.add("winning");
+    }
+    this.board.classList.toggle("input-locked", game.status.kind !== "human");
     this.renderColumns(game.legalColumns);
   }
 
