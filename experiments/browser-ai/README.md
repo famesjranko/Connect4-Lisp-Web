@@ -5,6 +5,8 @@ The target devices are phones and ordinary laptops. The existing application,
 server endpoints, and Redis configuration are unchanged.
 
 Read [the comparison report](REPORT.md) for results and the recommendation.
+The accepted design and implementation criteria are in the
+[browser CPU plan](../../docs/browser-cpu-plan.md).
 
 ## Method
 
