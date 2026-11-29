@@ -13,5 +13,8 @@
     "@types/node": "22.20.7",
     "playwright": "1.63.0",
     "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.6.0"
   }
 }

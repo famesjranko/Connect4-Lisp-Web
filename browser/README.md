@@ -1,6 +1,6 @@
 # Static Connect 4
 
-Run these commands from the repository root with Node.js 22 or newer.
+Run these commands from the repository root with Node.js 22.6 or newer.
 
 ```sh
 npm --prefix browser ci
