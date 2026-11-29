@@ -1,0 +1,435 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { extname, resolve, sep } from "node:path";
+import { after, before, test } from "node:test";
+import { chromium, type Browser, type Page } from "playwright";
+
+const prefix = "/games/connect4/";
+const assets = resolve(import.meta.dirname, "../../../dist/browser");
+const mimeTypes: Record<string, string> = {
+  ".html": "text/html",
+  ".css": "text/css",
+  ".js": "text/javascript",
+  ".woff2": "font/woff2",
+};
+let blockWorker = false;
+const requests: string[] = [];
+const server = createServer(async (request, response) => {
+  const path = request.url ?? "";
+  requests.push(path);
+  const relative = path.slice(prefix.length) || "index.html";
+  const file = resolve(assets, relative);
+  if (!path.startsWith(prefix) || !file.startsWith(assets + sep) ||
+      (blockWorker && relative === "game/worker.js")) {
+    response.writeHead(404).end();
+    return;
+  }
+  try {
+    const body = await readFile(file);
+    response.writeHead(200, { "Content-Type": mimeTypes[extname(file)] ?? "text/plain" }).end(body);
+  } catch {
+    response.writeHead(404).end();
+  }
+});
+
+let browser: Browser;
+let baseURL: string;
+let page: Page;
+
+before(async () => {
+  await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
+  const address = server.address();
+  assert(address && typeof address !== "string");
+  baseURL = `http://127.0.0.1:${address.port}${prefix}`;
+  browser = await chromium.launch();
+  page = await browser.newPage({ reducedMotion: "reduce" });
+  page.setDefaultTimeout(6_000);
+});
+
+after(async () => {
+  await browser?.close();
+  server.close();
+});
+
+async function waitForStatus(text: string): Promise<void> {
+  await page.waitForFunction(expected => document.querySelector("#status-text")?.textContent === expected, text);
+}
+
+async function openGame(): Promise<void> {
+  await page.goto(baseURL);
+  await page.locator(".cell").last().waitFor();
+}
+
+const games = [
+  { outcome: "You win!", humanMoves: "46321", pieces: 9 },
+  { outcome: "Draw", humanMoves: "541425625754261131377", pieces: 42 },
+];
+
+for (const { outcome, humanMoves, pieces } of games) {
+  test(`the static game completes with ${outcome}`, async () => {
+    // Given a subpath host that serves only static files and a depth-one opponent.
+    requests.length = 0;
+    await openGame();
+    await page.locator("#depth").selectOption("1");
+    await page.locator("#new-game").click();
+
+    // When the player uses the keyboard to complete the fixture game.
+    for (const key of humanMoves) {
+      await waitForStatus("Your turn");
+      await page.keyboard.press(key);
+    }
+    await waitForStatus(outcome);
+
+    // Then the final board and worker request match the fixture without game API calls.
+    assert.equal(await page.locator(".cell.player, .cell.ai").count(), pieces);
+    assert.equal(await page.locator(".cell.winning").count(), outcome === "Draw" ? 0 : 4);
+    assert(requests.includes(prefix + "game/worker.js"));
+    assert.deepEqual(requests.filter(path => !path.startsWith(prefix) && path !== "/favicon.ico"), []);
+  });
+}
+
+test("Tab, Right Arrow, and Enter select and play the same column", async () => {
+  // Given a new human-first game with focus on the board.
+  await openGame();
+  await page.locator("#depth").selectOption("1");
+  await page.locator("#new-game").click();
+  const selection = () => page.evaluate(() => ({
+    focused: document.querySelector(".col-num:focus")?.textContent,
+    highlighted: document.querySelector(".col-num.selected")?.textContent,
+  }));
+
+  // When the player tabs to column one, moves right, and presses Enter.
+  await page.keyboard.press("Tab");
+  const afterTab = await selection();
+  await page.keyboard.press("ArrowRight");
+  const afterArrow = await selection();
+  await page.keyboard.press("Enter");
+  await waitForStatus("Your turn");
+
+  // Then focus and highlight agree at each step and the token lands in column two.
+  const played = await page.locator("#board .cell").evaluateAll(cells =>
+    cells.slice(-7).findIndex(cell => cell.classList.contains("player")) + 1
+  );
+  assert.deepEqual({ afterTab, afterArrow, played }, {
+    afterTab: { focused: "1", highlighted: "1" },
+    afterArrow: { focused: "2", highlighted: "2" },
+    played: 2,
+  });
+});
+
+test("arrow keys leave a full column and skip it on the way back", async () => {
+  // Given a depth-one game where the player fills the focused fourth column with Space.
+  await openGame();
+  await page.locator("#depth").selectOption("1");
+  await page.locator("#new-game").click();
+  for (const key of "444") {
+    await page.keyboard.press(key);
+    await waitForStatus("Your turn");
+  }
+  const fourth = page.getByRole("button", { name: "Drop in column 4" });
+  await fourth.focus();
+  await page.keyboard.press("Space");
+  await waitForStatus("Your turn");
+
+  // When the player presses Enter on the full column and then moves left and right.
+  await page.keyboard.press("Enter");
+  const played = await page.locator("#board .cell.player").count();
+  await page.keyboard.press("ArrowLeft");
+  const afterLeft = await page.locator(".col-num:focus.selected").allTextContents();
+  await page.keyboard.press("ArrowRight");
+  const afterRight = await page.locator(".col-num:focus.selected").allTextContents();
+
+  // Then the full column stays disabled, Enter adds no token, and focus skips from three to five.
+  assert.equal(await fourth.getAttribute("aria-disabled"), "true");
+  assert.equal(await fourth.getAttribute("tabindex"), "-1");
+  assert.equal(played, 4);
+  assert.deepEqual({ afterLeft, afterRight }, { afterLeft: ["3"], afterRight: ["5"] });
+});
+
+test("a computer-first game makes a move in a real worker", async () => {
+  // Given the static game with the computer set to go first.
+  await openGame();
+  await page.locator("label.toggle-switch").click();
+
+  // When the player starts the game.
+  const worker = page.waitForEvent("worker");
+  await page.locator("#new-game").click();
+  await waitForStatus("Your turn");
+
+  // Then the worker is loaded below the same URL subpath and the board contains its opening move.
+  assert.equal((await worker).url(), baseURL + "game/worker.js");
+  assert.equal(await page.locator(".cell.ai").count(), 1);
+  assert.equal(await page.locator(".cell.player").count(), 0);
+});
+
+test("reset during search leaves an empty board for the next game", async () => {
+  // Given an active human-first game with a worker ready to load.
+  await openGame();
+  await page.locator("#new-game").click();
+
+  // When the player moves and presses N from the Debug control before the worker can reply.
+  const statuses = await page.evaluate(() => {
+    const status = document.querySelector("#status-text");
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "4" }));
+    const before = status?.textContent;
+    const debug = document.querySelector<HTMLInputElement>("#debug-mode")!;
+    debug.focus();
+    debug.dispatchEvent(new KeyboardEvent("keydown", { key: "n", bubbles: true }));
+    return [before, status?.textContent];
+  });
+
+  // Then input locks during search and the new game can complete its own turn without a stale piece.
+  assert.deepEqual(statuses, ["AI thinking...", "Your turn"]);
+  assert.equal(await page.locator(".cell.player, .cell.ai").count(), 0);
+  await page.keyboard.press("4");
+  await waitForStatus("Your turn");
+  assert.equal(await page.locator(".cell.player, .cell.ai").count(), 2);
+});
+
+test("a failed worker can be retried from the board at the time it failed", async () => {
+  // Given a host that temporarily fails to load the worker.
+  blockWorker = true;
+  try {
+    await openGame();
+
+    // When the player moves and then retries after the worker becomes available.
+    await page.locator("#new-game").click();
+    await page.keyboard.press("4");
+    await page.locator("#retry-search").waitFor();
+    assert.equal(await page.locator(".cell.player").count(), 1);
+    assert.equal(await page.locator(".cell.ai").count(), 0);
+    blockWorker = false;
+    await page.locator("#retry-search").click();
+    await waitForStatus("Your turn");
+
+    // Then the computer completes the original turn and the busy indicator clears.
+    assert.equal(await page.locator(".cell.player").count(), 1);
+    assert.equal(await page.locator(".cell.ai").count(), 1);
+    assert.equal(await page.locator("#spinner.active").count(), 0);
+  } finally {
+    blockWorker = false;
+  }
+});
+
+test("every theme can be opened and played at desktop and phone widths", async () => {
+  // Given the theme menu on the default static page.
+  await openGame();
+  const themes = await page.locator("#theme-dropdown option").evaluateAll(options =>
+    options.map(option => (option as HTMLOptionElement).value)
+  );
+
+  // When each theme is selected at both viewport sizes.
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const theme of themes) {
+      await page.locator("#theme-dropdown").selectOption(theme);
+      await page.waitForURL(baseURL + theme);
+      if (width === 390) {
+        await page.locator("#game-settings-toggle").click();
+        const toggle = await page.locator("label.toggle-switch").boundingBox();
+        const depth = await page.locator("#depth").boundingBox();
+        assert(toggle && depth && toggle.x + toggle.width < depth.x && Math.abs(toggle.y - depth.y) < 20, theme);
+      }
+      await page.locator("#depth").selectOption("1");
+      await page.locator("#new-game").click();
+      await page.keyboard.press("ArrowLeft");
+      await page.keyboard.press("Enter");
+      await waitForStatus("Your turn");
+
+      // Then the board renders both moves and the theme picker clears the title at phone width.
+      assert.equal(await page.locator(".cell.player, .cell.ai").count(), 2, theme);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), theme);
+      if (width === 390) {
+        const picker = await page.locator(".theme-select").boundingBox();
+        const title = await page.locator("h1").boundingBox();
+        assert(picker && title && title.x + title.width <= picker.x, theme);
+        const board = await page.locator("#board").boundingBox();
+        const action = await page.locator("#new-game").boundingBox();
+        assert(board && action && board.y + board.height <= action.y, theme);
+      }
+    }
+  }
+  assert.equal(themes.length, 8);
+});
+
+test("mobile Debug stays open and shows the scores for the next completed move", async () => {
+  // Given a phone-width game with Debug open while settings remain collapsed.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openGame();
+  await page.locator("#mobile-debug-toggle").click();
+  assert.equal(await page.locator("#settings-row").isVisible(), false);
+  await page.locator("#new-game").click();
+
+  // When the player selects a column.
+  await page.locator('[data-col="3"]').click();
+  await waitForStatus("Your turn");
+
+  // Then Debug shows all seven scores, the chosen move, and the measured round trip.
+  assert.equal(await page.locator("#mobile-debug-toggle").getAttribute("aria-expanded"), "true");
+  assert.equal(await page.locator("#dbg-scores .score").count(), 7);
+  assert.equal(await page.locator("#dbg-scores .score.best").count(), 1);
+  assert.match(await page.locator("#dbg-chose").innerText(), /Column [1-7]/);
+  assert.match(await page.locator("#dbg-round-trip").innerText(), /^\d+\.\d ms$/);
+});
+
+test("desktop players can scroll to the timing rows in Hacker and Midnight", async () => {
+  // Given short desktop viewports in the two themes that use fixed backgrounds.
+  await page.setViewportSize({ width: 1366, height: 768 });
+  for (const theme of ["hacker", "midnight"]) {
+    await page.goto(baseURL + theme + ".html");
+    await page.locator(".cell").last().waitFor();
+    await page.locator("#debug-mode").check();
+
+    // When the player scrolls down to see Debug.
+    await page.mouse.wheel(0, 700);
+
+    // Then the round-trip row is inside the viewport.
+    await page.waitForFunction(() => {
+      const row = document.querySelector("#dbg-round-trip")?.getBoundingClientRect();
+      return row && row.top >= 0 && row.bottom <= innerHeight && window.scrollY > 0;
+    });
+  }
+});
+
+test("Terminal shows long score bounds without truncating them on a phone", async () => {
+  // Given AI Debug open in Terminal at phone width and depth three.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(baseURL + "terminal.html");
+  await page.locator("#game-settings-toggle").click();
+  await page.locator("#depth").selectOption("3");
+  await page.locator("#game-settings-toggle").click();
+  await page.locator("#mobile-debug-toggle").click();
+  await page.locator("#new-game").click();
+
+  // When the player drops three pieces in column three.
+  for (let turn = 0; turn < 3; turn++) {
+    await waitForStatus("Your turn");
+    await page.keyboard.press("3");
+  }
+  await page.waitForFunction(() => document.querySelector("#status-text")?.textContent !== "AI thinking...");
+
+  // Then the terminal-score bounds and the other column scores fit their cells.
+  const scores = page.locator("#dbg-scores .score");
+  assert((await scores.allInnerTexts()).includes("≤-50k"));
+  assert(await scores.evaluateAll(fields => fields.every(field => field.scrollWidth <= field.clientWidth)));
+});
+
+test("the winning computer token drops after the player's token and before the win is shown", async () => {
+  // Given a game one turn away from a computer win.
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  try {
+    await openGame();
+    await page.locator("#depth").selectOption("1");
+    await page.locator("#new-game").click();
+    for (const key of "4255") {
+      await waitForStatus("Your turn");
+      await page.keyboard.press(key);
+    }
+    await waitForStatus("Your turn");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    const events = await page.evaluateHandle(() => {
+      const events: string[] = [];
+      const labels: (string | null | undefined)[] = [];
+      for (const type of ["animationstart", "animationend"]) {
+        document.querySelector("#board")?.addEventListener(type, event => {
+          if (!(event instanceof AnimationEvent) || event.animationName !== "warm-drop" ||
+              !(event.target instanceof HTMLElement)) return;
+          const role = event.target.classList.contains("ai") ? "AI" : "player";
+          events.push(`${role} ${event.type}`);
+          if (role === "AI" && type === "animationstart") {
+            labels.push(document.querySelector("#new-game")?.textContent);
+          }
+        });
+      }
+      return { events, labels };
+    });
+
+    // When the player makes the last move and the computer replies.
+    await page.keyboard.press("7");
+    await waitForStatus("AI wins");
+
+    // Then both tokens have landed in order and the winning line is visible.
+    assert.deepEqual(await events.jsonValue(), {
+      events: ["player animationstart", "player animationend", "AI animationstart", "AI animationend"],
+      labels: ["Resign"],
+    });
+    assert.equal(await page.locator(".cell.winning").count(), 4);
+    assert.equal(await page.locator("#new-game").innerText(), "New Game");
+    assert.equal(await page.locator("#new-game").isEnabled(), true);
+  } finally {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+  }
+});
+
+test("a forced desktop viewport on a phone fills the screen without moving the controls", async () => {
+  // Given a narrow touch screen whose browser lays the page out at desktop width.
+  const phone = await browser.newPage({
+    viewport: { width: 393, height: 850 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  try {
+    await phone.route("**/sunset.html", async route => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace("width=device-width, initial-scale=1.0", "width=980");
+      await route.fulfill({ response, body });
+    });
+
+    // When the desktop layout opens.
+    await phone.goto(baseURL + "sunset.html");
+    await phone.locator(".cell").last().waitFor();
+
+    // Then the board occupies most of the visible width, below the game controls.
+    const { widthRatio, boardTop, controlsBottom, desktopWidth } = await phone.evaluate(() => {
+      const board = document.querySelector("#board")!.getBoundingClientRect();
+      const controls = document.querySelector(".controls")!.getBoundingClientRect();
+      return {
+        widthRatio: board.width / innerWidth,
+        boardTop: board.top,
+        controlsBottom: controls.bottom,
+        desktopWidth: innerWidth,
+      };
+    });
+    assert.equal(desktopWidth, 980);
+    assert(widthRatio >= 0.85, `Board fills only ${Math.round(widthRatio * 100)}% of the screen`);
+    assert(boardTop >= controlsBottom);
+  } finally {
+    await phone.close();
+  }
+});
+
+test("phone settings explain search depth and apply both choices to the next game", async () => {
+  // Given a phone-width game with settings collapsed.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openGame();
+  assert.equal(await page.locator("#depth-help").isVisible(), false);
+
+  // When the player opens settings, selects AI first and depth one, and turns the limit off.
+  await page.locator("#game-settings-toggle").click();
+  const depth = page.locator("#depth");
+  assert.equal(await page.locator("#depth-help").isVisible(), true);
+  assert.equal(await depth.getAttribute("aria-describedby"), "depth-help");
+  assert.equal(await depth.inputValue(), "10");
+  assert.equal(await depth.locator("option").last().getAttribute("value"), "11");
+  const toggle = await page.locator("label.toggle-switch").boundingBox();
+  const select = await depth.boundingBox();
+  assert(toggle && select && toggle.x + toggle.width < select.x && Math.abs(toggle.y - select.y) < 20);
+  await page.locator("label.toggle-switch").click();
+  await depth.selectOption("1");
+  const limit = page.getByRole("switch", { name: "Time limit" });
+  assert.equal(await limit.isChecked(), true);
+  assert.equal(await page.locator("#search-time-limit-help").innerText(), "3 s per AI move");
+  await limit.uncheck();
+  assert.equal(await page.locator("#search-time-limit-help").innerText(), "Searches to the selected depth");
+
+  await page.locator("#mobile-debug-toggle").click();
+  await page.locator("#new-game").click();
+
+  // Then the AI opens the game and Debug reports the selected depth cap.
+  await waitForStatus("Your turn");
+  assert.equal(await page.locator(".cell.ai").count(), 1);
+  assert.equal(await page.locator(".cell.player").count(), 0);
+  assert.equal(await page.locator("#dbg-depth").innerText(), "1 of 1");
+});

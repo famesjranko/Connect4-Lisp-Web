@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A52s Connect 4 benchmark</title>
+<style>
+#a52s-chart {font-family:var(--font-sans);color:var(--foreground)}
+#a52s-chart p {font-size:14px;margin:8px 0}
+#a52s-chart .legend {display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px}
+#a52s-chart svg {display:block;width:100%;height:350px}
+#a52s-chart svg text {font-family:var(--font-sans);font-size:12px;fill:var(--foreground)}
+</style>
+<div id="a52s-chart">
+<p>Samsung A52s · depth-eight move latency</p>
+<div class="legend">
+<span><span style="color:var(--chart-1)">●</span> TypeScript CPU</span>
+<span><span style="color:var(--chart-2)">▲</span> WebGPU alpha-beta</span>
+</div>
+<svg role="img" aria-label="Depth-eight CPU and GPU alpha-beta median latency. CPU is faster in every position."></svg>
+<p>Milliseconds, logarithmic scale · lower is faster</p>
+<p>Median of six samples per case, alternating CPU/GPU order. WebGPU adapter identity masked; not reported as a fallback.</p>
+</div>
+<script>
+(() => {
+ const root=document.getElementById('a52s-chart'), svg=root.querySelector('svg');
+ const rows=[["Empty", 83.7, 1849.5], ["Opening", 53.6, 1029.2], ["Midgame", 114.0, 5200.2], ["Win", 11.0, 1028.5], ["Block", 85.4, 2575.4]];
+ function draw(){
+  const width=root.clientWidth,left=72,right=width-55;
+  const x=n=>left+Math.log10(n)/4*(right-left);
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${width} 350`);
+  function el(tag,attrs,text){const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))node.setAttribute(k,v);if(text!==undefined)node.textContent=text;svg.append(node);}
+  for(const tick of [1,10,100,1000,10000]){
+   el('line',{x1:x(tick),x2:x(tick),y1:15,y2:310,stroke:'var(--border)'});
+   el('text',{x:x(tick),y:335,'text-anchor':'middle'},tick>=1000?`${tick/1000}k`:tick);
+  }
+  rows.forEach(([name,...values],i)=>{
+   const top=30+i*58;
+   el('text',{x:0,y:top+12},name);
+   values.forEach((value,j)=>{
+    const px=x(value),y=top+j*20,fill=`var(--chart-${j+1})`;
+    if(j===0)el('circle',{cx:px,cy:y,r:4,fill});
+    if(j===1)el('polygon',{points:`${px},${y-5} ${px+5},${y+4} ${px-5},${y+4}`,fill});
+    if(j===2)el('rect',{x:px-4,y:y-4,width:8,height:8,fill});
+    if(j===3)el('polygon',{points:`${px},${y-5} ${px+5},${y} ${px},${y+5} ${px-5},${y}`,fill});
+    el('text',{x:px+8,y:y+4},value.toLocaleString('en-US',{minimumFractionDigits:1}));
+   });
+  });
+ }
+ new ResizeObserver(draw).observe(root);draw();
+})();
+</script>

@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "WebWorker"],
+    "rootDir": "src/game",
+    "outDir": "../dist/browser/game"
+  },
+  "files": ["src/game/engine.ts"]
+}

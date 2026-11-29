@@ -1,0 +1,4029 @@
+{
+  "kind": "connect4-device-benchmark",
+  "timestamp": "2026-11-29T01:40:32.470Z",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "hardwareConcurrency": 6,
+    "secureContext": true,
+    "gpu": {
+      "available": true,
+      "info": {
+        "vendor": "",
+        "architecture": "",
+        "device": "",
+        "description": "",
+        "isFallbackAdapter": false
+      }
+    }
+  },
+  "engines": {
+    "TypeScript CPU": {
+      "module": "./cpu/dist/engine.js",
+      "timestamp": "2026-11-29T01:40:32.539Z",
+      "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hardwareConcurrency": 6,
+      "secureContext": true,
+      "repeats": 5,
+      "rows": [
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 3,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 13
+              },
+              "ms": 1.5999999940395355,
+              "roundTripMs": 2.0999999940395355
+            },
+            {
+              "id": 4,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 13
+              },
+              "ms": 1.0999999940395355,
+              "roundTripMs": 1.9000000059604645
+            },
+            {
+              "id": 5,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 13
+              },
+              "ms": 2.199999988079071,
+              "roundTripMs": 2.5999999940395355
+            },
+            {
+              "id": 6,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 13
+              },
+              "ms": 1.2999999821186066,
+              "roundTripMs": 1.800000011920929
+            },
+            {
+              "id": 7,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 13
+              },
+              "ms": 1.2999999821186066,
+              "roundTripMs": 4.800000011920929
+            }
+          ],
+          "medianMs": 2.0999999940395355,
+          "minMs": 1.800000011920929,
+          "maxMs": 4.800000011920929
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 9,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 120
+              },
+              "ms": 1.899999976158142,
+              "roundTripMs": 2.600000023841858
+            },
+            {
+              "id": 10,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 120
+              },
+              "ms": 2.199999988079071,
+              "roundTripMs": 2.5
+            },
+            {
+              "id": 11,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 120
+              },
+              "ms": 5.5,
+              "roundTripMs": 6.399999976158142
+            },
+            {
+              "id": 12,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 120
+              },
+              "ms": 2.199999988079071,
+              "roundTripMs": 2.5
+            },
+            {
+              "id": 13,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 120
+              },
+              "ms": 1.7999999821186066,
+              "roundTripMs": 2.300000011920929
+            }
+          ],
+          "medianMs": 2.5,
+          "minMs": 2.300000011920929,
+          "maxMs": 6.399999976158142
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 15,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 1221
+              },
+              "ms": 5.800000011920929,
+              "roundTripMs": 6.299999982118607
+            },
+            {
+              "id": 16,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 1221
+              },
+              "ms": 5.100000023841858,
+              "roundTripMs": 5.300000011920929
+            },
+            {
+              "id": 17,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 1221
+              },
+              "ms": 4.4000000059604645,
+              "roundTripMs": 4.699999988079071
+            },
+            {
+              "id": 18,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 1221
+              },
+              "ms": 4.399999976158142,
+              "roundTripMs": 4.600000023841858
+            },
+            {
+              "id": 19,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 1221
+              },
+              "ms": 4.299999982118607,
+              "roundTripMs": 4.5
+            }
+          ],
+          "medianMs": 4.699999988079071,
+          "minMs": 4.5,
+          "maxMs": 6.299999982118607
+        },
+        {
+          "fixture": "opening",
+          "moves": [
+            3,
+            2,
+            3,
+            4
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 21,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 20
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.09999999403953552
+            },
+            {
+              "id": 22,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 20
+              },
+              "ms": 0.20000001788139343,
+              "roundTripMs": 0.20000001788139343
+            },
+            {
+              "id": 23,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 20
+              },
+              "ms": 0,
+              "roundTripMs": 0.19999998807907104
+            },
+            {
+              "id": 24,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 20
+              },
+              "ms": 0,
+              "roundTripMs": 0.20000001788139343
+            },
+            {
+              "id": 25,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 20
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.19999998807907104
+            }
+          ],
+          "medianMs": 0.19999998807907104,
+          "minMs": 0.09999999403953552,
+          "maxMs": 0.20000001788139343
+        },
+        {
+          "fixture": "opening",
+          "moves": [
+            3,
+            2,
+            3,
+            4
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 27,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 132
+              },
+              "ms": 0.9000000059604645,
+              "roundTripMs": 1.199999988079071
+            },
+            {
+              "id": 28,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 132
+              },
+              "ms": 0.800000011920929,
+              "roundTripMs": 1.0999999940395355
+            },
+            {
+              "id": 29,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 132
+              },
+              "ms": 0.5,
+              "roundTripMs": 0.6000000238418579
+            },
+            {
+              "id": 30,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 132
+              },
+              "ms": 0.5,
+              "roundTripMs": 0.699999988079071
+            },
+            {
+              "id": 31,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 132
+              },
+              "ms": 0.5,
+              "roundTripMs": 0.5999999940395355
+            }
+          ],
+          "medianMs": 0.699999988079071,
+          "minMs": 0.5999999940395355,
+          "maxMs": 1.199999988079071
+        },
+        {
+          "fixture": "opening",
+          "moves": [
+            3,
+            2,
+            3,
+            4
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 33,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 1085
+              },
+              "ms": 4.699999988079071,
+              "roundTripMs": 5
+            },
+            {
+              "id": 34,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 1085
+              },
+              "ms": 4.5999999940395355,
+              "roundTripMs": 6
+            },
+            {
+              "id": 35,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 1085
+              },
+              "ms": 3.699999988079071,
+              "roundTripMs": 4
+            },
+            {
+              "id": 36,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 1085
+              },
+              "ms": 3.7999999821186066,
+              "roundTripMs": 3.899999976158142
+            },
+            {
+              "id": 37,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 1085
+              },
+              "ms": 3.699999988079071,
+              "roundTripMs": 4
+            }
+          ],
+          "medianMs": 4,
+          "minMs": 3.899999976158142,
+          "maxMs": 6
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 39,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 13
+              },
+              "ms": 0,
+              "roundTripMs": 0.20000001788139343
+            },
+            {
+              "id": 40,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 13
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.19999998807907104
+            },
+            {
+              "id": 41,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 13
+              },
+              "ms": 0.10000002384185791,
+              "roundTripMs": 0.30000001192092896
+            },
+            {
+              "id": 42,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 13
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.800000011920929
+            },
+            {
+              "id": 43,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 13
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.19999998807907104
+            }
+          ],
+          "medianMs": 0.20000001788139343,
+          "minMs": 0.19999998807907104,
+          "maxMs": 0.800000011920929
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 45,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 166
+              },
+              "ms": 0.5,
+              "roundTripMs": 0.7999999821186066
+            },
+            {
+              "id": 46,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 166
+              },
+              "ms": 0.5999999940395355,
+              "roundTripMs": 0.800000011920929
+            },
+            {
+              "id": 47,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 166
+              },
+              "ms": 0.5999999940395355,
+              "roundTripMs": 2.5
+            },
+            {
+              "id": 48,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 166
+              },
+              "ms": 0.5999999940395355,
+              "roundTripMs": 0.800000011920929
+            },
+            {
+              "id": 49,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 166
+              },
+              "ms": 0.5,
+              "roundTripMs": 0.8999999761581421
+            }
+          ],
+          "medianMs": 0.800000011920929,
+          "minMs": 0.7999999821186066,
+          "maxMs": 2.5
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 51,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 2071
+              },
+              "ms": 6,
+              "roundTripMs": 6.4000000059604645
+            },
+            {
+              "id": 52,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 2071
+              },
+              "ms": 6.0999999940395355,
+              "roundTripMs": 6.5
+            },
+            {
+              "id": 53,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 2071
+              },
+              "ms": 6.0999999940395355,
+              "roundTripMs": 6.199999988079071
+            },
+            {
+              "id": 54,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 2071
+              },
+              "ms": 5.799999982118607,
+              "roundTripMs": 6.200000017881393
+            },
+            {
+              "id": 55,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 2071
+              },
+              "ms": 6,
+              "roundTripMs": 6.199999988079071
+            }
+          ],
+          "medianMs": 6.200000017881393,
+          "minMs": 6.199999988079071,
+          "maxMs": 6.5
+        },
+        {
+          "fixture": "win",
+          "moves": [
+            0,
+            6,
+            1,
+            6,
+            2,
+            5
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 57,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 7
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.09999999403953552
+            },
+            {
+              "id": 58,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 7
+              },
+              "ms": 0,
+              "roundTripMs": 0.20000001788139343
+            },
+            {
+              "id": 59,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 7
+              },
+              "ms": 0,
+              "roundTripMs": 0.09999999403953552
+            },
+            {
+              "id": 60,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 7
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.09999999403953552
+            },
+            {
+              "id": 61,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 7
+              },
+              "ms": 0,
+              "roundTripMs": 0.20000001788139343
+            }
+          ],
+          "medianMs": 0.09999999403953552,
+          "minMs": 0.09999999403953552,
+          "maxMs": 0.20000001788139343
+        },
+        {
+          "fixture": "win",
+          "moves": [
+            0,
+            6,
+            1,
+            6,
+            2,
+            5
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 63,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 43
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.30000001192092896
+            },
+            {
+              "id": 64,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 43
+              },
+              "ms": 0.19999998807907104,
+              "roundTripMs": 0.29999998211860657
+            },
+            {
+              "id": 65,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 43
+              },
+              "ms": 0,
+              "roundTripMs": 0.20000001788139343
+            },
+            {
+              "id": 66,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 43
+              },
+              "ms": 0.19999998807907104,
+              "roundTripMs": 0.19999998807907104
+            },
+            {
+              "id": 67,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 43
+              },
+              "ms": 0.20000001788139343,
+              "roundTripMs": 0.4000000059604645
+            }
+          ],
+          "medianMs": 0.29999998211860657,
+          "minMs": 0.19999998807907104,
+          "maxMs": 0.4000000059604645
+        },
+        {
+          "fixture": "win",
+          "moves": [
+            0,
+            6,
+            1,
+            6,
+            2,
+            5
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 69,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 295
+              },
+              "ms": 1.0999999940395355,
+              "roundTripMs": 1.0999999940395355
+            },
+            {
+              "id": 70,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 295
+              },
+              "ms": 1.0999999940395355,
+              "roundTripMs": 1.2000000178813934
+            },
+            {
+              "id": 71,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 295
+              },
+              "ms": 1,
+              "roundTripMs": 1.0999999940395355
+            },
+            {
+              "id": 72,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 295
+              },
+              "ms": 0.9000000059604645,
+              "roundTripMs": 1.0999999940395355
+            },
+            {
+              "id": 73,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 295
+              },
+              "ms": 1,
+              "roundTripMs": 1
+            }
+          ],
+          "medianMs": 1.0999999940395355,
+          "minMs": 1,
+          "maxMs": 1.2000000178813934
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 75,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 13
+              },
+              "ms": 0.10000002384185791,
+              "roundTripMs": 0.10000002384185791
+            },
+            {
+              "id": 76,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 13
+              },
+              "ms": 0,
+              "roundTripMs": 0.19999998807907104
+            },
+            {
+              "id": 77,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 13
+              },
+              "ms": 0,
+              "roundTripMs": 0.09999999403953552
+            },
+            {
+              "id": 78,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 13
+              },
+              "ms": 0.20000001788139343,
+              "roundTripMs": 0.20000001788139343
+            },
+            {
+              "id": 79,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 13
+              },
+              "ms": 0,
+              "roundTripMs": 0.09999999403953552
+            }
+          ],
+          "medianMs": 0.10000002384185791,
+          "minMs": 0.09999999403953552,
+          "maxMs": 0.20000001788139343
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 81,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 85
+              },
+              "ms": 0.29999998211860657,
+              "roundTripMs": 0.29999998211860657
+            },
+            {
+              "id": 82,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 85
+              },
+              "ms": 0.19999998807907104,
+              "roundTripMs": 0.4000000059604645
+            },
+            {
+              "id": 83,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 85
+              },
+              "ms": 0.30000001192092896,
+              "roundTripMs": 0.4000000059604645
+            },
+            {
+              "id": 84,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 85
+              },
+              "ms": 0.30000001192092896,
+              "roundTripMs": 0.4000000059604645
+            },
+            {
+              "id": 85,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 85
+              },
+              "ms": 0.19999998807907104,
+              "roundTripMs": 0.29999998211860657
+            }
+          ],
+          "medianMs": 0.4000000059604645,
+          "minMs": 0.29999998211860657,
+          "maxMs": 0.4000000059604645
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 87,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 964
+              },
+              "ms": 3.199999988079071,
+              "roundTripMs": 3.5999999940395355
+            },
+            {
+              "id": 88,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 964
+              },
+              "ms": 3.199999988079071,
+              "roundTripMs": 3.4000000059604645
+            },
+            {
+              "id": 89,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 964
+              },
+              "ms": 3.0999999940395355,
+              "roundTripMs": 3.2999999821186066
+            },
+            {
+              "id": 90,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 964
+              },
+              "ms": 3.100000023841858,
+              "roundTripMs": 3.2000000178813934
+            },
+            {
+              "id": 91,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 964
+              },
+              "ms": 3.2999999821186066,
+              "roundTripMs": 3.2999999821186066
+            }
+          ],
+          "medianMs": 3.2999999821186066,
+          "minMs": 3.2000000178813934,
+          "maxMs": 3.5999999940395355
+        }
+      ],
+      "load": {
+        "id": 1,
+        "result": null,
+        "ms": 67.40000000596046,
+        "roundTripMs": 105.5
+      }
+    },
+    "WebGPU": {
+      "module": "./gpu/gpu.mjs",
+      "timestamp": "2026-11-29T01:40:32.848Z",
+      "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hardwareConcurrency": 6,
+      "secureContext": true,
+      "repeats": 5,
+      "rows": [
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 3,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 49
+              },
+              "ms": 3.5,
+              "roundTripMs": 3.800000011920929
+            },
+            {
+              "id": 4,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 49
+              },
+              "ms": 3.7000000178813934,
+              "roundTripMs": 4
+            },
+            {
+              "id": 5,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 49
+              },
+              "ms": 3.800000011920929,
+              "roundTripMs": 4.0999999940395355
+            },
+            {
+              "id": 6,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 49
+              },
+              "ms": 3.9000000059604645,
+              "roundTripMs": 4
+            },
+            {
+              "id": 7,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 49
+              },
+              "ms": 3.7999999821186066,
+              "roundTripMs": 4.0999999940395355
+            }
+          ],
+          "medianMs": 4,
+          "minMs": 3.800000011920929,
+          "maxMs": 4.0999999940395355
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 9,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 2401
+              },
+              "ms": 4.699999988079071,
+              "roundTripMs": 5.5999999940395355
+            },
+            {
+              "id": 10,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 2401
+              },
+              "ms": 5,
+              "roundTripMs": 5.4000000059604645
+            },
+            {
+              "id": 11,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 2401
+              },
+              "ms": 7.300000011920929,
+              "roundTripMs": 7.699999988079071
+            },
+            {
+              "id": 12,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 2401
+              },
+              "ms": 5.199999988079071,
+              "roundTripMs": 5.9000000059604645
+            },
+            {
+              "id": 13,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 2401
+              },
+              "ms": 6.100000023841858,
+              "roundTripMs": 6.800000011920929
+            }
+          ],
+          "medianMs": 5.9000000059604645,
+          "minMs": 5.4000000059604645,
+          "maxMs": 7.699999988079071
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 15,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 117649
+              },
+              "ms": 63.39999997615814,
+              "roundTripMs": 65
+            },
+            {
+              "id": 16,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 117649
+              },
+              "ms": 65.30000001192093,
+              "roundTripMs": 66.7000000178814
+            },
+            {
+              "id": 17,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 117649
+              },
+              "ms": 73.5,
+              "roundTripMs": 75.19999998807907
+            },
+            {
+              "id": 18,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 117649
+              },
+              "ms": 72,
+              "roundTripMs": 73.40000000596046
+            },
+            {
+              "id": 19,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 117649
+              },
+              "ms": 58.400000005960464,
+              "roundTripMs": 59.30000001192093
+            }
+          ],
+          "medianMs": 66.7000000178814,
+          "minMs": 59.30000001192093,
+          "maxMs": 75.19999998807907
+        },
+        {
+          "fixture": "opening",
+          "moves": [
+            3,
+            2,
+            3,
+            4
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 21,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 3.9000000059604645,
+              "roundTripMs": 4.4000000059604645
+            },
+            {
+              "id": 22,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 4.9000000059604645,
+              "roundTripMs": 5.799999982118607
+            },
+            {
+              "id": 23,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 5.9000000059604645,
+              "roundTripMs": 6.300000011920929
+            },
+            {
+              "id": 24,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 4.0999999940395355,
+              "roundTripMs": 4.5999999940395355
+            },
+            {
+              "id": 25,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 2.0999999940395355,
+              "roundTripMs": 2.9000000059604645
+            }
+          ],
+          "medianMs": 4.5999999940395355,
+          "minMs": 2.9000000059604645,
+          "maxMs": 6.300000011920929
+        },
+        {
+          "fixture": "opening",
+          "moves": [
+            3,
+            2,
+            3,
+            4
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 27,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 2365
+              },
+              "ms": 7.9000000059604645,
+              "roundTripMs": 8.599999994039536
+            },
+            {
+              "id": 28,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 2365
+              },
+              "ms": 7.700000017881393,
+              "roundTripMs": 8
+            },
+            {
+              "id": 29,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 2365
+              },
+              "ms": 6.300000011920929,
+              "roundTripMs": 6.800000011920929
+            },
+            {
+              "id": 30,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 2365
+              },
+              "ms": 5,
+              "roundTripMs": 5.399999976158142
+            },
+            {
+              "id": 31,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 2365
+              },
+              "ms": 5.4000000059604645,
+              "roundTripMs": 5.9000000059604645
+            }
+          ],
+          "medianMs": 6.800000011920929,
+          "minMs": 5.399999976158142,
+          "maxMs": 8.599999994039536
+        },
+        {
+          "fixture": "opening",
+          "moves": [
+            3,
+            2,
+            3,
+            4
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 33,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 112540
+              },
+              "ms": 93.89999997615814,
+              "roundTripMs": 94.5
+            },
+            {
+              "id": 34,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 112540
+              },
+              "ms": 105.2000000178814,
+              "roundTripMs": 106.19999998807907
+            },
+            {
+              "id": 35,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 112540
+              },
+              "ms": 97.40000000596046,
+              "roundTripMs": 99.10000002384186
+            },
+            {
+              "id": 36,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 112540
+              },
+              "ms": 96.2000000178814,
+              "roundTripMs": 98
+            },
+            {
+              "id": 37,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 112540
+              },
+              "ms": 99.90000000596046,
+              "roundTripMs": 102.7999999821186
+            }
+          ],
+          "medianMs": 99.10000002384186,
+          "minMs": 94.5,
+          "maxMs": 106.19999998807907
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 39,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 49
+              },
+              "ms": 2.7000000178813934,
+              "roundTripMs": 3.199999988079071
+            },
+            {
+              "id": 40,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 49
+              },
+              "ms": 2.5999999940395355,
+              "roundTripMs": 3
+            },
+            {
+              "id": 41,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 49
+              },
+              "ms": 2.2999999821186066,
+              "roundTripMs": 2.7000000178813934
+            },
+            {
+              "id": 42,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 49
+              },
+              "ms": 2.300000011920929,
+              "roundTripMs": 2.699999988079071
+            },
+            {
+              "id": 43,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 49
+              },
+              "ms": 4.699999988079071,
+              "roundTripMs": 5.5999999940395355
+            }
+          ],
+          "medianMs": 3,
+          "minMs": 2.699999988079071,
+          "maxMs": 5.5999999940395355
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 45,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 2395
+              },
+              "ms": 7.5999999940395355,
+              "roundTripMs": 8.200000017881393
+            },
+            {
+              "id": 46,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 2395
+              },
+              "ms": 8.799999982118607,
+              "roundTripMs": 9.400000005960464
+            },
+            {
+              "id": 47,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 2395
+              },
+              "ms": 6.0999999940395355,
+              "roundTripMs": 6.5
+            },
+            {
+              "id": 48,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 2395
+              },
+              "ms": 5.200000017881393,
+              "roundTripMs": 5.699999988079071
+            },
+            {
+              "id": 49,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 2395
+              },
+              "ms": 5.4000000059604645,
+              "roundTripMs": 5.800000011920929
+            }
+          ],
+          "medianMs": 6.5,
+          "minMs": 5.699999988079071,
+          "maxMs": 9.400000005960464
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 51,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 113566
+              },
+              "ms": 92,
+              "roundTripMs": 93.19999998807907
+            },
+            {
+              "id": 52,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 113566
+              },
+              "ms": 97.89999997615814,
+              "roundTripMs": 98.5
+            },
+            {
+              "id": 53,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 113566
+              },
+              "ms": 100,
+              "roundTripMs": 100.59999999403954
+            },
+            {
+              "id": 54,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 113566
+              },
+              "ms": 96.40000000596046,
+              "roundTripMs": 97
+            },
+            {
+              "id": 55,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 113566
+              },
+              "ms": 79.09999999403954,
+              "roundTripMs": 80.59999999403954
+            }
+          ],
+          "medianMs": 97,
+          "minMs": 80.59999999403954,
+          "maxMs": 100.59999999403954
+        },
+        {
+          "fixture": "win",
+          "moves": [
+            0,
+            6,
+            1,
+            6,
+            2,
+            5
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 57,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 43
+              },
+              "ms": 4,
+              "roundTripMs": 4.299999982118607
+            },
+            {
+              "id": 58,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 43
+              },
+              "ms": 3.899999976158142,
+              "roundTripMs": 4.100000023841858
+            },
+            {
+              "id": 59,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 43
+              },
+              "ms": 3.9000000059604645,
+              "roundTripMs": 4.199999988079071
+            },
+            {
+              "id": 60,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 43
+              },
+              "ms": 7.5,
+              "roundTripMs": 9.099999994039536
+            },
+            {
+              "id": 61,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 43
+              },
+              "ms": 2.300000011920929,
+              "roundTripMs": 2.9000000059604645
+            }
+          ],
+          "medianMs": 4.199999988079071,
+          "minMs": 2.9000000059604645,
+          "maxMs": 9.099999994039536
+        },
+        {
+          "fixture": "win",
+          "moves": [
+            0,
+            6,
+            1,
+            6,
+            2,
+            5
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 63,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 1843
+              },
+              "ms": 5.0999999940395355,
+              "roundTripMs": 5.5999999940395355
+            },
+            {
+              "id": 64,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 1843
+              },
+              "ms": 6.300000011920929,
+              "roundTripMs": 6.9000000059604645
+            },
+            {
+              "id": 65,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 1843
+              },
+              "ms": 5.4000000059604645,
+              "roundTripMs": 5.799999982118607
+            },
+            {
+              "id": 66,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 1843
+              },
+              "ms": 5.5999999940395355,
+              "roundTripMs": 6
+            },
+            {
+              "id": 67,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 1843
+              },
+              "ms": 5.299999982118607,
+              "roundTripMs": 5.800000011920929
+            }
+          ],
+          "medianMs": 5.800000011920929,
+          "minMs": 5.5999999940395355,
+          "maxMs": 6.9000000059604645
+        },
+        {
+          "fixture": "win",
+          "moves": [
+            0,
+            6,
+            1,
+            6,
+            2,
+            5
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 69,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 76193
+              },
+              "ms": 56.5,
+              "roundTripMs": 57.80000001192093
+            },
+            {
+              "id": 70,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 76193
+              },
+              "ms": 63.5,
+              "roundTripMs": 64
+            },
+            {
+              "id": 71,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 76193
+              },
+              "ms": 52.30000001192093,
+              "roundTripMs": 53.400000005960464
+            },
+            {
+              "id": 72,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 76193
+              },
+              "ms": 64.30000001192093,
+              "roundTripMs": 64.89999997615814
+            },
+            {
+              "id": 73,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 76193
+              },
+              "ms": 58.69999998807907,
+              "roundTripMs": 59.60000002384186
+            }
+          ],
+          "medianMs": 59.60000002384186,
+          "minMs": 53.400000005960464,
+          "maxMs": 64.89999997615814
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 75,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 2.4000000059604645,
+              "roundTripMs": 3
+            },
+            {
+              "id": 76,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 2.5999999940395355,
+              "roundTripMs": 3.300000011920929
+            },
+            {
+              "id": 77,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 5.899999976158142,
+              "roundTripMs": 6.800000011920929
+            },
+            {
+              "id": 78,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 4.0999999940395355,
+              "roundTripMs": 6
+            },
+            {
+              "id": 79,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 2.5,
+              "roundTripMs": 3.0999999940395355
+            }
+          ],
+          "medianMs": 3.300000011920929,
+          "minMs": 3,
+          "maxMs": 6.800000011920929
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 81,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 2011
+              },
+              "ms": 7.5999999940395355,
+              "roundTripMs": 8.200000017881393
+            },
+            {
+              "id": 82,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 2011
+              },
+              "ms": 5.800000011920929,
+              "roundTripMs": 6.299999982118607
+            },
+            {
+              "id": 83,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 2011
+              },
+              "ms": 5.100000023841858,
+              "roundTripMs": 5.4000000059604645
+            },
+            {
+              "id": 84,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 2011
+              },
+              "ms": 4.799999982118607,
+              "roundTripMs": 5.200000017881393
+            },
+            {
+              "id": 85,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 2011
+              },
+              "ms": 3.5999999940395355,
+              "roundTripMs": 4.0999999940395355
+            }
+          ],
+          "medianMs": 5.4000000059604645,
+          "minMs": 4.0999999940395355,
+          "maxMs": 8.200000017881393
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 87,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 80835
+              },
+              "ms": 54.5,
+              "roundTripMs": 55
+            },
+            {
+              "id": 88,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 80835
+              },
+              "ms": 60.30000001192093,
+              "roundTripMs": 60.5
+            },
+            {
+              "id": 89,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 80835
+              },
+              "ms": 60.89999997615814,
+              "roundTripMs": 61.400000005960464
+            },
+            {
+              "id": 90,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 80835
+              },
+              "ms": 83.40000000596046,
+              "roundTripMs": 84.09999999403954
+            },
+            {
+              "id": 91,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 80835
+              },
+              "ms": 70.09999999403954,
+              "roundTripMs": 71.90000000596046
+            }
+          ],
+          "medianMs": 61.400000005960464,
+          "minMs": 55,
+          "maxMs": 84.09999999403954
+        }
+      ],
+      "load": {
+        "id": 1,
+        "result": {
+          "vendor": "",
+          "architecture": "",
+          "device": "",
+          "description": "",
+          "isFallbackAdapter": false,
+          "classification": "unverified"
+        },
+        "ms": 248.90000000596046,
+        "roundTripMs": 292.09999999403954
+      }
+    },
+    "Exhaustive CPU control": {
+      "module": "./gpu/cpu.mjs",
+      "timestamp": "2026-11-29T01:40:35.868Z",
+      "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hardwareConcurrency": 6,
+      "secureContext": true,
+      "repeats": 5,
+      "rows": [
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 3,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 49
+              },
+              "ms": 1,
+              "roundTripMs": 1.300000011920929
+            },
+            {
+              "id": 4,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 49
+              },
+              "ms": 1,
+              "roundTripMs": 1.5
+            },
+            {
+              "id": 5,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 49
+              },
+              "ms": 1,
+              "roundTripMs": 1.5
+            },
+            {
+              "id": 6,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 49
+              },
+              "ms": 1,
+              "roundTripMs": 1.4000000059604645
+            },
+            {
+              "id": 7,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 49
+              },
+              "ms": 1.0999999940395355,
+              "roundTripMs": 1.4000000059604645
+            }
+          ],
+          "medianMs": 1.4000000059604645,
+          "minMs": 1.300000011920929,
+          "maxMs": 1.5
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 9,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 2401
+              },
+              "ms": 4.5,
+              "roundTripMs": 5.0999999940395355
+            },
+            {
+              "id": 10,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 2401
+              },
+              "ms": 4.5999999940395355,
+              "roundTripMs": 4.800000011920929
+            },
+            {
+              "id": 11,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 2401
+              },
+              "ms": 4.5999999940395355,
+              "roundTripMs": 5
+            },
+            {
+              "id": 12,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 2401
+              },
+              "ms": 4.600000023841858,
+              "roundTripMs": 4.9000000059604645
+            },
+            {
+              "id": 13,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 2401
+              },
+              "ms": 4.5,
+              "roundTripMs": 5.0999999940395355
+            }
+          ],
+          "medianMs": 5,
+          "minMs": 4.800000011920929,
+          "maxMs": 5.0999999940395355
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 15,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 117649
+              },
+              "ms": 221.89999997615814,
+              "roundTripMs": 222.5
+            },
+            {
+              "id": 16,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 117649
+              },
+              "ms": 220.5,
+              "roundTripMs": 221.40000000596046
+            },
+            {
+              "id": 17,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 117649
+              },
+              "ms": 220.89999997615814,
+              "roundTripMs": 221.60000002384186
+            },
+            {
+              "id": 18,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 117649
+              },
+              "ms": 220.09999999403954,
+              "roundTripMs": 220.69999998807907
+            },
+            {
+              "id": 19,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 117649
+              },
+              "ms": 220.5,
+              "roundTripMs": 221.09999999403954
+            }
+          ],
+          "medianMs": 221.40000000596046,
+          "minMs": 220.69999998807907,
+          "maxMs": 222.5
+        },
+        {
+          "fixture": "opening",
+          "moves": [
+            3,
+            2,
+            3,
+            4
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 21,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 0.10000002384185791,
+              "roundTripMs": 0.5
+            },
+            {
+              "id": 22,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 0.10000002384185791,
+              "roundTripMs": 0.5
+            },
+            {
+              "id": 23,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.20000001788139343
+            },
+            {
+              "id": 24,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.19999998807907104
+            },
+            {
+              "id": 25,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 0.20000001788139343,
+              "roundTripMs": 0.30000001192092896
+            }
+          ],
+          "medianMs": 0.30000001192092896,
+          "minMs": 0.19999998807907104,
+          "maxMs": 0.5
+        },
+        {
+          "fixture": "opening",
+          "moves": [
+            3,
+            2,
+            3,
+            4
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 27,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 2365
+              },
+              "ms": 6.0999999940395355,
+              "roundTripMs": 7
+            },
+            {
+              "id": 28,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 2365
+              },
+              "ms": 6.0999999940395355,
+              "roundTripMs": 6.300000011920929
+            },
+            {
+              "id": 29,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 2365
+              },
+              "ms": 4.9000000059604645,
+              "roundTripMs": 5.5
+            },
+            {
+              "id": 30,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 2365
+              },
+              "ms": 4.800000011920929,
+              "roundTripMs": 5.5999999940395355
+            },
+            {
+              "id": 31,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 2365
+              },
+              "ms": 5.0999999940395355,
+              "roundTripMs": 5.800000011920929
+            }
+          ],
+          "medianMs": 5.800000011920929,
+          "minMs": 5.5,
+          "maxMs": 7
+        },
+        {
+          "fixture": "opening",
+          "moves": [
+            3,
+            2,
+            3,
+            4
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 33,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 112540
+              },
+              "ms": 224.19999998807907,
+              "roundTripMs": 224.89999997615814
+            },
+            {
+              "id": 34,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 112540
+              },
+              "ms": 225.10000002384186,
+              "roundTripMs": 225.60000002384186
+            },
+            {
+              "id": 35,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 112540
+              },
+              "ms": 224.2999999821186,
+              "roundTripMs": 224.69999998807907
+            },
+            {
+              "id": 36,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 112540
+              },
+              "ms": 223.7999999821186,
+              "roundTripMs": 224.5
+            },
+            {
+              "id": 37,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 112540
+              },
+              "ms": 224,
+              "roundTripMs": 224.5
+            }
+          ],
+          "medianMs": 224.69999998807907,
+          "minMs": 224.5,
+          "maxMs": 225.60000002384186
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 39,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 49
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.5
+            },
+            {
+              "id": 40,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 49
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.6000000238418579
+            },
+            {
+              "id": 41,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 49
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.29999998211860657
+            },
+            {
+              "id": 42,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 49
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.09999999403953552
+            },
+            {
+              "id": 43,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 49
+              },
+              "ms": 0,
+              "roundTripMs": 0.30000001192092896
+            }
+          ],
+          "medianMs": 0.30000001192092896,
+          "minMs": 0.09999999403953552,
+          "maxMs": 0.6000000238418579
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 45,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 2395
+              },
+              "ms": 4.800000011920929,
+              "roundTripMs": 5
+            },
+            {
+              "id": 46,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 2395
+              },
+              "ms": 4.9000000059604645,
+              "roundTripMs": 5.800000011920929
+            },
+            {
+              "id": 47,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 2395
+              },
+              "ms": 4.9000000059604645,
+              "roundTripMs": 5.300000011920929
+            },
+            {
+              "id": 48,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 2395
+              },
+              "ms": 5,
+              "roundTripMs": 5.0999999940395355
+            },
+            {
+              "id": 49,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 2395
+              },
+              "ms": 4.9000000059604645,
+              "roundTripMs": 5.199999988079071
+            }
+          ],
+          "medianMs": 5.199999988079071,
+          "minMs": 5,
+          "maxMs": 5.800000011920929
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 51,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 113566
+              },
+              "ms": 219.09999999403954,
+              "roundTripMs": 219.7999999821186
+            },
+            {
+              "id": 52,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 113566
+              },
+              "ms": 218.60000002384186,
+              "roundTripMs": 219.10000002384186
+            },
+            {
+              "id": 53,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 113566
+              },
+              "ms": 219,
+              "roundTripMs": 219.59999999403954
+            },
+            {
+              "id": 54,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 113566
+              },
+              "ms": 218.5,
+              "roundTripMs": 219.09999999403954
+            },
+            {
+              "id": 55,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 113566
+              },
+              "ms": 218.90000000596046,
+              "roundTripMs": 219.5
+            }
+          ],
+          "medianMs": 219.5,
+          "minMs": 219.09999999403954,
+          "maxMs": 219.7999999821186
+        },
+        {
+          "fixture": "win",
+          "moves": [
+            0,
+            6,
+            1,
+            6,
+            2,
+            5
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 57,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 43
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.19999998807907104
+            },
+            {
+              "id": 58,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 43
+              },
+              "ms": 0.10000002384185791,
+              "roundTripMs": 0.5
+            },
+            {
+              "id": 59,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 43
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.9000000059604645
+            },
+            {
+              "id": 60,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 43
+              },
+              "ms": 0.10000002384185791,
+              "roundTripMs": 0.30000001192092896
+            },
+            {
+              "id": 61,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 43
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.09999999403953552
+            }
+          ],
+          "medianMs": 0.30000001192092896,
+          "minMs": 0.09999999403953552,
+          "maxMs": 0.9000000059604645
+        },
+        {
+          "fixture": "win",
+          "moves": [
+            0,
+            6,
+            1,
+            6,
+            2,
+            5
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 63,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 1843
+              },
+              "ms": 3.5,
+              "roundTripMs": 4.4000000059604645
+            },
+            {
+              "id": 64,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 1843
+              },
+              "ms": 3.5,
+              "roundTripMs": 3.7000000178813934
+            },
+            {
+              "id": 65,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 1843
+              },
+              "ms": 3.5,
+              "roundTripMs": 3.7999999821186066
+            },
+            {
+              "id": 66,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 1843
+              },
+              "ms": 3.399999976158142,
+              "roundTripMs": 3.7000000178813934
+            },
+            {
+              "id": 67,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 1843
+              },
+              "ms": 3.5,
+              "roundTripMs": 3.699999988079071
+            }
+          ],
+          "medianMs": 3.7000000178813934,
+          "minMs": 3.699999988079071,
+          "maxMs": 4.4000000059604645
+        },
+        {
+          "fixture": "win",
+          "moves": [
+            0,
+            6,
+            1,
+            6,
+            2,
+            5
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 69,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 76193
+              },
+              "ms": 141.59999999403954,
+              "roundTripMs": 142.5
+            },
+            {
+              "id": 70,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 76193
+              },
+              "ms": 141.39999997615814,
+              "roundTripMs": 142
+            },
+            {
+              "id": 71,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 76193
+              },
+              "ms": 141.5,
+              "roundTripMs": 143
+            },
+            {
+              "id": 72,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 76193
+              },
+              "ms": 141.69999998807907,
+              "roundTripMs": 142.2999999821186
+            },
+            {
+              "id": 73,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 76193
+              },
+              "ms": 141.80000001192093,
+              "roundTripMs": 142.40000000596046
+            }
+          ],
+          "medianMs": 142.40000000596046,
+          "minMs": 142,
+          "maxMs": 143
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 75,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.5999999940395355
+            },
+            {
+              "id": 76,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.5999999940395355
+            },
+            {
+              "id": 77,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.19999998807907104
+            },
+            {
+              "id": 78,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 0,
+              "roundTripMs": 0.20000001788139343
+            },
+            {
+              "id": 79,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 49
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.29999998211860657
+            }
+          ],
+          "medianMs": 0.29999998211860657,
+          "minMs": 0.19999998807907104,
+          "maxMs": 0.5999999940395355
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 81,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 2011
+              },
+              "ms": 3.699999988079071,
+              "roundTripMs": 4.4000000059604645
+            },
+            {
+              "id": 82,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 2011
+              },
+              "ms": 3.699999988079071,
+              "roundTripMs": 4.0999999940395355
+            },
+            {
+              "id": 83,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 2011
+              },
+              "ms": 3.5999999940395355,
+              "roundTripMs": 3.9000000059604645
+            },
+            {
+              "id": 84,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 2011
+              },
+              "ms": 3.699999988079071,
+              "roundTripMs": 4.5
+            },
+            {
+              "id": 85,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 2011
+              },
+              "ms": 3.699999988079071,
+              "roundTripMs": 4.5
+            }
+          ],
+          "medianMs": 4.4000000059604645,
+          "minMs": 3.9000000059604645,
+          "maxMs": 4.5
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 87,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 80835
+              },
+              "ms": 146.09999999403954,
+              "roundTripMs": 146.7000000178814
+            },
+            {
+              "id": 88,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 80835
+              },
+              "ms": 146.40000000596046,
+              "roundTripMs": 147
+            },
+            {
+              "id": 89,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 80835
+              },
+              "ms": 146.2999999821186,
+              "roundTripMs": 146.90000000596046
+            },
+            {
+              "id": 90,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 80835
+              },
+              "ms": 146.09999999403954,
+              "roundTripMs": 146.69999998807907
+            },
+            {
+              "id": 91,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 80835
+              },
+              "ms": 146,
+              "roundTripMs": 146.69999998807907
+            }
+          ],
+          "medianMs": 146.7000000178814,
+          "minMs": 146.69999998807907,
+          "maxMs": 147
+        }
+      ],
+      "load": {
+        "id": 1,
+        "result": null,
+        "ms": 32.39999997615814,
+        "roundTripMs": 92.90000000596046
+      }
+    },
+    "Compiled Lisp CPU": {
+      "module": "./lisp/dist/engine.mjs",
+      "timestamp": "2026-11-29T01:40:41.894Z",
+      "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "hardwareConcurrency": 6,
+      "secureContext": true,
+      "repeats": 5,
+      "rows": [
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 3,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 13
+              },
+              "ms": 35.099999994039536,
+              "roundTripMs": 35.400000005960464
+            },
+            {
+              "id": 4,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 13
+              },
+              "ms": 29,
+              "roundTripMs": 30
+            },
+            {
+              "id": 5,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 13
+              },
+              "ms": 93.30000001192093,
+              "roundTripMs": 94.2000000178814
+            },
+            {
+              "id": 6,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 13
+              },
+              "ms": 28.700000017881393,
+              "roundTripMs": 29.299999982118607
+            },
+            {
+              "id": 7,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 13
+              },
+              "ms": 26.700000017881393,
+              "roundTripMs": 28.200000017881393
+            }
+          ],
+          "medianMs": 30,
+          "minMs": 28.200000017881393,
+          "maxMs": 94.2000000178814
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 9,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 105
+              },
+              "ms": 171.90000000596046,
+              "roundTripMs": 172.5
+            },
+            {
+              "id": 10,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 105
+              },
+              "ms": 156.60000002384186,
+              "roundTripMs": 157.2000000178814
+            },
+            {
+              "id": 11,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 105
+              },
+              "ms": 153.69999998807907,
+              "roundTripMs": 154.39999997615814
+            },
+            {
+              "id": 12,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 105
+              },
+              "ms": 155.7000000178814,
+              "roundTripMs": 156.60000002384186
+            },
+            {
+              "id": 13,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 105
+              },
+              "ms": 151.40000000596046,
+              "roundTripMs": 152.09999999403954
+            }
+          ],
+          "medianMs": 156.60000002384186,
+          "minMs": 152.09999999403954,
+          "maxMs": 172.5
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 15,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 828
+              },
+              "ms": 1174.5,
+              "roundTripMs": 1175.300000011921
+            },
+            {
+              "id": 16,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 828
+              },
+              "ms": 1177.5,
+              "roundTripMs": 1178.0999999940395
+            },
+            {
+              "id": 17,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 828
+              },
+              "ms": 1175.699999988079,
+              "roundTripMs": 1176.199999988079
+            },
+            {
+              "id": 18,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 828
+              },
+              "ms": 1165.0999999940395,
+              "roundTripMs": 1165.7000000178814
+            },
+            {
+              "id": 19,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 828
+              },
+              "ms": 1190.0999999940395,
+              "roundTripMs": 1190.5999999940395
+            }
+          ],
+          "medianMs": 1176.199999988079,
+          "minMs": 1165.7000000178814,
+          "maxMs": 1190.5999999940395
+        },
+        {
+          "fixture": "opening",
+          "moves": [
+            3,
+            2,
+            3,
+            4
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 21,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 20
+              },
+              "ms": 33,
+              "roundTripMs": 34.099999994039536
+            },
+            {
+              "id": 22,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 20
+              },
+              "ms": 32.29999998211861,
+              "roundTripMs": 33.400000005960464
+            },
+            {
+              "id": 23,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 20
+              },
+              "ms": 95,
+              "roundTripMs": 95.59999999403954
+            },
+            {
+              "id": 24,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 20
+              },
+              "ms": 38.599999994039536,
+              "roundTripMs": 39.30000001192093
+            },
+            {
+              "id": 25,
+              "result": {
+                "column": 2,
+                "score": 4.7300004959106445,
+                "evaluations": 20
+              },
+              "ms": 33.19999998807907,
+              "roundTripMs": 34
+            }
+          ],
+          "medianMs": 34.099999994039536,
+          "minMs": 33.400000005960464,
+          "maxMs": 95.59999999403954
+        },
+        {
+          "fixture": "opening",
+          "moves": [
+            3,
+            2,
+            3,
+            4
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 27,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 119
+              },
+              "ms": 178.2999999821186,
+              "roundTripMs": 179.40000000596046
+            },
+            {
+              "id": 28,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 119
+              },
+              "ms": 167.90000000596046,
+              "roundTripMs": 168.40000000596046
+            },
+            {
+              "id": 29,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 119
+              },
+              "ms": 165.30000001192093,
+              "roundTripMs": 165.69999998807907
+            },
+            {
+              "id": 30,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 119
+              },
+              "ms": 168.40000000596046,
+              "roundTripMs": 169.80000001192093
+            },
+            {
+              "id": 31,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 119
+              },
+              "ms": 166.59999999403954,
+              "roundTripMs": 167.5
+            }
+          ],
+          "medianMs": 168.40000000596046,
+          "minMs": 165.69999998807907,
+          "maxMs": 179.40000000596046
+        },
+        {
+          "fixture": "opening",
+          "moves": [
+            3,
+            2,
+            3,
+            4
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 33,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 655
+              },
+              "ms": 967.4000000059605,
+              "roundTripMs": 968.2999999821186
+            },
+            {
+              "id": 34,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 655
+              },
+              "ms": 955,
+              "roundTripMs": 956.1999999880791
+            },
+            {
+              "id": 35,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 655
+              },
+              "ms": 978.8000000119209,
+              "roundTripMs": 979.1999999880791
+            },
+            {
+              "id": 36,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 655
+              },
+              "ms": 992.7999999821186,
+              "roundTripMs": 993.4000000059605
+            },
+            {
+              "id": 37,
+              "result": {
+                "column": 3,
+                "score": 18.920001983642578,
+                "evaluations": 655
+              },
+              "ms": 981.1000000238419,
+              "roundTripMs": 982.0999999940395
+            }
+          ],
+          "medianMs": 979.1999999880791,
+          "minMs": 956.1999999880791,
+          "maxMs": 993.4000000059605
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 39,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 13
+              },
+              "ms": 24.200000017881393,
+              "roundTripMs": 24.80000001192093
+            },
+            {
+              "id": 40,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 13
+              },
+              "ms": 24,
+              "roundTripMs": 24.5
+            },
+            {
+              "id": 41,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 13
+              },
+              "ms": 86.7999999821186,
+              "roundTripMs": 87.40000000596046
+            },
+            {
+              "id": 42,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 13
+              },
+              "ms": 29.099999994039536,
+              "roundTripMs": 29.5
+            },
+            {
+              "id": 43,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 13
+              },
+              "ms": 26.19999998807907,
+              "roundTripMs": 26.599999994039536
+            }
+          ],
+          "medianMs": 26.599999994039536,
+          "minMs": 24.5,
+          "maxMs": 87.40000000596046
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 45,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 151
+              },
+              "ms": 231.5,
+              "roundTripMs": 232
+            },
+            {
+              "id": 46,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 151
+              },
+              "ms": 225.39999997615814,
+              "roundTripMs": 226
+            },
+            {
+              "id": 47,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 151
+              },
+              "ms": 225.19999998807907,
+              "roundTripMs": 225.60000002384186
+            },
+            {
+              "id": 48,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 151
+              },
+              "ms": 227.69999998807907,
+              "roundTripMs": 228.5
+            },
+            {
+              "id": 49,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 151
+              },
+              "ms": 225.09999999403954,
+              "roundTripMs": 226.2999999821186
+            }
+          ],
+          "medianMs": 226.2999999821186,
+          "minMs": 225.60000002384186,
+          "maxMs": 232
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 51,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 1499
+              },
+              "ms": 2085.199999988079,
+              "roundTripMs": 2085.699999988079
+            },
+            {
+              "id": 52,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 1499
+              },
+              "ms": 2072.899999976158,
+              "roundTripMs": 2073.4000000059605
+            },
+            {
+              "id": 53,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 1499
+              },
+              "ms": 2070.199999988079,
+              "roundTripMs": 2071.5999999940395
+            },
+            {
+              "id": 54,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 1499
+              },
+              "ms": 2056.4000000059605,
+              "roundTripMs": 2057.7000000178814
+            },
+            {
+              "id": 55,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 1499
+              },
+              "ms": 2030.800000011921,
+              "roundTripMs": 2031.199999988079
+            }
+          ],
+          "medianMs": 2071.5999999940395,
+          "minMs": 2031.199999988079,
+          "maxMs": 2085.699999988079
+        },
+        {
+          "fixture": "win",
+          "moves": [
+            0,
+            6,
+            1,
+            6,
+            2,
+            5
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 57,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 7
+              },
+              "ms": 15.599999994039536,
+              "roundTripMs": 16.19999998807907
+            },
+            {
+              "id": 58,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 7
+              },
+              "ms": 14.800000011920929,
+              "roundTripMs": 15.199999988079071
+            },
+            {
+              "id": 59,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 7
+              },
+              "ms": 47.400000005960464,
+              "roundTripMs": 48.400000005960464
+            },
+            {
+              "id": 60,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 7
+              },
+              "ms": 24.5,
+              "roundTripMs": 40
+            },
+            {
+              "id": 61,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 7
+              },
+              "ms": 18.599999994039536,
+              "roundTripMs": 18.900000005960464
+            }
+          ],
+          "medianMs": 18.900000005960464,
+          "minMs": 15.199999988079071,
+          "maxMs": 48.400000005960464
+        },
+        {
+          "fixture": "win",
+          "moves": [
+            0,
+            6,
+            1,
+            6,
+            2,
+            5
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 63,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 28
+              },
+              "ms": 58.69999998807907,
+              "roundTripMs": 59.89999997615814
+            },
+            {
+              "id": 64,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 28
+              },
+              "ms": 52.900000005960464,
+              "roundTripMs": 53.5
+            },
+            {
+              "id": 65,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 28
+              },
+              "ms": 53,
+              "roundTripMs": 53.5
+            },
+            {
+              "id": 66,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 28
+              },
+              "ms": 59.29999998211861,
+              "roundTripMs": 60
+            },
+            {
+              "id": 67,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 28
+              },
+              "ms": 52.30000001192093,
+              "roundTripMs": 52.80000001192093
+            }
+          ],
+          "medianMs": 53.5,
+          "minMs": 52.80000001192093,
+          "maxMs": 60
+        },
+        {
+          "fixture": "win",
+          "moves": [
+            0,
+            6,
+            1,
+            6,
+            2,
+            5
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 69,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 105
+              },
+              "ms": 191.19999998807907,
+              "roundTripMs": 192.09999999403954
+            },
+            {
+              "id": 70,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 105
+              },
+              "ms": 188.30000001192093,
+              "roundTripMs": 188.90000000596046
+            },
+            {
+              "id": 71,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 105
+              },
+              "ms": 186.2000000178814,
+              "roundTripMs": 187
+            },
+            {
+              "id": 72,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 105
+              },
+              "ms": 187.7000000178814,
+              "roundTripMs": 189.09999999403954
+            },
+            {
+              "id": 73,
+              "result": {
+                "column": 3,
+                "score": 50000,
+                "evaluations": 105
+              },
+              "ms": 186,
+              "roundTripMs": 187
+            }
+          ],
+          "medianMs": 188.90000000596046,
+          "minMs": 187,
+          "maxMs": 192.09999999403954
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 75,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 13
+              },
+              "ms": 17.200000017881393,
+              "roundTripMs": 17.400000005960464
+            },
+            {
+              "id": 76,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 13
+              },
+              "ms": 16.80000001192093,
+              "roundTripMs": 17.599999994039536
+            },
+            {
+              "id": 77,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 13
+              },
+              "ms": 67,
+              "roundTripMs": 67.80000001192093
+            },
+            {
+              "id": 78,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 13
+              },
+              "ms": 24.099999994039536,
+              "roundTripMs": 24.599999994039536
+            },
+            {
+              "id": 79,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 13
+              },
+              "ms": 20.099999994039536,
+              "roundTripMs": 20.69999998807907
+            }
+          ],
+          "medianMs": 20.69999998807907,
+          "minMs": 17.400000005960464,
+          "maxMs": 67.80000001192093
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 81,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 85
+              },
+              "ms": 122.60000002384186,
+              "roundTripMs": 123.09999999403954
+            },
+            {
+              "id": 82,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 85
+              },
+              "ms": 113.10000002384186,
+              "roundTripMs": 113.30000001192093
+            },
+            {
+              "id": 83,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 85
+              },
+              "ms": 111.60000002384186,
+              "roundTripMs": 112.40000000596046
+            },
+            {
+              "id": 84,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 85
+              },
+              "ms": 113,
+              "roundTripMs": 114.19999998807907
+            },
+            {
+              "id": 85,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 85
+              },
+              "ms": 111.59999999403954,
+              "roundTripMs": 112.40000000596046
+            }
+          ],
+          "medianMs": 113.30000001192093,
+          "minMs": 112.40000000596046,
+          "maxMs": 123.09999999403954
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 87,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 771
+              },
+              "ms": 1018.0999999940395,
+              "roundTripMs": 1018.6000000238419
+            },
+            {
+              "id": 88,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 771
+              },
+              "ms": 1023.1999999880791,
+              "roundTripMs": 1023.6999999880791
+            },
+            {
+              "id": 89,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 771
+              },
+              "ms": 1027,
+              "roundTripMs": 1028
+            },
+            {
+              "id": 90,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 771
+              },
+              "ms": 1013.2000000178814,
+              "roundTripMs": 1014.5
+            },
+            {
+              "id": 91,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 771
+              },
+              "ms": 1023.6999999880791,
+              "roundTripMs": 1024.300000011921
+            }
+          ],
+          "medianMs": 1023.6999999880791,
+          "minMs": 1014.5,
+          "maxMs": 1028
+        }
+      ],
+      "load": {
+        "id": 1,
+        "result": null,
+        "ms": 1236.300000011921,
+        "roundTripMs": 1275.5
+      }
+    }
+  },
+  "cancelled": false
+}

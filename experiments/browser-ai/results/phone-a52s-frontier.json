@@ -1,0 +1,6489 @@
+{
+  "kind": "connect4-device-benchmark",
+  "timestamp": "2026-11-29T02:27:33.862Z",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "hardwareConcurrency": 5,
+    "secureContext": true,
+    "gpu": {
+      "available": true,
+      "info": {
+        "vendor": "",
+        "architecture": "",
+        "device": "",
+        "description": "",
+        "isFallbackAdapter": false
+      }
+    }
+  },
+  "engines": {
+    "TypeScript CPU": {
+      "module": "./cpu/dist/engine.js",
+      "repeats": 4,
+      "rows": [
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 1,
+          "samples": [
+            {
+              "id": 3,
+              "result": {
+                "column": 3,
+                "score": 3,
+                "evaluations": 7
+              },
+              "ms": 0.6000000238418579,
+              "roundTripMs": 1.0999999940395355
+            },
+            {
+              "id": 4,
+              "result": {
+                "column": 3,
+                "score": 3,
+                "evaluations": 7
+              },
+              "ms": 0.4000000059604645,
+              "roundTripMs": 0.5999999940395355
+            },
+            {
+              "id": 5,
+              "result": {
+                "column": 3,
+                "score": 3,
+                "evaluations": 7
+              },
+              "ms": 0.30000001192092896,
+              "roundTripMs": 0.800000011920929
+            },
+            {
+              "id": 6,
+              "result": {
+                "column": 3,
+                "score": 3,
+                "evaluations": 7
+              },
+              "ms": 0.19999998807907104,
+              "roundTripMs": 0.6000000238418579
+            }
+          ],
+          "medianMs": 0.7000000178813934,
+          "minMs": 0.5999999940395355,
+          "maxMs": 1.0999999940395355
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 8,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 13
+              },
+              "ms": 0.5999999940395355,
+              "roundTripMs": 1.7000000178813934
+            },
+            {
+              "id": 9,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 13
+              },
+              "ms": 0.5,
+              "roundTripMs": 0.8999999761581421
+            },
+            {
+              "id": 10,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 13
+              },
+              "ms": 0.30000001192092896,
+              "roundTripMs": 0.5999999940395355
+            },
+            {
+              "id": 11,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 13
+              },
+              "ms": 0.19999998807907104,
+              "roundTripMs": 0.3999999761581421
+            }
+          ],
+          "medianMs": 0.7499999850988388,
+          "minMs": 0.3999999761581421,
+          "maxMs": 1.7000000178813934
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 3,
+          "samples": [
+            {
+              "id": 13,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 61
+              },
+              "ms": 0.9000000059604645,
+              "roundTripMs": 1.300000011920929
+            },
+            {
+              "id": 14,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 61
+              },
+              "ms": 0.5,
+              "roundTripMs": 0.800000011920929
+            },
+            {
+              "id": 15,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 61
+              },
+              "ms": 0.7000000178813934,
+              "roundTripMs": 0.9000000059604645
+            },
+            {
+              "id": 16,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 61
+              },
+              "ms": 2.300000011920929,
+              "roundTripMs": 3.2999999821186066
+            }
+          ],
+          "medianMs": 1.1000000089406967,
+          "minMs": 0.800000011920929,
+          "maxMs": 3.2999999821186066
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 18,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 120
+              },
+              "ms": 3.2999999821186066,
+              "roundTripMs": 3.7000000178813934
+            },
+            {
+              "id": 19,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 120
+              },
+              "ms": 0.5999999940395355,
+              "roundTripMs": 3.5
+            },
+            {
+              "id": 20,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 120
+              },
+              "ms": 0.5999999940395355,
+              "roundTripMs": 1.399999976158142
+            },
+            {
+              "id": 21,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 120
+              },
+              "ms": 0.5,
+              "roundTripMs": 0.9000000059604645
+            }
+          ],
+          "medianMs": 2.449999988079071,
+          "minMs": 0.9000000059604645,
+          "maxMs": 3.7000000178813934
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 5,
+          "samples": [
+            {
+              "id": 23,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 698
+              },
+              "ms": 3.4000000059604645,
+              "roundTripMs": 3.7999999821186066
+            },
+            {
+              "id": 24,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 698
+              },
+              "ms": 3.300000011920929,
+              "roundTripMs": 3.7999999821186066
+            },
+            {
+              "id": 25,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 698
+              },
+              "ms": 2.699999988079071,
+              "roundTripMs": 3.600000023841858
+            },
+            {
+              "id": 26,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 698
+              },
+              "ms": 6.199999988079071,
+              "roundTripMs": 6.299999982118607
+            }
+          ],
+          "medianMs": 3.7999999821186066,
+          "minMs": 3.600000023841858,
+          "maxMs": 6.299999982118607
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 28,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 1221
+              },
+              "ms": 4.4000000059604645,
+              "roundTripMs": 5.0999999940395355
+            },
+            {
+              "id": 29,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 1221
+              },
+              "ms": 4.4000000059604645,
+              "roundTripMs": 4.799999982118607
+            },
+            {
+              "id": 30,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 1221
+              },
+              "ms": 4.399999976158142,
+              "roundTripMs": 4.9000000059604645
+            },
+            {
+              "id": 31,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 1221
+              },
+              "ms": 4.5,
+              "roundTripMs": 5.100000023841858
+            }
+          ],
+          "medianMs": 5,
+          "minMs": 4.799999982118607,
+          "maxMs": 5.100000023841858
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 7,
+          "samples": [
+            {
+              "id": 33,
+              "result": {
+                "column": 3,
+                "score": 16,
+                "evaluations": 7672
+              },
+              "ms": 40.80000001192093,
+              "roundTripMs": 41.29999998211861
+            },
+            {
+              "id": 34,
+              "result": {
+                "column": 3,
+                "score": 16,
+                "evaluations": 7672
+              },
+              "ms": 30.299999982118607,
+              "roundTripMs": 30.599999994039536
+            },
+            {
+              "id": 35,
+              "result": {
+                "column": 3,
+                "score": 16,
+                "evaluations": 7672
+              },
+              "ms": 25.5,
+              "roundTripMs": 25.799999982118607
+            },
+            {
+              "id": 36,
+              "result": {
+                "column": 3,
+                "score": 16,
+                "evaluations": 7672
+              },
+              "ms": 25.899999976158142,
+              "roundTripMs": 26.400000005960464
+            }
+          ],
+          "medianMs": 28.5,
+          "minMs": 25.799999982118607,
+          "maxMs": 41.29999998211861
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 8,
+          "samples": [
+            {
+              "id": 38,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 15353
+              },
+              "ms": 54.80000001192093,
+              "roundTripMs": 55.30000001192093
+            },
+            {
+              "id": 39,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 15353
+              },
+              "ms": 55.5,
+              "roundTripMs": 56
+            },
+            {
+              "id": 40,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 15353
+              },
+              "ms": 47.19999998807907,
+              "roundTripMs": 47.70000001788139
+            },
+            {
+              "id": 41,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 15353
+              },
+              "ms": 90.2000000178814,
+              "roundTripMs": 90.69999998807907
+            }
+          ],
+          "medianMs": 55.650000005960464,
+          "minMs": 47.70000001788139,
+          "maxMs": 90.69999998807907
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 9,
+          "samples": [
+            {
+              "id": 43,
+              "result": {
+                "column": 3,
+                "score": 11,
+                "evaluations": 54340
+              },
+              "ms": 195.60000002384186,
+              "roundTripMs": 196.90000000596046
+            },
+            {
+              "id": 44,
+              "result": {
+                "column": 3,
+                "score": 11,
+                "evaluations": 54340
+              },
+              "ms": 204,
+              "roundTripMs": 205.30000001192093
+            },
+            {
+              "id": 45,
+              "result": {
+                "column": 3,
+                "score": 11,
+                "evaluations": 54340
+              },
+              "ms": 171.09999999403954,
+              "roundTripMs": 171.59999999403954
+            },
+            {
+              "id": 46,
+              "result": {
+                "column": 3,
+                "score": 11,
+                "evaluations": 54340
+              },
+              "ms": 216.19999998807907,
+              "roundTripMs": 217.40000000596046
+            }
+          ],
+          "medianMs": 201.1000000089407,
+          "minMs": 171.59999999403954,
+          "maxMs": 217.40000000596046
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 10,
+          "samples": [
+            {
+              "id": 48,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 202118
+              },
+              "ms": 675.3000000119209,
+              "roundTripMs": 676.5
+            },
+            {
+              "id": 49,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 202118
+              },
+              "ms": 685,
+              "roundTripMs": 686.3000000119209
+            },
+            {
+              "id": 50,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 202118
+              },
+              "ms": 648.5,
+              "roundTripMs": 649.4000000059605
+            },
+            {
+              "id": 51,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 202118
+              },
+              "ms": 686.9000000059605,
+              "roundTripMs": 688.1999999880791
+            }
+          ],
+          "medianMs": 681.4000000059605,
+          "minMs": 649.4000000059605,
+          "maxMs": 688.1999999880791
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 1,
+          "samples": [
+            {
+              "id": 53,
+              "result": {
+                "column": 3,
+                "score": 0.5399990081787109,
+                "evaluations": 7
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 3.5999999940395355
+            },
+            {
+              "id": 54,
+              "result": {
+                "column": 3,
+                "score": 0.5399990081787109,
+                "evaluations": 7
+              },
+              "ms": 0.19999998807907104,
+              "roundTripMs": 4.299999982118607
+            },
+            {
+              "id": 55,
+              "result": {
+                "column": 3,
+                "score": 0.5399990081787109,
+                "evaluations": 7
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 1.199999988079071
+            },
+            {
+              "id": 56,
+              "result": {
+                "column": 3,
+                "score": 0.5399990081787109,
+                "evaluations": 7
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.4000000059604645
+            }
+          ],
+          "medianMs": 2.3999999910593033,
+          "minMs": 0.4000000059604645,
+          "maxMs": 4.299999982118607
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 58,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 13
+              },
+              "ms": 0.19999998807907104,
+              "roundTripMs": 0.5
+            },
+            {
+              "id": 59,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 13
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.3999999761581421
+            },
+            {
+              "id": 60,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 13
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.29999998211860657
+            },
+            {
+              "id": 61,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 13
+              },
+              "ms": 0.19999998807907104,
+              "roundTripMs": 0.5999999940395355
+            }
+          ],
+          "medianMs": 0.44999998807907104,
+          "minMs": 0.29999998211860657,
+          "maxMs": 0.5999999940395355
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 3,
+          "samples": [
+            {
+              "id": 63,
+              "result": {
+                "column": 3,
+                "score": 89.08000183105469,
+                "evaluations": 75
+              },
+              "ms": 0.800000011920929,
+              "roundTripMs": 1.5
+            },
+            {
+              "id": 64,
+              "result": {
+                "column": 3,
+                "score": 89.08000183105469,
+                "evaluations": 75
+              },
+              "ms": 0.5999999940395355,
+              "roundTripMs": 1.100000023841858
+            },
+            {
+              "id": 65,
+              "result": {
+                "column": 3,
+                "score": 89.08000183105469,
+                "evaluations": 75
+              },
+              "ms": 0.5999999940395355,
+              "roundTripMs": 3.0999999940395355
+            },
+            {
+              "id": 66,
+              "result": {
+                "column": 3,
+                "score": 89.08000183105469,
+                "evaluations": 75
+              },
+              "ms": 0.5,
+              "roundTripMs": 0.9000000059604645
+            }
+          ],
+          "medianMs": 1.300000011920929,
+          "minMs": 0.9000000059604645,
+          "maxMs": 3.0999999940395355
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 68,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 166
+              },
+              "ms": 1.300000011920929,
+              "roundTripMs": 1.5999999940395355
+            },
+            {
+              "id": 69,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 166
+              },
+              "ms": 1.199999988079071,
+              "roundTripMs": 1.5999999940395355
+            },
+            {
+              "id": 70,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 166
+              },
+              "ms": 1.2000000178813934,
+              "roundTripMs": 1.4000000059604645
+            },
+            {
+              "id": 71,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 166
+              },
+              "ms": 1.2000000178813934,
+              "roundTripMs": 1.5999999940395355
+            }
+          ],
+          "medianMs": 1.5999999940395355,
+          "minMs": 1.4000000059604645,
+          "maxMs": 1.5999999940395355
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 5,
+          "samples": [
+            {
+              "id": 73,
+              "result": {
+                "column": 3,
+                "score": 94.54000091552734,
+                "evaluations": 793
+              },
+              "ms": 5.800000011920929,
+              "roundTripMs": 6.299999982118607
+            },
+            {
+              "id": 74,
+              "result": {
+                "column": 3,
+                "score": 94.54000091552734,
+                "evaluations": 793
+              },
+              "ms": 9.5,
+              "roundTripMs": 10.300000011920929
+            },
+            {
+              "id": 75,
+              "result": {
+                "column": 3,
+                "score": 94.54000091552734,
+                "evaluations": 793
+              },
+              "ms": 6.799999982118607,
+              "roundTripMs": 8.400000005960464
+            },
+            {
+              "id": 76,
+              "result": {
+                "column": 3,
+                "score": 94.54000091552734,
+                "evaluations": 793
+              },
+              "ms": 9.300000011920929,
+              "roundTripMs": 10.700000017881393
+            }
+          ],
+          "medianMs": 9.350000008940697,
+          "minMs": 6.299999982118607,
+          "maxMs": 10.700000017881393
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 78,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 2071
+              },
+              "ms": 19.599999994039536,
+              "roundTripMs": 20.600000023841858
+            },
+            {
+              "id": 79,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 2071
+              },
+              "ms": 20.69999998807907,
+              "roundTripMs": 21.700000017881393
+            },
+            {
+              "id": 80,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 2071
+              },
+              "ms": 11.599999994039536,
+              "roundTripMs": 14.5
+            },
+            {
+              "id": 81,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 2071
+              },
+              "ms": 19.400000005960464,
+              "roundTripMs": 20.400000005960464
+            }
+          ],
+          "medianMs": 20.50000001490116,
+          "minMs": 14.5,
+          "maxMs": 21.700000017881393
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 7,
+          "samples": [
+            {
+              "id": 83,
+              "result": {
+                "column": 3,
+                "score": 18,
+                "evaluations": 7259
+              },
+              "ms": 46.900000005960464,
+              "roundTripMs": 48
+            },
+            {
+              "id": 84,
+              "result": {
+                "column": 3,
+                "score": 18,
+                "evaluations": 7259
+              },
+              "ms": 52.900000005960464,
+              "roundTripMs": 53.900000005960464
+            },
+            {
+              "id": 85,
+              "result": {
+                "column": 3,
+                "score": 18,
+                "evaluations": 7259
+              },
+              "ms": 29.200000017881393,
+              "roundTripMs": 30.30000001192093
+            },
+            {
+              "id": 86,
+              "result": {
+                "column": 3,
+                "score": 18,
+                "evaluations": 7259
+              },
+              "ms": 50.70000001788139,
+              "roundTripMs": 51.599999994039536
+            }
+          ],
+          "medianMs": 49.79999999701977,
+          "minMs": 30.30000001192093,
+          "maxMs": 53.900000005960464
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 8,
+          "samples": [
+            {
+              "id": 88,
+              "result": {
+                "column": 3,
+                "score": -19.270000457763672,
+                "evaluations": 26030
+              },
+              "ms": 115.2000000178814,
+              "roundTripMs": 116
+            },
+            {
+              "id": 89,
+              "result": {
+                "column": 3,
+                "score": -19.270000457763672,
+                "evaluations": 26030
+              },
+              "ms": 116.90000000596046,
+              "roundTripMs": 117.90000000596046
+            },
+            {
+              "id": 90,
+              "result": {
+                "column": 3,
+                "score": -19.270000457763672,
+                "evaluations": 26030
+              },
+              "ms": 75.7000000178814,
+              "roundTripMs": 76.90000000596046
+            },
+            {
+              "id": 91,
+              "result": {
+                "column": 3,
+                "score": -19.270000457763672,
+                "evaluations": 26030
+              },
+              "ms": 115.09999999403954,
+              "roundTripMs": 116.19999998807907
+            }
+          ],
+          "medianMs": 116.09999999403954,
+          "minMs": 76.90000000596046,
+          "maxMs": 117.90000000596046
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 9,
+          "samples": [
+            {
+              "id": 93,
+              "result": {
+                "column": 3,
+                "score": 80.3499984741211,
+                "evaluations": 55395
+              },
+              "ms": 189.09999999403954,
+              "roundTripMs": 190
+            },
+            {
+              "id": 94,
+              "result": {
+                "column": 3,
+                "score": 80.3499984741211,
+                "evaluations": 55395
+              },
+              "ms": 195.69999998807907,
+              "roundTripMs": 197.2999999821186
+            },
+            {
+              "id": 95,
+              "result": {
+                "column": 3,
+                "score": 80.3499984741211,
+                "evaluations": 55395
+              },
+              "ms": 147.40000000596046,
+              "roundTripMs": 148.40000000596046
+            },
+            {
+              "id": 96,
+              "result": {
+                "column": 3,
+                "score": 80.3499984741211,
+                "evaluations": 55395
+              },
+              "ms": 147.30000001192093,
+              "roundTripMs": 148.39999997615814
+            }
+          ],
+          "medianMs": 169.20000000298023,
+          "minMs": 148.39999997615814,
+          "maxMs": 197.2999999821186
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 10,
+          "samples": [
+            {
+              "id": 98,
+              "result": {
+                "column": 3,
+                "score": 4.19000244140625,
+                "evaluations": 193894
+              },
+              "ms": 558.5,
+              "roundTripMs": 559.4000000059605
+            },
+            {
+              "id": 99,
+              "result": {
+                "column": 3,
+                "score": 4.19000244140625,
+                "evaluations": 193894
+              },
+              "ms": 553.5,
+              "roundTripMs": 554.8999999761581
+            },
+            {
+              "id": 100,
+              "result": {
+                "column": 3,
+                "score": 4.19000244140625,
+                "evaluations": 193894
+              },
+              "ms": 515.2999999821186,
+              "roundTripMs": 516.1999999880791
+            },
+            {
+              "id": 101,
+              "result": {
+                "column": 3,
+                "score": 4.19000244140625,
+                "evaluations": 193894
+              },
+              "ms": 554.0999999940395,
+              "roundTripMs": 555.4000000059605
+            }
+          ],
+          "medianMs": 555.1499999910593,
+          "minMs": 516.1999999880791,
+          "maxMs": 559.4000000059605
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 1,
+          "samples": [
+            {
+              "id": 103,
+              "result": {
+                "column": 3,
+                "score": 102,
+                "evaluations": 7
+              },
+              "ms": 0,
+              "roundTripMs": 1
+            },
+            {
+              "id": 104,
+              "result": {
+                "column": 3,
+                "score": 102,
+                "evaluations": 7
+              },
+              "ms": 0.19999998807907104,
+              "roundTripMs": 1
+            },
+            {
+              "id": 105,
+              "result": {
+                "column": 3,
+                "score": 102,
+                "evaluations": 7
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.5
+            },
+            {
+              "id": 106,
+              "result": {
+                "column": 3,
+                "score": 102,
+                "evaluations": 7
+              },
+              "ms": 0.10000002384185791,
+              "roundTripMs": 1.2999999821186066
+            }
+          ],
+          "medianMs": 1,
+          "minMs": 0.5,
+          "maxMs": 1.2999999821186066
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 108,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 13
+              },
+              "ms": 0.20000001788139343,
+              "roundTripMs": 0.9000000059604645
+            },
+            {
+              "id": 109,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 13
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.699999988079071
+            },
+            {
+              "id": 110,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 13
+              },
+              "ms": 0,
+              "roundTripMs": 1.4000000059604645
+            },
+            {
+              "id": 111,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 13
+              },
+              "ms": 0.10000002384185791,
+              "roundTripMs": 1
+            }
+          ],
+          "medianMs": 0.9500000029802322,
+          "minMs": 0.699999988079071,
+          "maxMs": 1.4000000059604645
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 3,
+          "samples": [
+            {
+              "id": 113,
+              "result": {
+                "column": 3,
+                "score": 101,
+                "evaluations": 27
+              },
+              "ms": 0.20000001788139343,
+              "roundTripMs": 0.5
+            },
+            {
+              "id": 114,
+              "result": {
+                "column": 3,
+                "score": 101,
+                "evaluations": 27
+              },
+              "ms": 0.19999998807907104,
+              "roundTripMs": 0.5
+            },
+            {
+              "id": 115,
+              "result": {
+                "column": 3,
+                "score": 101,
+                "evaluations": 27
+              },
+              "ms": 0.20000001788139343,
+              "roundTripMs": 0.699999988079071
+            },
+            {
+              "id": 116,
+              "result": {
+                "column": 3,
+                "score": 101,
+                "evaluations": 27
+              },
+              "ms": 0.09999999403953552,
+              "roundTripMs": 0.5
+            }
+          ],
+          "medianMs": 0.5,
+          "minMs": 0.5,
+          "maxMs": 0.699999988079071
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 118,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 85
+              },
+              "ms": 0.5,
+              "roundTripMs": 0.7999999821186066
+            },
+            {
+              "id": 119,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 85
+              },
+              "ms": 0.5999999940395355,
+              "roundTripMs": 1
+            },
+            {
+              "id": 120,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 85
+              },
+              "ms": 0.5999999940395355,
+              "roundTripMs": 0.699999988079071
+            },
+            {
+              "id": 121,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 85
+              },
+              "ms": 0.5999999940395355,
+              "roundTripMs": 1.300000011920929
+            }
+          ],
+          "medianMs": 0.8999999910593033,
+          "minMs": 0.699999988079071,
+          "maxMs": 1.300000011920929
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 5,
+          "samples": [
+            {
+              "id": 123,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 250
+              },
+              "ms": 1.5999999940395355,
+              "roundTripMs": 2.699999988079071
+            },
+            {
+              "id": 124,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 250
+              },
+              "ms": 2.7000000178813934,
+              "roundTripMs": 4.800000011920929
+            },
+            {
+              "id": 125,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 250
+              },
+              "ms": 3.5,
+              "roundTripMs": 4.5
+            },
+            {
+              "id": 126,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 250
+              },
+              "ms": 4.4000000059604645,
+              "roundTripMs": 5.5
+            }
+          ],
+          "medianMs": 4.6500000059604645,
+          "minMs": 2.699999988079071,
+          "maxMs": 5.5
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 128,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 964
+              },
+              "ms": 11.399999976158142,
+              "roundTripMs": 12.799999982118607
+            },
+            {
+              "id": 129,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 964
+              },
+              "ms": 11.200000017881393,
+              "roundTripMs": 12.299999982118607
+            },
+            {
+              "id": 130,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 964
+              },
+              "ms": 11.199999988079071,
+              "roundTripMs": 12.299999982118607
+            },
+            {
+              "id": 131,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 964
+              },
+              "ms": 11.400000005960464,
+              "roundTripMs": 12.800000011920929
+            }
+          ],
+          "medianMs": 12.549999982118607,
+          "minMs": 12.299999982118607,
+          "maxMs": 12.800000011920929
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 7,
+          "samples": [
+            {
+              "id": 133,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 4317
+              },
+              "ms": 39.30000001192093,
+              "roundTripMs": 40.5
+            },
+            {
+              "id": 134,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 4317
+              },
+              "ms": 37,
+              "roundTripMs": 38
+            },
+            {
+              "id": 135,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 4317
+              },
+              "ms": 23.69999998807907,
+              "roundTripMs": 24.5
+            },
+            {
+              "id": 136,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 4317
+              },
+              "ms": 37.30000001192093,
+              "roundTripMs": 38.19999998807907
+            }
+          ],
+          "medianMs": 38.099999994039536,
+          "minMs": 24.5,
+          "maxMs": 40.5
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 8,
+          "samples": [
+            {
+              "id": 138,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 15618
+              },
+              "ms": 86.60000002384186,
+              "roundTripMs": 87.60000002384186
+            },
+            {
+              "id": 139,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 15618
+              },
+              "ms": 84.90000000596046,
+              "roundTripMs": 85.90000000596046
+            },
+            {
+              "id": 140,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 15618
+              },
+              "ms": 49.79999998211861,
+              "roundTripMs": 50.80000001192093
+            },
+            {
+              "id": 141,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 15618
+              },
+              "ms": 83.69999998807907,
+              "roundTripMs": 84.69999998807907
+            }
+          ],
+          "medianMs": 85.29999999701977,
+          "minMs": 50.80000001192093,
+          "maxMs": 87.60000002384186
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 9,
+          "samples": [
+            {
+              "id": 143,
+              "result": {
+                "column": 3,
+                "score": 101.27000427246094,
+                "evaluations": 90656
+              },
+              "ms": 303.19999998807907,
+              "roundTripMs": 304.80000001192093
+            },
+            {
+              "id": 144,
+              "result": {
+                "column": 3,
+                "score": 101.27000427246094,
+                "evaluations": 90656
+              },
+              "ms": 305.59999999403954,
+              "roundTripMs": 306.7000000178814
+            },
+            {
+              "id": 145,
+              "result": {
+                "column": 3,
+                "score": 101.27000427246094,
+                "evaluations": 90656
+              },
+              "ms": 263.90000000596046,
+              "roundTripMs": 264.80000001192093
+            },
+            {
+              "id": 146,
+              "result": {
+                "column": 3,
+                "score": 101.27000427246094,
+                "evaluations": 90656
+              },
+              "ms": 304.59999999403954,
+              "roundTripMs": 306
+            }
+          ],
+          "medianMs": 305.40000000596046,
+          "minMs": 264.80000001192093,
+          "maxMs": 306.7000000178814
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 10,
+          "samples": [
+            {
+              "id": 148,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 313072
+              },
+              "ms": 988.8000000119209,
+              "roundTripMs": 990.2000000178814
+            },
+            {
+              "id": 149,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 313072
+              },
+              "ms": 1002.2999999821186,
+              "roundTripMs": 1003
+            },
+            {
+              "id": 150,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 313072
+              },
+              "ms": 953.7000000178814,
+              "roundTripMs": 954.3000000119209
+            },
+            {
+              "id": 151,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 313072
+              },
+              "ms": 967.8000000119209,
+              "roundTripMs": 969.0999999940395
+            }
+          ],
+          "medianMs": 979.6500000059605,
+          "minMs": 954.3000000119209,
+          "maxMs": 1003
+        }
+      ],
+      "load": {
+        "id": 1,
+        "result": null,
+        "ms": 46.19999998807907,
+        "roundTripMs": 695.9000000059605
+      }
+    },
+    "WebGPU frontier": {
+      "module": "./gpu-frontier/gpu.mjs",
+      "repeats": 4,
+      "rows": [
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 1,
+          "samples": [
+            {
+              "id": 3,
+              "result": {
+                "column": 3,
+                "score": 3,
+                "evaluations": 7,
+                "cpuEvaluations": 1,
+                "gpuEvaluations": 6,
+                "tasks": 6,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 6,
+                "completedTasks": 6,
+                "boundHits": 6,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 3
+              },
+              "ms": 3.4000000059604645,
+              "roundTripMs": 3.699999988079071
+            },
+            {
+              "id": 4,
+              "result": {
+                "column": 3,
+                "score": 3,
+                "evaluations": 7,
+                "cpuEvaluations": 1,
+                "gpuEvaluations": 6,
+                "tasks": 6,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 6,
+                "completedTasks": 6,
+                "boundHits": 6,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 3
+              },
+              "ms": 2.9000000059604645,
+              "roundTripMs": 3
+            },
+            {
+              "id": 5,
+              "result": {
+                "column": 3,
+                "score": 3,
+                "evaluations": 7,
+                "cpuEvaluations": 1,
+                "gpuEvaluations": 6,
+                "tasks": 6,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 6,
+                "completedTasks": 6,
+                "boundHits": 6,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 3
+              },
+              "ms": 3.899999976158142,
+              "roundTripMs": 4.5
+            },
+            {
+              "id": 6,
+              "result": {
+                "column": 3,
+                "score": 3,
+                "evaluations": 7,
+                "cpuEvaluations": 1,
+                "gpuEvaluations": 6,
+                "tasks": 6,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 6,
+                "completedTasks": 6,
+                "boundHits": 6,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 3
+              },
+              "ms": 3.7000000178813934,
+              "roundTripMs": 3.9000000059604645
+            }
+          ],
+          "medianMs": 3.7999999970197678,
+          "minMs": 3,
+          "maxMs": 4.5
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 8,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 49,
+                "cpuEvaluations": 7,
+                "gpuEvaluations": 42,
+                "tasks": 42,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 42,
+                "completedTasks": 42,
+                "boundHits": 30,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 0
+              },
+              "ms": 4.100000023841858,
+              "roundTripMs": 4.699999988079071
+            },
+            {
+              "id": 9,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 49,
+                "cpuEvaluations": 7,
+                "gpuEvaluations": 42,
+                "tasks": 42,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 42,
+                "completedTasks": 42,
+                "boundHits": 30,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 0
+              },
+              "ms": 6.5,
+              "roundTripMs": 7.5
+            },
+            {
+              "id": 10,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 49,
+                "cpuEvaluations": 7,
+                "gpuEvaluations": 42,
+                "tasks": 42,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 42,
+                "completedTasks": 42,
+                "boundHits": 30,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 0
+              },
+              "ms": 5.700000017881393,
+              "roundTripMs": 6.5
+            },
+            {
+              "id": 11,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 49,
+                "cpuEvaluations": 7,
+                "gpuEvaluations": 42,
+                "tasks": 42,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 42,
+                "completedTasks": 42,
+                "boundHits": 30,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 0
+              },
+              "ms": 4,
+              "roundTripMs": 4.0999999940395355
+            }
+          ],
+          "medianMs": 5.5999999940395355,
+          "minMs": 4.0999999940395355,
+          "maxMs": 7.5
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 3,
+          "samples": [
+            {
+              "id": 13,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 313,
+                "cpuEvaluations": 19,
+                "gpuEvaluations": 294,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 262,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 7
+              },
+              "ms": 4.700000017881393,
+              "roundTripMs": 5.0999999940395355
+            },
+            {
+              "id": 14,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 313,
+                "cpuEvaluations": 19,
+                "gpuEvaluations": 294,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 262,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 7
+              },
+              "ms": 6.200000017881393,
+              "roundTripMs": 6.5
+            },
+            {
+              "id": 15,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 313,
+                "cpuEvaluations": 19,
+                "gpuEvaluations": 294,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 262,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 7
+              },
+              "ms": 4.799999982118607,
+              "roundTripMs": 5.200000017881393
+            },
+            {
+              "id": 16,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 313,
+                "cpuEvaluations": 19,
+                "gpuEvaluations": 294,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 262,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 7
+              },
+              "ms": 4.4000000059604645,
+              "roundTripMs": 4.699999988079071
+            }
+          ],
+          "medianMs": 5.1500000059604645,
+          "minMs": 4.699999988079071,
+          "maxMs": 6.5
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 18,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 502,
+                "cpuEvaluations": 78,
+                "gpuEvaluations": 424,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 282,
+                "frontierCutoffs": 282,
+                "incumbentColumn": 3,
+                "incumbentScore": 1
+              },
+              "ms": 7.5,
+              "roundTripMs": 7.9000000059604645
+            },
+            {
+              "id": 19,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 502,
+                "cpuEvaluations": 78,
+                "gpuEvaluations": 424,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 282,
+                "frontierCutoffs": 282,
+                "incumbentColumn": 3,
+                "incumbentScore": 1
+              },
+              "ms": 14.299999982118607,
+              "roundTripMs": 16.200000017881393
+            },
+            {
+              "id": 20,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 502,
+                "cpuEvaluations": 78,
+                "gpuEvaluations": 424,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 282,
+                "frontierCutoffs": 282,
+                "incumbentColumn": 3,
+                "incumbentScore": 1
+              },
+              "ms": 4.600000023841858,
+              "roundTripMs": 5.0999999940395355
+            },
+            {
+              "id": 21,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 502,
+                "cpuEvaluations": 78,
+                "gpuEvaluations": 424,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 282,
+                "frontierCutoffs": 282,
+                "incumbentColumn": 3,
+                "incumbentScore": 1
+              },
+              "ms": 4.799999982118607,
+              "roundTripMs": 5.199999988079071
+            }
+          ],
+          "medianMs": 6.549999997019768,
+          "minMs": 5.0999999940395355,
+          "maxMs": 16.200000017881393
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 5,
+          "samples": [
+            {
+              "id": 23,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 3595,
+                "cpuEvaluations": 270,
+                "gpuEvaluations": 3325,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 272,
+                "frontierCutoffs": 266,
+                "incumbentColumn": 3,
+                "incumbentScore": 7
+              },
+              "ms": 21.5,
+              "roundTripMs": 21.899999976158142
+            },
+            {
+              "id": 24,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 3595,
+                "cpuEvaluations": 270,
+                "gpuEvaluations": 3325,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 272,
+                "frontierCutoffs": 266,
+                "incumbentColumn": 3,
+                "incumbentScore": 7
+              },
+              "ms": 20.69999998807907,
+              "roundTripMs": 21.099999994039536
+            },
+            {
+              "id": 25,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 3595,
+                "cpuEvaluations": 270,
+                "gpuEvaluations": 3325,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 272,
+                "frontierCutoffs": 266,
+                "incumbentColumn": 3,
+                "incumbentScore": 7
+              },
+              "ms": 20.600000023841858,
+              "roundTripMs": 20.900000005960464
+            },
+            {
+              "id": 26,
+              "result": {
+                "column": 3,
+                "score": 7,
+                "evaluations": 3595,
+                "cpuEvaluations": 270,
+                "gpuEvaluations": 3325,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 272,
+                "frontierCutoffs": 266,
+                "incumbentColumn": 3,
+                "incumbentScore": 7
+              },
+              "ms": 21.700000017881393,
+              "roundTripMs": 22.099999994039536
+            }
+          ],
+          "medianMs": 21.49999998509884,
+          "minMs": 20.900000005960464,
+          "maxMs": 22.099999994039536
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 28,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 5157,
+                "cpuEvaluations": 855,
+                "gpuEvaluations": 4302,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 282,
+                "frontierCutoffs": 281,
+                "incumbentColumn": 3,
+                "incumbentScore": 1
+              },
+              "ms": 58.400000005960464,
+              "roundTripMs": 59.099999994039536
+            },
+            {
+              "id": 29,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 5157,
+                "cpuEvaluations": 855,
+                "gpuEvaluations": 4302,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 282,
+                "frontierCutoffs": 281,
+                "incumbentColumn": 3,
+                "incumbentScore": 1
+              },
+              "ms": 53.900000005960464,
+              "roundTripMs": 54.400000005960464
+            },
+            {
+              "id": 30,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 5157,
+                "cpuEvaluations": 855,
+                "gpuEvaluations": 4302,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 282,
+                "frontierCutoffs": 281,
+                "incumbentColumn": 3,
+                "incumbentScore": 1
+              },
+              "ms": 53.69999998807907,
+              "roundTripMs": 54
+            },
+            {
+              "id": 31,
+              "result": {
+                "column": 3,
+                "score": 1,
+                "evaluations": 5157,
+                "cpuEvaluations": 855,
+                "gpuEvaluations": 4302,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 282,
+                "frontierCutoffs": 281,
+                "incumbentColumn": 3,
+                "incumbentScore": 1
+              },
+              "ms": 54.099999994039536,
+              "roundTripMs": 54.5
+            }
+          ],
+          "medianMs": 54.45000000298023,
+          "minMs": 54,
+          "maxMs": 59.099999994039536
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 7,
+          "samples": [
+            {
+              "id": 33,
+              "result": {
+                "column": 3,
+                "score": 16,
+                "evaluations": 34812,
+                "cpuEvaluations": 5210,
+                "gpuEvaluations": 29602,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 288,
+                "frontierCutoffs": 288,
+                "incumbentColumn": 3,
+                "incumbentScore": 16
+              },
+              "ms": 135.2999999821186,
+              "roundTripMs": 136
+            },
+            {
+              "id": 34,
+              "result": {
+                "column": 3,
+                "score": 16,
+                "evaluations": 34812,
+                "cpuEvaluations": 5210,
+                "gpuEvaluations": 29602,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 288,
+                "frontierCutoffs": 288,
+                "incumbentColumn": 3,
+                "incumbentScore": 16
+              },
+              "ms": 120.39999997615814,
+              "roundTripMs": 120.90000000596046
+            },
+            {
+              "id": 35,
+              "result": {
+                "column": 3,
+                "score": 16,
+                "evaluations": 34812,
+                "cpuEvaluations": 5210,
+                "gpuEvaluations": 29602,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 288,
+                "frontierCutoffs": 288,
+                "incumbentColumn": 3,
+                "incumbentScore": 16
+              },
+              "ms": 114.2000000178814,
+              "roundTripMs": 114.5
+            },
+            {
+              "id": 36,
+              "result": {
+                "column": 3,
+                "score": 16,
+                "evaluations": 34812,
+                "cpuEvaluations": 5210,
+                "gpuEvaluations": 29602,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 288,
+                "frontierCutoffs": 288,
+                "incumbentColumn": 3,
+                "incumbentScore": 16
+              },
+              "ms": 111,
+              "roundTripMs": 111.40000000596046
+            }
+          ],
+          "medianMs": 117.70000000298023,
+          "minMs": 111.40000000596046,
+          "maxMs": 136
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 8,
+          "samples": [
+            {
+              "id": 38,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 73961,
+                "cpuEvaluations": 10964,
+                "gpuEvaluations": 62997,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 270,
+                "frontierCutoffs": 269,
+                "incumbentColumn": 3,
+                "incumbentScore": 0
+              },
+              "ms": 531.8999999761581,
+              "roundTripMs": 532.4000000059605
+            },
+            {
+              "id": 39,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 73961,
+                "cpuEvaluations": 10964,
+                "gpuEvaluations": 62997,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 270,
+                "frontierCutoffs": 269,
+                "incumbentColumn": 3,
+                "incumbentScore": 0
+              },
+              "ms": 534.8000000119209,
+              "roundTripMs": 535.2000000178814
+            },
+            {
+              "id": 40,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 73961,
+                "cpuEvaluations": 10964,
+                "gpuEvaluations": 62997,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 270,
+                "frontierCutoffs": 269,
+                "incumbentColumn": 3,
+                "incumbentScore": 0
+              },
+              "ms": 532,
+              "roundTripMs": 532.4000000059605
+            },
+            {
+              "id": 41,
+              "result": {
+                "column": 3,
+                "score": 0,
+                "evaluations": 73961,
+                "cpuEvaluations": 10964,
+                "gpuEvaluations": 62997,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 270,
+                "frontierCutoffs": 269,
+                "incumbentColumn": 3,
+                "incumbentScore": 0
+              },
+              "ms": 554.3999999761581,
+              "roundTripMs": 555.0999999940395
+            }
+          ],
+          "medianMs": 533.8000000119209,
+          "minMs": 532.4000000059605,
+          "maxMs": 555.0999999940395
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 9,
+          "samples": [
+            {
+              "id": 43,
+              "result": {
+                "column": 3,
+                "score": 11,
+                "evaluations": 294828,
+                "cpuEvaluations": 38634,
+                "gpuEvaluations": 256194,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 278,
+                "boundHits": 270,
+                "frontierCutoffs": 270,
+                "incumbentColumn": 3,
+                "incumbentScore": 11
+              },
+              "ms": 1678.8999999761581,
+              "roundTripMs": 1679.1000000238419
+            },
+            {
+              "id": 44,
+              "result": {
+                "column": 3,
+                "score": 11,
+                "evaluations": 294828,
+                "cpuEvaluations": 38634,
+                "gpuEvaluations": 256194,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 278,
+                "boundHits": 270,
+                "frontierCutoffs": 270,
+                "incumbentColumn": 3,
+                "incumbentScore": 11
+              },
+              "ms": 1676.4000000059605,
+              "roundTripMs": 1677.300000011921
+            },
+            {
+              "id": 45,
+              "result": {
+                "column": 3,
+                "score": 11,
+                "evaluations": 294828,
+                "cpuEvaluations": 38634,
+                "gpuEvaluations": 256194,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 278,
+                "boundHits": 270,
+                "frontierCutoffs": 270,
+                "incumbentColumn": 3,
+                "incumbentScore": 11
+              },
+              "ms": 1685.699999988079,
+              "roundTripMs": 1686.5
+            },
+            {
+              "id": 46,
+              "result": {
+                "column": 3,
+                "score": 11,
+                "evaluations": 294828,
+                "cpuEvaluations": 38634,
+                "gpuEvaluations": 256194,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 278,
+                "boundHits": 270,
+                "frontierCutoffs": 270,
+                "incumbentColumn": 3,
+                "incumbentScore": 11
+              },
+              "ms": 1719.4000000059605,
+              "roundTripMs": 1720.5
+            }
+          ],
+          "medianMs": 1682.800000011921,
+          "minMs": 1677.300000011921,
+          "maxMs": 1720.5
+        },
+        {
+          "fixture": "empty",
+          "moves": [],
+          "depth": 10,
+          "samples": [
+            {
+              "id": 48,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 596427,
+                "cpuEvaluations": 171407,
+                "gpuEvaluations": 425020,
+                "tasks": 294,
+                "dispatches": 8,
+                "readbacks": 2,
+                "boundedTasks": 294,
+                "completedTasks": 275,
+                "boundHits": 275,
+                "frontierCutoffs": 275,
+                "incumbentColumn": 3,
+                "incumbentScore": 6.7300004959106445
+              },
+              "ms": 3468.2000000178814,
+              "roundTripMs": 3472.7000000178814
+            },
+            {
+              "id": 49,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 596427,
+                "cpuEvaluations": 171407,
+                "gpuEvaluations": 425020,
+                "tasks": 294,
+                "dispatches": 8,
+                "readbacks": 2,
+                "boundedTasks": 294,
+                "completedTasks": 275,
+                "boundHits": 275,
+                "frontierCutoffs": 275,
+                "incumbentColumn": 3,
+                "incumbentScore": 6.7300004959106445
+              },
+              "ms": 3491.7999999821186,
+              "roundTripMs": 3493.300000011921
+            },
+            {
+              "id": 50,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 596427,
+                "cpuEvaluations": 171407,
+                "gpuEvaluations": 425020,
+                "tasks": 294,
+                "dispatches": 8,
+                "readbacks": 2,
+                "boundedTasks": 294,
+                "completedTasks": 275,
+                "boundHits": 275,
+                "frontierCutoffs": 275,
+                "incumbentColumn": 3,
+                "incumbentScore": 6.7300004959106445
+              },
+              "ms": 3456.9000000059605,
+              "roundTripMs": 3457.9000000059605
+            },
+            {
+              "id": 51,
+              "result": {
+                "column": 3,
+                "score": 6.7300004959106445,
+                "evaluations": 596427,
+                "cpuEvaluations": 171407,
+                "gpuEvaluations": 425020,
+                "tasks": 294,
+                "dispatches": 8,
+                "readbacks": 2,
+                "boundedTasks": 294,
+                "completedTasks": 275,
+                "boundHits": 275,
+                "frontierCutoffs": 275,
+                "incumbentColumn": 3,
+                "incumbentScore": 6.7300004959106445
+              },
+              "ms": 3478.9000000059605,
+              "roundTripMs": 3480.199999988079
+            }
+          ],
+          "medianMs": 3476.4500000029802,
+          "minMs": 3457.9000000059605,
+          "maxMs": 3493.300000011921
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 1,
+          "samples": [
+            {
+              "id": 53,
+              "result": {
+                "column": 3,
+                "score": 0.5399990081787109,
+                "evaluations": 7,
+                "cpuEvaluations": 1,
+                "gpuEvaluations": 6,
+                "tasks": 6,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 6,
+                "completedTasks": 6,
+                "boundHits": 6,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 0.5399990081787109
+              },
+              "ms": 7.200000017881393,
+              "roundTripMs": 8.799999982118607
+            },
+            {
+              "id": 54,
+              "result": {
+                "column": 3,
+                "score": 0.5399990081787109,
+                "evaluations": 7,
+                "cpuEvaluations": 1,
+                "gpuEvaluations": 6,
+                "tasks": 6,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 6,
+                "completedTasks": 6,
+                "boundHits": 6,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 0.5399990081787109
+              },
+              "ms": 5.299999982118607,
+              "roundTripMs": 7
+            },
+            {
+              "id": 55,
+              "result": {
+                "column": 3,
+                "score": 0.5399990081787109,
+                "evaluations": 7,
+                "cpuEvaluations": 1,
+                "gpuEvaluations": 6,
+                "tasks": 6,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 6,
+                "completedTasks": 6,
+                "boundHits": 6,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 0.5399990081787109
+              },
+              "ms": 4.4000000059604645,
+              "roundTripMs": 5.800000011920929
+            },
+            {
+              "id": 56,
+              "result": {
+                "column": 3,
+                "score": 0.5399990081787109,
+                "evaluations": 7,
+                "cpuEvaluations": 1,
+                "gpuEvaluations": 6,
+                "tasks": 6,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 6,
+                "completedTasks": 6,
+                "boundHits": 6,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 0.5399990081787109
+              },
+              "ms": 7,
+              "roundTripMs": 7.4000000059604645
+            }
+          ],
+          "medianMs": 7.200000002980232,
+          "minMs": 5.800000011920929,
+          "maxMs": 8.799999982118607
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 58,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 49,
+                "cpuEvaluations": 7,
+                "gpuEvaluations": 42,
+                "tasks": 42,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 42,
+                "completedTasks": 42,
+                "boundHits": 36,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 4.190000534057617
+              },
+              "ms": 4.5999999940395355,
+              "roundTripMs": 5.0999999940395355
+            },
+            {
+              "id": 59,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 49,
+                "cpuEvaluations": 7,
+                "gpuEvaluations": 42,
+                "tasks": 42,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 42,
+                "completedTasks": 42,
+                "boundHits": 36,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 4.190000534057617
+              },
+              "ms": 4.399999976158142,
+              "roundTripMs": 5.5
+            },
+            {
+              "id": 60,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 49,
+                "cpuEvaluations": 7,
+                "gpuEvaluations": 42,
+                "tasks": 42,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 42,
+                "completedTasks": 42,
+                "boundHits": 36,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 4.190000534057617
+              },
+              "ms": 5,
+              "roundTripMs": 6.0999999940395355
+            },
+            {
+              "id": 61,
+              "result": {
+                "column": 3,
+                "score": 4.190000534057617,
+                "evaluations": 49,
+                "cpuEvaluations": 7,
+                "gpuEvaluations": 42,
+                "tasks": 42,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 42,
+                "completedTasks": 42,
+                "boundHits": 36,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 4.190000534057617
+              },
+              "ms": 5.699999988079071,
+              "roundTripMs": 7
+            }
+          ],
+          "medianMs": 5.799999997019768,
+          "minMs": 5.0999999940395355,
+          "maxMs": 7
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 3,
+          "samples": [
+            {
+              "id": 63,
+              "result": {
+                "column": 3,
+                "score": 89.08000183105469,
+                "evaluations": 327,
+                "cpuEvaluations": 33,
+                "gpuEvaluations": 294,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 280,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 89.08000183105469
+              },
+              "ms": 8.900000005960464,
+              "roundTripMs": 9.600000023841858
+            },
+            {
+              "id": 64,
+              "result": {
+                "column": 3,
+                "score": 89.08000183105469,
+                "evaluations": 327,
+                "cpuEvaluations": 33,
+                "gpuEvaluations": 294,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 280,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 89.08000183105469
+              },
+              "ms": 8.200000017881393,
+              "roundTripMs": 9
+            },
+            {
+              "id": 65,
+              "result": {
+                "column": 3,
+                "score": 89.08000183105469,
+                "evaluations": 327,
+                "cpuEvaluations": 33,
+                "gpuEvaluations": 294,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 280,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 89.08000183105469
+              },
+              "ms": 5.299999982118607,
+              "roundTripMs": 5.9000000059604645
+            },
+            {
+              "id": 66,
+              "result": {
+                "column": 3,
+                "score": 89.08000183105469,
+                "evaluations": 327,
+                "cpuEvaluations": 33,
+                "gpuEvaluations": 294,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 280,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 89.08000183105469
+              },
+              "ms": 6.5999999940395355,
+              "roundTripMs": 8.099999994039536
+            }
+          ],
+          "medianMs": 8.549999997019768,
+          "minMs": 5.9000000059604645,
+          "maxMs": 9.600000023841858
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 68,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 579,
+                "cpuEvaluations": 120,
+                "gpuEvaluations": 459,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 279,
+                "frontierCutoffs": 279,
+                "incumbentColumn": 3,
+                "incumbentScore": 7.190000534057617
+              },
+              "ms": 6.899999976158142,
+              "roundTripMs": 7.5
+            },
+            {
+              "id": 69,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 579,
+                "cpuEvaluations": 120,
+                "gpuEvaluations": 459,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 279,
+                "frontierCutoffs": 279,
+                "incumbentColumn": 3,
+                "incumbentScore": 7.190000534057617
+              },
+              "ms": 7.199999988079071,
+              "roundTripMs": 10.5
+            },
+            {
+              "id": 70,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 579,
+                "cpuEvaluations": 120,
+                "gpuEvaluations": 459,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 279,
+                "frontierCutoffs": 279,
+                "incumbentColumn": 3,
+                "incumbentScore": 7.190000534057617
+              },
+              "ms": 6.4000000059604645,
+              "roundTripMs": 7
+            },
+            {
+              "id": 71,
+              "result": {
+                "column": 3,
+                "score": 7.190000534057617,
+                "evaluations": 579,
+                "cpuEvaluations": 120,
+                "gpuEvaluations": 459,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 279,
+                "frontierCutoffs": 279,
+                "incumbentColumn": 3,
+                "incumbentScore": 7.190000534057617
+              },
+              "ms": 9.699999988079071,
+              "roundTripMs": 10.300000011920929
+            }
+          ],
+          "medianMs": 8.900000005960464,
+          "minMs": 7,
+          "maxMs": 10.5
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 5,
+          "samples": [
+            {
+              "id": 73,
+              "result": {
+                "column": 3,
+                "score": 94.54000091552734,
+                "evaluations": 3071,
+                "cpuEvaluations": 477,
+                "gpuEvaluations": 2594,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 284,
+                "frontierCutoffs": 284,
+                "incumbentColumn": 3,
+                "incumbentScore": 94.54000091552734
+              },
+              "ms": 19.200000017881393,
+              "roundTripMs": 20.30000001192093
+            },
+            {
+              "id": 74,
+              "result": {
+                "column": 3,
+                "score": 94.54000091552734,
+                "evaluations": 3071,
+                "cpuEvaluations": 477,
+                "gpuEvaluations": 2594,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 284,
+                "frontierCutoffs": 284,
+                "incumbentColumn": 3,
+                "incumbentScore": 94.54000091552734
+              },
+              "ms": 24.599999994039536,
+              "roundTripMs": 26.200000017881393
+            },
+            {
+              "id": 75,
+              "result": {
+                "column": 3,
+                "score": 94.54000091552734,
+                "evaluations": 3071,
+                "cpuEvaluations": 477,
+                "gpuEvaluations": 2594,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 284,
+                "frontierCutoffs": 284,
+                "incumbentColumn": 3,
+                "incumbentScore": 94.54000091552734
+              },
+              "ms": 20.599999994039536,
+              "roundTripMs": 21.900000005960464
+            },
+            {
+              "id": 76,
+              "result": {
+                "column": 3,
+                "score": 94.54000091552734,
+                "evaluations": 3071,
+                "cpuEvaluations": 477,
+                "gpuEvaluations": 2594,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 284,
+                "frontierCutoffs": 284,
+                "incumbentColumn": 3,
+                "incumbentScore": 94.54000091552734
+              },
+              "ms": 21.799999982118607,
+              "roundTripMs": 22.30000001192093
+            }
+          ],
+          "medianMs": 22.100000008940697,
+          "minMs": 20.30000001192093,
+          "maxMs": 26.200000017881393
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 78,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 6527,
+                "cpuEvaluations": 1701,
+                "gpuEvaluations": 4826,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 278,
+                "frontierCutoffs": 278,
+                "incumbentColumn": 3,
+                "incumbentScore": 10.190000534057617
+              },
+              "ms": 52.900000005960464,
+              "roundTripMs": 53.900000005960464
+            },
+            {
+              "id": 79,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 6527,
+                "cpuEvaluations": 1701,
+                "gpuEvaluations": 4826,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 278,
+                "frontierCutoffs": 278,
+                "incumbentColumn": 3,
+                "incumbentScore": 10.190000534057617
+              },
+              "ms": 59,
+              "roundTripMs": 59.80000001192093
+            },
+            {
+              "id": 80,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 6527,
+                "cpuEvaluations": 1701,
+                "gpuEvaluations": 4826,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 278,
+                "frontierCutoffs": 278,
+                "incumbentColumn": 3,
+                "incumbentScore": 10.190000534057617
+              },
+              "ms": 49,
+              "roundTripMs": 49.900000005960464
+            },
+            {
+              "id": 81,
+              "result": {
+                "column": 3,
+                "score": 10.190000534057617,
+                "evaluations": 6527,
+                "cpuEvaluations": 1701,
+                "gpuEvaluations": 4826,
+                "tasks": 294,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 278,
+                "frontierCutoffs": 278,
+                "incumbentColumn": 3,
+                "incumbentScore": 10.190000534057617
+              },
+              "ms": 57.39999997615814,
+              "roundTripMs": 58.69999998807907
+            }
+          ],
+          "medianMs": 56.29999999701977,
+          "minMs": 49.900000005960464,
+          "maxMs": 59.80000001192093
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 7,
+          "samples": [
+            {
+              "id": 83,
+              "result": {
+                "column": 3,
+                "score": 18,
+                "evaluations": 36104,
+                "cpuEvaluations": 5825,
+                "gpuEvaluations": 30279,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 261,
+                "frontierCutoffs": 261,
+                "incumbentColumn": 3,
+                "incumbentScore": 18
+              },
+              "ms": 260,
+              "roundTripMs": 261.09999999403954
+            },
+            {
+              "id": 84,
+              "result": {
+                "column": 3,
+                "score": 18,
+                "evaluations": 36104,
+                "cpuEvaluations": 5825,
+                "gpuEvaluations": 30279,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 261,
+                "frontierCutoffs": 261,
+                "incumbentColumn": 3,
+                "incumbentScore": 18
+              },
+              "ms": 277.90000000596046,
+              "roundTripMs": 279.10000002384186
+            },
+            {
+              "id": 85,
+              "result": {
+                "column": 3,
+                "score": 18,
+                "evaluations": 36104,
+                "cpuEvaluations": 5825,
+                "gpuEvaluations": 30279,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 261,
+                "frontierCutoffs": 261,
+                "incumbentColumn": 3,
+                "incumbentScore": 18
+              },
+              "ms": 247.5,
+              "roundTripMs": 248.40000000596046
+            },
+            {
+              "id": 86,
+              "result": {
+                "column": 3,
+                "score": 18,
+                "evaluations": 36104,
+                "cpuEvaluations": 5825,
+                "gpuEvaluations": 30279,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 261,
+                "frontierCutoffs": 261,
+                "incumbentColumn": 3,
+                "incumbentScore": 18
+              },
+              "ms": 270.39999997615814,
+              "roundTripMs": 271.80000001192093
+            }
+          ],
+          "medianMs": 266.45000000298023,
+          "minMs": 248.40000000596046,
+          "maxMs": 279.10000002384186
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 8,
+          "samples": [
+            {
+              "id": 88,
+              "result": {
+                "column": 3,
+                "score": -19.270000457763672,
+                "evaluations": 103839,
+                "cpuEvaluations": 19381,
+                "gpuEvaluations": 84458,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 242,
+                "frontierCutoffs": 242,
+                "incumbentColumn": 3,
+                "incumbentScore": -19.270000457763672
+              },
+              "ms": 793.3000000119209,
+              "roundTripMs": 794.5
+            },
+            {
+              "id": 89,
+              "result": {
+                "column": 3,
+                "score": -19.270000457763672,
+                "evaluations": 103839,
+                "cpuEvaluations": 19381,
+                "gpuEvaluations": 84458,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 242,
+                "frontierCutoffs": 242,
+                "incumbentColumn": 3,
+                "incumbentScore": -19.270000457763672
+              },
+              "ms": 805.9000000059605,
+              "roundTripMs": 807.3000000119209
+            },
+            {
+              "id": 90,
+              "result": {
+                "column": 3,
+                "score": -19.270000457763672,
+                "evaluations": 103839,
+                "cpuEvaluations": 19381,
+                "gpuEvaluations": 84458,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 242,
+                "frontierCutoffs": 242,
+                "incumbentColumn": 3,
+                "incumbentScore": -19.270000457763672
+              },
+              "ms": 840,
+              "roundTripMs": 841.4000000059605
+            },
+            {
+              "id": 91,
+              "result": {
+                "column": 3,
+                "score": -19.270000457763672,
+                "evaluations": 103839,
+                "cpuEvaluations": 19381,
+                "gpuEvaluations": 84458,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 294,
+                "boundHits": 242,
+                "frontierCutoffs": 242,
+                "incumbentColumn": 3,
+                "incumbentScore": -19.270000457763672
+              },
+              "ms": 803.5999999940395,
+              "roundTripMs": 804.4000000059605
+            }
+          ],
+          "medianMs": 805.8500000089407,
+          "minMs": 794.5,
+          "maxMs": 841.4000000059605
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 9,
+          "samples": [
+            {
+              "id": 93,
+              "result": {
+                "column": 3,
+                "score": 80.3499984741211,
+                "evaluations": 213317,
+                "cpuEvaluations": 46763,
+                "gpuEvaluations": 166554,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 278,
+                "boundHits": 267,
+                "frontierCutoffs": 267,
+                "incumbentColumn": 3,
+                "incumbentScore": 80.3499984741211
+              },
+              "ms": 1589,
+              "roundTripMs": 1589.7999999821186
+            },
+            {
+              "id": 94,
+              "result": {
+                "column": 3,
+                "score": 80.3499984741211,
+                "evaluations": 213317,
+                "cpuEvaluations": 46763,
+                "gpuEvaluations": 166554,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 278,
+                "boundHits": 267,
+                "frontierCutoffs": 267,
+                "incumbentColumn": 3,
+                "incumbentScore": 80.3499984741211
+              },
+              "ms": 1589.5,
+              "roundTripMs": 1590.7999999821186
+            },
+            {
+              "id": 95,
+              "result": {
+                "column": 3,
+                "score": 80.3499984741211,
+                "evaluations": 213317,
+                "cpuEvaluations": 46763,
+                "gpuEvaluations": 166554,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 278,
+                "boundHits": 267,
+                "frontierCutoffs": 267,
+                "incumbentColumn": 3,
+                "incumbentScore": 80.3499984741211
+              },
+              "ms": 1598.2000000178814,
+              "roundTripMs": 1599.0999999940395
+            },
+            {
+              "id": 96,
+              "result": {
+                "column": 3,
+                "score": 80.3499984741211,
+                "evaluations": 213317,
+                "cpuEvaluations": 46763,
+                "gpuEvaluations": 166554,
+                "tasks": 294,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 294,
+                "completedTasks": 278,
+                "boundHits": 267,
+                "frontierCutoffs": 267,
+                "incumbentColumn": 3,
+                "incumbentScore": 80.3499984741211
+              },
+              "ms": 1592.0999999940395,
+              "roundTripMs": 1592.7999999821186
+            }
+          ],
+          "medianMs": 1591.7999999821186,
+          "minMs": 1589.7999999821186,
+          "maxMs": 1599.0999999940395
+        },
+        {
+          "fixture": "midgame",
+          "moves": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "depth": 10,
+          "samples": [
+            {
+              "id": 98,
+              "result": {
+                "column": 3,
+                "score": 4.19000244140625,
+                "evaluations": 600590,
+                "cpuEvaluations": 154160,
+                "gpuEvaluations": 446430,
+                "tasks": 294,
+                "dispatches": 12,
+                "readbacks": 3,
+                "boundedTasks": 294,
+                "completedTasks": 282,
+                "boundHits": 258,
+                "frontierCutoffs": 258,
+                "incumbentColumn": 3,
+                "incumbentScore": 4.19000244140625
+              },
+              "ms": 4531.399999976158,
+              "roundTripMs": 4532.5
+            },
+            {
+              "id": 99,
+              "result": {
+                "column": 3,
+                "score": 4.19000244140625,
+                "evaluations": 600590,
+                "cpuEvaluations": 154160,
+                "gpuEvaluations": 446430,
+                "tasks": 294,
+                "dispatches": 12,
+                "readbacks": 3,
+                "boundedTasks": 294,
+                "completedTasks": 282,
+                "boundHits": 258,
+                "frontierCutoffs": 258,
+                "incumbentColumn": 3,
+                "incumbentScore": 4.19000244140625
+              },
+              "ms": 4567.899999976158,
+              "roundTripMs": 4569.300000011921
+            },
+            {
+              "id": 100,
+              "result": {
+                "column": 3,
+                "score": 4.19000244140625,
+                "evaluations": 600590,
+                "cpuEvaluations": 154160,
+                "gpuEvaluations": 446430,
+                "tasks": 294,
+                "dispatches": 12,
+                "readbacks": 3,
+                "boundedTasks": 294,
+                "completedTasks": 282,
+                "boundHits": 258,
+                "frontierCutoffs": 258,
+                "incumbentColumn": 3,
+                "incumbentScore": 4.19000244140625
+              },
+              "ms": 4557.800000011921,
+              "roundTripMs": 4559
+            },
+            {
+              "id": 101,
+              "result": {
+                "column": 3,
+                "score": 4.19000244140625,
+                "evaluations": 600590,
+                "cpuEvaluations": 154160,
+                "gpuEvaluations": 446430,
+                "tasks": 294,
+                "dispatches": 12,
+                "readbacks": 3,
+                "boundedTasks": 294,
+                "completedTasks": 282,
+                "boundHits": 258,
+                "frontierCutoffs": 258,
+                "incumbentColumn": 3,
+                "incumbentScore": 4.19000244140625
+              },
+              "ms": 4566.5,
+              "roundTripMs": 4567.9000000059605
+            }
+          ],
+          "medianMs": 4563.45000000298,
+          "minMs": 4532.5,
+          "maxMs": 4569.300000011921
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 1,
+          "samples": [
+            {
+              "id": 103,
+              "result": {
+                "column": 3,
+                "score": 102,
+                "evaluations": 7,
+                "cpuEvaluations": 1,
+                "gpuEvaluations": 6,
+                "tasks": 6,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 6,
+                "completedTasks": 6,
+                "boundHits": 6,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 102
+              },
+              "ms": 5.5,
+              "roundTripMs": 8.5
+            },
+            {
+              "id": 104,
+              "result": {
+                "column": 3,
+                "score": 102,
+                "evaluations": 7,
+                "cpuEvaluations": 1,
+                "gpuEvaluations": 6,
+                "tasks": 6,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 6,
+                "completedTasks": 6,
+                "boundHits": 6,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 102
+              },
+              "ms": 13.199999988079071,
+              "roundTripMs": 15.900000005960464
+            },
+            {
+              "id": 105,
+              "result": {
+                "column": 3,
+                "score": 102,
+                "evaluations": 7,
+                "cpuEvaluations": 1,
+                "gpuEvaluations": 6,
+                "tasks": 6,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 6,
+                "completedTasks": 6,
+                "boundHits": 6,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 102
+              },
+              "ms": 4,
+              "roundTripMs": 5.200000017881393
+            },
+            {
+              "id": 106,
+              "result": {
+                "column": 3,
+                "score": 102,
+                "evaluations": 7,
+                "cpuEvaluations": 1,
+                "gpuEvaluations": 6,
+                "tasks": 6,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 6,
+                "completedTasks": 6,
+                "boundHits": 6,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 102
+              },
+              "ms": 5.300000011920929,
+              "roundTripMs": 6.199999988079071
+            }
+          ],
+          "medianMs": 7.3499999940395355,
+          "minMs": 5.200000017881393,
+          "maxMs": 15.900000005960464
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 2,
+          "samples": [
+            {
+              "id": 108,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 49,
+                "cpuEvaluations": 13,
+                "gpuEvaluations": 36,
+                "tasks": 36,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 36,
+                "completedTasks": 36,
+                "boundHits": 26,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 5.7300004959106445
+              },
+              "ms": 7.300000011920929,
+              "roundTripMs": 8
+            },
+            {
+              "id": 109,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 49,
+                "cpuEvaluations": 13,
+                "gpuEvaluations": 36,
+                "tasks": 36,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 36,
+                "completedTasks": 36,
+                "boundHits": 26,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 5.7300004959106445
+              },
+              "ms": 3.300000011920929,
+              "roundTripMs": 3.7999999821186066
+            },
+            {
+              "id": 110,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 49,
+                "cpuEvaluations": 13,
+                "gpuEvaluations": 36,
+                "tasks": 36,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 36,
+                "completedTasks": 36,
+                "boundHits": 26,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 5.7300004959106445
+              },
+              "ms": 4.199999988079071,
+              "roundTripMs": 4.5
+            },
+            {
+              "id": 111,
+              "result": {
+                "column": 3,
+                "score": 5.7300004959106445,
+                "evaluations": 49,
+                "cpuEvaluations": 13,
+                "gpuEvaluations": 36,
+                "tasks": 36,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 36,
+                "completedTasks": 36,
+                "boundHits": 26,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 5.7300004959106445
+              },
+              "ms": 4.199999988079071,
+              "roundTripMs": 5
+            }
+          ],
+          "medianMs": 4.75,
+          "minMs": 3.7999999821186066,
+          "maxMs": 8
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 3,
+          "samples": [
+            {
+              "id": 113,
+              "result": {
+                "column": 3,
+                "score": 101,
+                "evaluations": 279,
+                "cpuEvaluations": 38,
+                "gpuEvaluations": 241,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 227,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 101
+              },
+              "ms": 3,
+              "roundTripMs": 3.300000011920929
+            },
+            {
+              "id": 114,
+              "result": {
+                "column": 3,
+                "score": 101,
+                "evaluations": 279,
+                "cpuEvaluations": 38,
+                "gpuEvaluations": 241,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 227,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 101
+              },
+              "ms": 5.600000023841858,
+              "roundTripMs": 6.0999999940395355
+            },
+            {
+              "id": 115,
+              "result": {
+                "column": 3,
+                "score": 101,
+                "evaluations": 279,
+                "cpuEvaluations": 38,
+                "gpuEvaluations": 241,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 227,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 101
+              },
+              "ms": 7.9000000059604645,
+              "roundTripMs": 8.600000023841858
+            },
+            {
+              "id": 116,
+              "result": {
+                "column": 3,
+                "score": 101,
+                "evaluations": 279,
+                "cpuEvaluations": 38,
+                "gpuEvaluations": 241,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 227,
+                "frontierCutoffs": 0,
+                "incumbentColumn": 3,
+                "incumbentScore": 101
+              },
+              "ms": 6.300000011920929,
+              "roundTripMs": 6.699999988079071
+            }
+          ],
+          "medianMs": 6.399999991059303,
+          "minMs": 3.300000011920929,
+          "maxMs": 8.600000023841858
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 4,
+          "samples": [
+            {
+              "id": 118,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 429,
+                "cpuEvaluations": 96,
+                "gpuEvaluations": 333,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 232,
+                "frontierCutoffs": 231,
+                "incumbentColumn": 3,
+                "incumbentScore": 9.460000991821289
+              },
+              "ms": 5,
+              "roundTripMs": 6
+            },
+            {
+              "id": 119,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 429,
+                "cpuEvaluations": 96,
+                "gpuEvaluations": 333,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 232,
+                "frontierCutoffs": 231,
+                "incumbentColumn": 3,
+                "incumbentScore": 9.460000991821289
+              },
+              "ms": 6.299999982118607,
+              "roundTripMs": 6.700000017881393
+            },
+            {
+              "id": 120,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 429,
+                "cpuEvaluations": 96,
+                "gpuEvaluations": 333,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 232,
+                "frontierCutoffs": 231,
+                "incumbentColumn": 3,
+                "incumbentScore": 9.460000991821289
+              },
+              "ms": 5,
+              "roundTripMs": 5.200000017881393
+            },
+            {
+              "id": 121,
+              "result": {
+                "column": 3,
+                "score": 9.460000991821289,
+                "evaluations": 429,
+                "cpuEvaluations": 96,
+                "gpuEvaluations": 333,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 232,
+                "frontierCutoffs": 231,
+                "incumbentColumn": 3,
+                "incumbentScore": 9.460000991821289
+              },
+              "ms": 7.300000011920929,
+              "roundTripMs": 7.5999999940395355
+            }
+          ],
+          "medianMs": 6.350000008940697,
+          "minMs": 5.200000017881393,
+          "maxMs": 7.5999999940395355
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 5,
+          "samples": [
+            {
+              "id": 123,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 1050,
+                "cpuEvaluations": 261,
+                "gpuEvaluations": 789,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 232,
+                "frontierCutoffs": 231,
+                "incumbentColumn": 3,
+                "incumbentScore": 102.2699966430664
+              },
+              "ms": 21.400000005960464,
+              "roundTripMs": 22
+            },
+            {
+              "id": 124,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 1050,
+                "cpuEvaluations": 261,
+                "gpuEvaluations": 789,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 232,
+                "frontierCutoffs": 231,
+                "incumbentColumn": 3,
+                "incumbentScore": 102.2699966430664
+              },
+              "ms": 22.099999994039536,
+              "roundTripMs": 22.700000017881393
+            },
+            {
+              "id": 125,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 1050,
+                "cpuEvaluations": 261,
+                "gpuEvaluations": 789,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 232,
+                "frontierCutoffs": 231,
+                "incumbentColumn": 3,
+                "incumbentScore": 102.2699966430664
+              },
+              "ms": 24.299999982118607,
+              "roundTripMs": 26.5
+            },
+            {
+              "id": 126,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 1050,
+                "cpuEvaluations": 261,
+                "gpuEvaluations": 789,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 232,
+                "frontierCutoffs": 231,
+                "incumbentColumn": 3,
+                "incumbentScore": 102.2699966430664
+              },
+              "ms": 24.400000005960464,
+              "roundTripMs": 25.5
+            }
+          ],
+          "medianMs": 24.100000008940697,
+          "minMs": 22,
+          "maxMs": 26.5
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 6,
+          "samples": [
+            {
+              "id": 128,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 3146,
+                "cpuEvaluations": 975,
+                "gpuEvaluations": 2171,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 225,
+                "frontierCutoffs": 224,
+                "incumbentColumn": 3,
+                "incumbentScore": 9.920001983642578
+              },
+              "ms": 69,
+              "roundTripMs": 69.5
+            },
+            {
+              "id": 129,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 3146,
+                "cpuEvaluations": 975,
+                "gpuEvaluations": 2171,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 225,
+                "frontierCutoffs": 224,
+                "incumbentColumn": 3,
+                "incumbentScore": 9.920001983642578
+              },
+              "ms": 66.7000000178814,
+              "roundTripMs": 67.40000000596046
+            },
+            {
+              "id": 130,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 3146,
+                "cpuEvaluations": 975,
+                "gpuEvaluations": 2171,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 225,
+                "frontierCutoffs": 224,
+                "incumbentColumn": 3,
+                "incumbentScore": 9.920001983642578
+              },
+              "ms": 64.40000000596046,
+              "roundTripMs": 65.59999999403954
+            },
+            {
+              "id": 131,
+              "result": {
+                "column": 3,
+                "score": 9.920001983642578,
+                "evaluations": 3146,
+                "cpuEvaluations": 975,
+                "gpuEvaluations": 2171,
+                "tasks": 241,
+                "dispatches": 1,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 225,
+                "frontierCutoffs": 224,
+                "incumbentColumn": 3,
+                "incumbentScore": 9.920001983642578
+              },
+              "ms": 67.80000001192093,
+              "roundTripMs": 68.7000000178814
+            }
+          ],
+          "medianMs": 68.05000001192093,
+          "minMs": 65.59999999403954,
+          "maxMs": 69.5
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 7,
+          "samples": [
+            {
+              "id": 133,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 13324,
+                "cpuEvaluations": 4328,
+                "gpuEvaluations": 8996,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 226,
+                "frontierCutoffs": 225,
+                "incumbentColumn": 3,
+                "incumbentScore": 102.2699966430664
+              },
+              "ms": 336.40000000596046,
+              "roundTripMs": 337.59999999403954
+            },
+            {
+              "id": 134,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 13324,
+                "cpuEvaluations": 4328,
+                "gpuEvaluations": 8996,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 226,
+                "frontierCutoffs": 225,
+                "incumbentColumn": 3,
+                "incumbentScore": 102.2699966430664
+              },
+              "ms": 351.80000001192093,
+              "roundTripMs": 353.10000002384186
+            },
+            {
+              "id": 135,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 13324,
+                "cpuEvaluations": 4328,
+                "gpuEvaluations": 8996,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 226,
+                "frontierCutoffs": 225,
+                "incumbentColumn": 3,
+                "incumbentScore": 102.2699966430664
+              },
+              "ms": 333.59999999403954,
+              "roundTripMs": 335
+            },
+            {
+              "id": 136,
+              "result": {
+                "column": 3,
+                "score": 102.2699966430664,
+                "evaluations": 13324,
+                "cpuEvaluations": 4328,
+                "gpuEvaluations": 8996,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 241,
+                "boundHits": 226,
+                "frontierCutoffs": 225,
+                "incumbentColumn": 3,
+                "incumbentScore": 102.2699966430664
+              },
+              "ms": 349.40000000596046,
+              "roundTripMs": 350.40000000596046
+            }
+          ],
+          "medianMs": 344,
+          "minMs": 335,
+          "maxMs": 353.10000002384186
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 8,
+          "samples": [
+            {
+              "id": 138,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 41822,
+                "cpuEvaluations": 15629,
+                "gpuEvaluations": 26193,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 240,
+                "boundHits": 226,
+                "frontierCutoffs": 226,
+                "incumbentColumn": 3,
+                "incumbentScore": 11.190000534057617
+              },
+              "ms": 785.5,
+              "roundTripMs": 786.3000000119209
+            },
+            {
+              "id": 139,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 41822,
+                "cpuEvaluations": 15629,
+                "gpuEvaluations": 26193,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 240,
+                "boundHits": 226,
+                "frontierCutoffs": 226,
+                "incumbentColumn": 3,
+                "incumbentScore": 11.190000534057617
+              },
+              "ms": 825.7999999821186,
+              "roundTripMs": 827.2000000178814
+            },
+            {
+              "id": 140,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 41822,
+                "cpuEvaluations": 15629,
+                "gpuEvaluations": 26193,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 240,
+                "boundHits": 226,
+                "frontierCutoffs": 226,
+                "incumbentColumn": 3,
+                "incumbentScore": 11.190000534057617
+              },
+              "ms": 823.5999999940395,
+              "roundTripMs": 824.8000000119209
+            },
+            {
+              "id": 141,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 41822,
+                "cpuEvaluations": 15629,
+                "gpuEvaluations": 26193,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 240,
+                "boundHits": 226,
+                "frontierCutoffs": 226,
+                "incumbentColumn": 3,
+                "incumbentScore": 11.190000534057617
+              },
+              "ms": 818.9000000059605,
+              "roundTripMs": 820.0999999940395
+            }
+          ],
+          "medianMs": 822.4500000029802,
+          "minMs": 786.3000000119209,
+          "maxMs": 827.2000000178814
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 9,
+          "samples": [
+            {
+              "id": 143,
+              "result": {
+                "column": 3,
+                "score": 101.27000427246094,
+                "evaluations": 175164,
+                "cpuEvaluations": 90667,
+                "gpuEvaluations": 84497,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 227,
+                "boundHits": 221,
+                "frontierCutoffs": 221,
+                "incumbentColumn": 3,
+                "incumbentScore": 101.27000427246094
+              },
+              "ms": 1375.1000000238419,
+              "roundTripMs": 1376.199999988079
+            },
+            {
+              "id": 144,
+              "result": {
+                "column": 3,
+                "score": 101.27000427246094,
+                "evaluations": 175164,
+                "cpuEvaluations": 90667,
+                "gpuEvaluations": 84497,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 227,
+                "boundHits": 221,
+                "frontierCutoffs": 221,
+                "incumbentColumn": 3,
+                "incumbentScore": 101.27000427246094
+              },
+              "ms": 1374.800000011921,
+              "roundTripMs": 1376.0999999940395
+            },
+            {
+              "id": 145,
+              "result": {
+                "column": 3,
+                "score": 101.27000427246094,
+                "evaluations": 175164,
+                "cpuEvaluations": 90667,
+                "gpuEvaluations": 84497,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 227,
+                "boundHits": 221,
+                "frontierCutoffs": 221,
+                "incumbentColumn": 3,
+                "incumbentScore": 101.27000427246094
+              },
+              "ms": 1375,
+              "roundTripMs": 1376.0999999940395
+            },
+            {
+              "id": 146,
+              "result": {
+                "column": 3,
+                "score": 101.27000427246094,
+                "evaluations": 175164,
+                "cpuEvaluations": 90667,
+                "gpuEvaluations": 84497,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 227,
+                "boundHits": 221,
+                "frontierCutoffs": 221,
+                "incumbentColumn": 3,
+                "incumbentScore": 101.27000427246094
+              },
+              "ms": 1371.0999999940395,
+              "roundTripMs": 1372.300000011921
+            }
+          ],
+          "medianMs": 1376.0999999940395,
+          "minMs": 1372.300000011921,
+          "maxMs": 1376.199999988079
+        },
+        {
+          "fixture": "block",
+          "moves": [
+            6,
+            0,
+            6,
+            1,
+            5,
+            2
+          ],
+          "depth": 10,
+          "samples": [
+            {
+              "id": 148,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 398550,
+                "cpuEvaluations": 313083,
+                "gpuEvaluations": 85467,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 212,
+                "boundHits": 212,
+                "frontierCutoffs": 212,
+                "incumbentColumn": 3,
+                "incumbentScore": 11.190000534057617
+              },
+              "ms": 2159.5,
+              "roundTripMs": 2160.800000011921
+            },
+            {
+              "id": 149,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 398550,
+                "cpuEvaluations": 313083,
+                "gpuEvaluations": 85467,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 212,
+                "boundHits": 212,
+                "frontierCutoffs": 212,
+                "incumbentColumn": 3,
+                "incumbentScore": 11.190000534057617
+              },
+              "ms": 2147.600000023842,
+              "roundTripMs": 2149
+            },
+            {
+              "id": 150,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 398550,
+                "cpuEvaluations": 313083,
+                "gpuEvaluations": 85467,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 212,
+                "boundHits": 212,
+                "frontierCutoffs": 212,
+                "incumbentColumn": 3,
+                "incumbentScore": 11.190000534057617
+              },
+              "ms": 2144.5999999940395,
+              "roundTripMs": 2145.7999999821186
+            },
+            {
+              "id": 151,
+              "result": {
+                "column": 3,
+                "score": 11.190000534057617,
+                "evaluations": 398550,
+                "cpuEvaluations": 313083,
+                "gpuEvaluations": 85467,
+                "tasks": 241,
+                "dispatches": 4,
+                "readbacks": 1,
+                "boundedTasks": 241,
+                "completedTasks": 212,
+                "boundHits": 212,
+                "frontierCutoffs": 212,
+                "incumbentColumn": 3,
+                "incumbentScore": 11.190000534057617
+              },
+              "ms": 2154.5,
+              "roundTripMs": 2155
+            }
+          ],
+          "medianMs": 2152,
+          "minMs": 2145.7999999821186,
+          "maxMs": 2160.800000011921
+        }
+      ],
+      "load": {
+        "id": 1,
+        "result": {
+          "vendor": "",
+          "architecture": "",
+          "device": "",
+          "description": "",
+          "isFallbackAdapter": false,
+          "classification": "unverified"
+        },
+        "ms": 1233.7999999821186,
+        "roundTripMs": 1281.9000000059605
+      }
+    }
+  },
+  "suite": "gpu-frontier",
+  "comparison": {
+    "method": "Alternating AB/BA; one warmup per engine per case; native SBCL reference",
+    "repeats": 4,
+    "order": [
+      {
+        "fixture": "empty",
+        "depth": 1,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 1,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 1,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 1,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 1,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 1,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 1,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 1,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 2,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 2,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 2,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 2,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 2,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 2,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 2,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 2,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 3,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 3,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 3,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 3,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 3,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 3,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 3,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 3,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 4,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 4,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 4,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 4,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 4,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 4,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 4,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 4,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 5,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 5,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 5,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 5,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 5,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 5,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 5,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 5,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 6,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 6,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 6,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 6,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 6,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 6,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 6,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 6,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 7,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 7,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 7,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 7,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 7,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 7,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 7,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 7,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 8,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 8,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 8,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 8,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 8,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 8,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 8,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 8,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 9,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 9,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 9,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 9,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 9,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 9,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 9,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 9,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 10,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 10,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 10,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 10,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 10,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "empty",
+        "depth": 10,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 10,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "empty",
+        "depth": 10,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 1,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 1,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 1,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 1,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 1,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 1,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 1,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 1,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 2,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 2,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 2,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 2,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 2,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 2,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 2,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 2,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 3,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 3,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 3,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 3,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 3,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 3,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 3,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 3,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 4,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 4,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 4,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 4,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 4,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 4,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 4,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 4,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 5,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 5,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 5,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 5,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 5,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 5,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 5,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 5,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 6,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 6,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 6,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 6,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 6,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 6,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 6,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 6,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 7,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 7,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 7,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 7,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 7,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 7,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 7,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 7,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 8,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 8,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 8,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 8,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 8,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 8,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 8,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 8,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 9,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 9,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 9,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 9,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 9,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 9,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 9,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 9,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 10,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 10,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 10,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 10,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 10,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 10,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 10,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "midgame",
+        "depth": 10,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 1,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 1,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 1,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 1,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 1,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 1,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 1,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 1,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 2,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 2,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 2,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 2,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 2,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 2,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 2,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 2,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 3,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 3,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 3,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 3,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 3,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 3,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 3,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 3,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 4,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 4,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 4,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 4,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 4,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 4,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 4,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 4,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 5,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 5,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 5,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 5,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 5,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 5,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 5,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 5,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 6,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 6,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 6,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 6,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 6,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 6,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 6,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 6,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 7,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 7,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 7,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 7,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 7,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 7,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 7,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 7,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 8,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 8,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 8,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 8,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 8,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 8,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 8,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 8,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 9,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 9,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 9,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 9,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 9,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 9,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 9,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 9,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 10,
+        "round": 0,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 10,
+        "round": 0,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 10,
+        "round": 1,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 10,
+        "round": 1,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 10,
+        "round": 2,
+        "engine": "TypeScript CPU"
+      },
+      {
+        "fixture": "block",
+        "depth": 10,
+        "round": 2,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 10,
+        "round": 3,
+        "engine": "WebGPU frontier"
+      },
+      {
+        "fixture": "block",
+        "depth": 10,
+        "round": 3,
+        "engine": "TypeScript CPU"
+      }
+    ],
+    "verifiedSamples": 240,
+    "cancelled": false
+  },
+  "cancelled": false,
+  "budgetProfile": {
+    "method": "Largest tested fixed depth within observed latency; initialization excluded; not a deadline guarantee",
+    "rows": [
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "empty",
+        "budgetMs": 100,
+        "medianDepth": 8,
+        "allSamplesDepth": 8,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "empty",
+        "budgetMs": 250,
+        "medianDepth": 9,
+        "allSamplesDepth": 9,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "empty",
+        "budgetMs": 1000,
+        "medianDepth": 10,
+        "allSamplesDepth": 10,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "midgame",
+        "budgetMs": 100,
+        "medianDepth": 7,
+        "allSamplesDepth": 7,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "midgame",
+        "budgetMs": 250,
+        "medianDepth": 9,
+        "allSamplesDepth": 9,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "midgame",
+        "budgetMs": 1000,
+        "medianDepth": 10,
+        "allSamplesDepth": 10,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "block",
+        "budgetMs": 100,
+        "medianDepth": 8,
+        "allSamplesDepth": 8,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "block",
+        "budgetMs": 250,
+        "medianDepth": 8,
+        "allSamplesDepth": 8,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "TypeScript CPU",
+        "fixture": "block",
+        "budgetMs": 1000,
+        "medianDepth": 10,
+        "allSamplesDepth": 9,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "WebGPU frontier",
+        "fixture": "empty",
+        "budgetMs": 100,
+        "medianDepth": 6,
+        "allSamplesDepth": 6,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "WebGPU frontier",
+        "fixture": "empty",
+        "budgetMs": 250,
+        "medianDepth": 7,
+        "allSamplesDepth": 7,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "WebGPU frontier",
+        "fixture": "empty",
+        "budgetMs": 1000,
+        "medianDepth": 8,
+        "allSamplesDepth": 8,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "WebGPU frontier",
+        "fixture": "midgame",
+        "budgetMs": 100,
+        "medianDepth": 6,
+        "allSamplesDepth": 6,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "WebGPU frontier",
+        "fixture": "midgame",
+        "budgetMs": 250,
+        "medianDepth": 6,
+        "allSamplesDepth": 6,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "WebGPU frontier",
+        "fixture": "midgame",
+        "budgetMs": 1000,
+        "medianDepth": 8,
+        "allSamplesDepth": 8,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "WebGPU frontier",
+        "fixture": "block",
+        "budgetMs": 100,
+        "medianDepth": 6,
+        "allSamplesDepth": 6,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "WebGPU frontier",
+        "fixture": "block",
+        "budgetMs": 250,
+        "medianDepth": 6,
+        "allSamplesDepth": 6,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "engine": "WebGPU frontier",
+        "fixture": "block",
+        "budgetMs": 1000,
+        "medianDepth": 8,
+        "allSamplesDepth": 8,
+        "testedDepths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    ]
+  }
+}

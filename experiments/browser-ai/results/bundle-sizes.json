@@ -1,0 +1,28 @@
+[
+  {
+    "engine": "typescript",
+    "files": [
+      "cpu/dist/engine.js"
+    ],
+    "rawBytes": 6046,
+    "gzip9Bytes": 1913
+  },
+  {
+    "engine": "lisp",
+    "files": [
+      "lisp/dist/engine.mjs"
+    ],
+    "rawBytes": 2737303,
+    "gzip9Bytes": 370613
+  },
+  {
+    "engine": "webgpu",
+    "files": [
+      "gpu/gpu.mjs",
+      "gpu/core.mjs",
+      "gpu/evaluate.wgsl"
+    ],
+    "rawBytes": 15566,
+    "gzip9Bytes": 5328
+  }
+]

@@ -51,6 +51,11 @@ This protects against DoS attacks (no unbounded computation from arbitrary board
 
 ## Quick Start
 
+### Static browser game
+
+Build the browser version with Node.js and serve its static output.
+[Build and hosting instructions](browser/README.md)
+
 ### Using Docker Compose (recommended)
 
 ```bash
