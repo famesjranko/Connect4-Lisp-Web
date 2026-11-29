@@ -36,19 +36,34 @@ From the repository root:
 node experiments/browser-ai/serve.mjs 8765
 ```
 
-The server serves only this experiment directory. Open it in a test browser,
-then use the Run device test button. Save result on workbench sends the report
-to this server; Download JSON keeps a copy on the device. Submitted reports
-go into the ignored `device-results/` directory and are not served as files.
-Compiled Lisp is optional because the run can take several minutes.
+The server listens on IPv4 loopback and serves this experiment directory.
+Open the loopback address on port 8765 in a browser on the same machine.
+Select **Run device test**.
+**Save result on workbench** writes the report to the ignored `device-results/`
+directory. The server blocks reads of that directory. **Download JSON** saves
+a copy through the browser. Compiled Lisp is optional because the run can take
+several minutes.
+
+For a phone test on a trusted private network, pass the workbench's LAN IPv4
+address as `--host`. Replace the example address with your workbench's address.
+
+```sh
+node experiments/browser-ai/serve.mjs 8765 --host 192.168.1.42
+```
+
+Open `http://192.168.1.42:8765` on the phone using that same address. Use
+**Download JSON** and transfer the file to the workbench. The server rejects
+all uploads in this mode, so network requests cannot add to report storage.
 
 For developer-console use, call `connect4Bench.probe()` or
 `connect4Bench.benchmark('./cpu/dist/engine.js')`. Other engine paths are
 `./lisp/dist/engine.mjs`, `./gpu/cpu.mjs`, and `./gpu/gpu.mjs`.
 The latter returns a JSON report. Options include `depths`, `repeats`, and `names`
 (fixture names). A secure context and an available adapter are required for GPU
-tests. Plain HTTP on a LAN address normally does not satisfy this requirement;
-use an HTTPS test host or a local browser tunnel for a hardware test.
+tests. Plain HTTP on a LAN address normally does not satisfy this requirement.
+For a hardware test, serve the harness through an HTTPS test host or use a
+local browser tunnel. Point any phone-facing proxy or tunnel at the LAN
+listener to keep uploads disabled.
 
 Each engine exports `search(moves, depth)`, returning `column`, `score`, and
 `evaluations`. An optional `init()` supplies engine metadata. The worker accepts
