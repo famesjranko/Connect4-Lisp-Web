@@ -56,6 +56,7 @@ function statusMessage(game: GameStatus): string | null {
 
 function renderControls(kind: GameStatus["kind"]): void {
   const active = isActive(kind);
+  newGameButton.disabled = false;
   newGameButton.textContent = active ? "Resign" : newGameLabel;
   newGameButton.classList.toggle("game-active", active);
   settings.classList.toggle("locked", active);
@@ -83,7 +84,9 @@ function render(game: GameView): void {
   }
   inputReady = false;
   board.lock();
-  renderControls(game.status.kind);
+  const finished = game.status.kind === "win" || game.status.kind === "draw";
+  if (finished) newGameButton.disabled = true;
+  else renderControls(game.status.kind);
 
   const present = () => {
     if (version !== renderVersion) return;
@@ -95,6 +98,7 @@ function render(game: GameView): void {
       if (version !== renderVersion) return;
       pendingDrop = null;
       board.finish(game);
+      if (finished) renderControls(game.status.kind);
       inputReady = game.status.kind === "human";
       if (game.status.kind !== "computer") renderStatus(game);
     };

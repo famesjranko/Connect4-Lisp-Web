@@ -268,15 +268,19 @@ test("the winning computer token drops after the player's token and before the w
     await page.emulateMedia({ reducedMotion: "no-preference" });
     const events = await page.evaluateHandle(() => {
       const events: string[] = [];
+      const labels: (string | null | undefined)[] = [];
       for (const type of ["animationstart", "animationend"]) {
         document.querySelector("#board")?.addEventListener(type, event => {
           if (!(event instanceof AnimationEvent) || event.animationName !== "warm-drop" ||
               !(event.target instanceof HTMLElement)) return;
           const role = event.target.classList.contains("ai") ? "AI" : "player";
           events.push(`${role} ${event.type}`);
+          if (role === "AI" && type === "animationstart") {
+            labels.push(document.querySelector("#new-game")?.textContent);
+          }
         });
       }
-      return events;
+      return { events, labels };
     });
 
     // When the player makes the last move and the computer replies.
@@ -284,10 +288,13 @@ test("the winning computer token drops after the player's token and before the w
     await waitForStatus("AI wins");
 
     // Then both tokens have landed in order and the winning line is visible.
-    assert.deepEqual(await events.jsonValue(), [
-      "player animationstart", "player animationend", "AI animationstart", "AI animationend",
-    ]);
+    assert.deepEqual(await events.jsonValue(), {
+      events: ["player animationstart", "player animationend", "AI animationstart", "AI animationend"],
+      labels: ["Resign"],
+    });
     assert.equal(await page.locator(".cell.winning").count(), 4);
+    assert.equal(await page.locator("#new-game").innerText(), "New Game");
+    assert.equal(await page.locator("#new-game").isEnabled(), true);
   } finally {
     await page.emulateMedia({ reducedMotion: "reduce" });
   }

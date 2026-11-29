@@ -45,6 +45,12 @@ function adaptTheme(source: string, theme: string): string {
   html = html.replace("<title>Connect 4 · Lisp AI</title>", "<title>Connect 4</title>");
   html = html.replace(/<p class="tagline">[^<]*lisp ai[^<]*<\/p>/ig, '<p class="tagline">Runs in your browser</p>');
   html = html.replace("sbcl — connect4-ai", "connect4-ai — browser").replace('CL-USER&gt; (load "connect4")', '&gt; connect4');
+  if (theme === "paper") {
+    html = replaceOne(html, /animation: drop 0\.4s ease-in;/g, "animation: pencil-drop 0.4s ease-in;");
+  }
+  if (theme === "midnight") {
+    html = replaceOne(html, /animation: star-drop 0\.4s ease-in ease-out;/g, "animation: star-drop 0.4s ease-in-out;");
+  }
   if (theme === "hacker") {
     html = html.replace(/(class="col-num" data-col=")(\d)(">)[0-6]/g, (_, start: string, column: string, end: string) =>
       start + column + end + (Number(column) + 1)
