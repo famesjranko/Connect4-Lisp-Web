@@ -87,6 +87,33 @@ sbcl --script experiments/browser-ai/native-reference.lisp experiments/browser-a
 node --test experiments/browser-ai/alpha-beta-benchmark.test.mjs
 ```
 
+### Wider GPU experiment
+
+The `?suite=gpu-frontier` test compares CPU with `gpu-frontier/gpu.mjs` on
+empty, midgame, and block positions at every depth from 1 through 10. It uses
+four samples per engine per case in alternating AB/BA order, after warmup.
+A complete run records 240 samples. The five-position native reference has
+50 cases; the phone suite selects three positions to limit run time.
+
+`budget-profile.mjs` reports the largest tested depth whose median move time
+fits 100 ms, 250 ms, or 1 second. It separately reports the largest depth for
+which every sample fits. These are observed fixed-depth latencies, excluding
+initialization. They do not measure iterative-deepening overhead or establish
+a hard deadline guarantee. Reaching depth 10 means the test ceiling was
+reached, not that the engine cannot search deeper. No budget profile is
+produced after a failed or cancelled comparison.
+
+The test retains search diagnostics from the engine alongside timings, so
+CPU preparation, GPU task counts, dispatches, and readbacks can be examined.
+The original CPU, exhaustive GPU, and seven-branch GPU implementations remain
+available as baselines. The new architecture's correctness and hardware
+performance must be established before changing the recommendation.
+
+```sh
+sbcl --script experiments/browser-ai/native-reference.lisp experiments/browser-ai/frontier-reference-config.lisp > experiments/browser-ai/results/native-frontier.json
+node --test experiments/browser-ai/alpha-beta-benchmark.test.mjs experiments/browser-ai/budget-profile.test.mjs
+```
+
 Automation with a short response deadline can use
 `await connect4Bench.startSession(module)` and await individual
 `session.search(moves, depth)` calls. Discard one warm-up, keep five samples,

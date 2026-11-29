@@ -10,7 +10,7 @@ test('Given two engines, when a case runs, then samples alternate order and excl
   const calls = [];
   const closed = [];
   const open = async module => {
-    const gpu = module.includes('gpu-ab');
+    const gpu = module.includes('gpu-frontier');
     const times = [999, 9, 1, 5, 7, 3, 11].map(n => n * (gpu ? 10 : 1));
     return {load: {ms: 9999}, search: async () => {
       calls.push(gpu ? 'B' : 'A');
@@ -19,13 +19,14 @@ test('Given two engines, when a case runs, then samples alternate order and excl
   };
 
   // When the benchmark records six samples per engine.
-  const report = await benchmarkPair({...selection, open});
+  const report = await benchmarkPair({...selection, open,
+    engines: [['TypeScript CPU', './cpu/dist/engine.js'], ['WebGPU frontier', './gpu-frontier/gpu.mjs']]});
 
   // Then the known median excludes load and warmup, and both workers close.
   assert.equal(report.error, undefined);
   assert.equal(calls.join(''), 'ABABBAABBAABBA');
   assert.equal(report.engines['TypeScript CPU'].rows[0].medianMs, 6);
-  assert.equal(report.engines['WebGPU alpha-beta'].rows[0].medianMs, 60);
+  assert.equal(report.engines['WebGPU frontier'].rows[0].medianMs, 60);
   assert.equal(report.verifiedSamples, 12);
   assert.equal(closed.length, 2);
 });

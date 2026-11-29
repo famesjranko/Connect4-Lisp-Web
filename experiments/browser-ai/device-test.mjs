@@ -1,11 +1,18 @@
 import {benchmark, probe} from './benchmark.mjs';
 import {benchmarkPair} from './alpha-beta-benchmark.mjs';
+import {budgetProfile} from './budget-profile.mjs';
 const $ = id => document.getElementById(id);
-const alphaBeta = new URLSearchParams(location.search).get('suite') === 'alpha-beta';
-if (alphaBeta) {
+const suite = new URLSearchParams(location.search).get('suite');
+const frontier = suite === 'gpu-frontier';
+const alphaBeta = suite === 'alpha-beta';
+if (alphaBeta || frontier) {
   document.querySelector('h1').textContent = 'Connect 4 alpha-beta A/B test';
   $('description').textContent = 'Compare TypeScript CPU and full WebGPU alpha-beta at depths 4, 6, and 8. Each result is checked against the original Lisp engine. Keep this page open.';
   $('lisp').closest('p').hidden = true;
+  if (frontier) {
+    document.querySelector('h1').textContent = 'Connect 4 wider GPU search test';
+    $('description').textContent = 'Compare CPU and wider GPU search at depths 1–10 on three positions. Results show which tested depths fit 100 ms, 250 ms, and 1 second. Keep this page open; testing can take several minutes.';
+  }
 }
 let controller;
 let result;
@@ -16,6 +23,13 @@ function display() {
     lines.push(`\n${name}`);
     if (report.error) lines.push(report.error);
     for (const row of report.rows) lines.push(`${row.fixture} depth ${row.depth}: ${row.medianMs.toFixed(1)} ms`);
+  }
+  if (result.budgetProfile) {
+    lines.push('\nLargest tested depth within each latency threshold (median / all samples):');
+    for (const row of result.budgetProfile.rows) {
+      lines.push(`${row.engine}, ${row.fixture}, ${row.budgetMs} ms: ${row.medianDepth ?? 'none'} / ${row.allSamplesDepth ?? 'none'}`);
+    }
+    lines.push('Observed timings only; these are not guaranteed deadlines.');
   }
   $('output').textContent = lines.join('\n');
 }
@@ -31,15 +45,19 @@ $('run').onclick = async () => {
   try {
     result.environment.gpu = await probe().catch(error => ({available: false, reason: String(error)}));
     display();
-    if (alphaBeta) {
-      result.suite = 'alpha-beta';
-      const response = await fetch('./results/native-alpha-beta.json');
+    if (alphaBeta || frontier) {
+      result.suite = suite;
+      const response = await fetch(frontier ? './results/native-frontier.json' : './results/native-alpha-beta.json');
       if (!response.ok) throw new Error(`Reference fetch failed: HTTP ${response.status}`);
-      result.comparison = await benchmarkPair({reference: await response.json(), signal: controller.signal,
+      const options = frontier ? {engines: [['TypeScript CPU', './cpu/dist/engine.js'],
+        ['WebGPU frontier', './gpu-frontier/gpu.mjs']], repeats: 4,
+        depths: Array.from({length: 10}, (_, i) => i + 1), names: ['empty', 'midgame', 'block']} : {};
+      result.comparison = await benchmarkPair({...options, reference: await response.json(), signal: controller.signal,
         onProgress: message => { $('status').textContent = message; }});
       result.engines = result.comparison.engines;
       delete result.comparison.engines;
       result.cancelled = result.comparison.cancelled;
+      if (frontier && !result.comparison.error) result.budgetProfile = budgetProfile(result.engines);
       display();
       $('status').textContent = result.comparison.error
         ? `Test stopped: ${result.comparison.error}. Save the result, including the error.`

@@ -1,7 +1,7 @@
 import {fixtures} from './fixtures.mjs';
 import {startSession} from './benchmark.mjs';
 
-const engines = [
+const defaultEngines = [
   ['TypeScript CPU', './cpu/dist/engine.js'],
   ['WebGPU alpha-beta', './gpu-ab/gpu.mjs'],
 ];
@@ -24,7 +24,10 @@ function summarize(row) {
 
 // Alternate AB and BA within each position to distribute warm-up and thermal drift.
 export async function benchmarkPair({reference, signal, onProgress, repeats = 6,
-  depths = [4, 6, 8], names, open = startSession} = {}) {
+  depths = [4, 6, 8], names, open = startSession, engines = defaultEngines} = {}) {
+  if (engines.length !== 2 || engines[0][0] === engines[1][0]) {
+    throw new Error('The paired benchmark needs two distinctly named engines');
+  }
   if (!Number.isInteger(repeats) || repeats < 2 || repeats > 20 || repeats % 2) {
     throw new Error('repeats must be an even integer from 2 to 20');
   }
