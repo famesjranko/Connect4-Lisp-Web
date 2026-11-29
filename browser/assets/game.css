@@ -1,0 +1,49 @@
+#retry-search[hidden] {
+  display: none;
+}
+
+#retry-search {
+  margin-inline-start: .5rem;
+}
+
+.board.input-locked .cell {
+  pointer-events: none;
+}
+
+.col-num[aria-disabled="true"] {
+  cursor: default;
+}
+
+.debug-row {
+  gap: .75rem;
+}
+
+.debug-row span:last-child {
+  text-align: end;
+}
+
+@media (max-width: 600px) {
+  body {
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .theme-select {
+    position: static;
+    align-self: flex-end;
+    margin-block-end: .75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell.dropping, .cell.winning {
+    animation: none;
+  }
+
+  .cell.winning {
+    outline: 2px solid var(--text, currentColor);
+    outline-offset: -3px;
+  }
+}

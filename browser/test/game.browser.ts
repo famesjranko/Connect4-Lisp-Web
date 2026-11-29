@@ -110,12 +110,14 @@ test("reset during search leaves an empty board for the next game", async () => 
   await openGame();
   await page.locator("#new-game").click();
 
-  // When the player makes a move and resets before the worker can reply.
+  // When the player moves and presses N from the Debug control before the worker can reply.
   const statuses = await page.evaluate(() => {
     const status = document.querySelector("#status-text");
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "4" }));
     const before = status?.textContent;
-    document.dispatchEvent(new KeyboardEvent("keydown", { key: "n" }));
+    const debug = document.querySelector<HTMLInputElement>("#debug-mode")!;
+    debug.focus();
+    debug.dispatchEvent(new KeyboardEvent("keydown", { key: "n", bubbles: true }));
     return [before, status?.textContent];
   });
 
@@ -171,9 +173,14 @@ test("every theme can be opened and played at desktop and phone widths", async (
       await page.keyboard.press("Enter");
       await waitForStatus("Your turn");
 
-      // Then the board renders one move for each side and the document fits the viewport.
+      // Then the board renders both moves and the theme picker clears the title at phone width.
       assert.equal(await page.locator(".cell.player, .cell.ai").count(), 2, theme);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), theme);
+      if (width === 390) {
+        const picker = await page.locator(".theme-select").boundingBox();
+        const title = await page.locator("h1").boundingBox();
+        assert(picker && title && picker.y + picker.height <= title.y, theme);
+      }
     }
   }
   assert.equal(themes.length, 8);

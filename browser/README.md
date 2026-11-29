@@ -62,8 +62,12 @@ with at most 0.1 ms reported budget overshoot. Round-trip time was
 scheduled 15–16 animation frames during each search, with a longest frame
 gap of 16.8 ms in this sample.
 
-The [benchmark report](../experiments/browser-ai/REPORT.md) contains the
-earlier A52s fixed-depth measurements. Physical device coverage for the
-integrated game, including an ordinary laptop and the A52s, is tracked in
-[issue #5](https://github.com/famesjranko/Connect4-Lisp-Web/issues/5).
-Firefox and Safari are outside the Chromium test result.
+The Samsung Galaxy A52s completed a full game in Brave over Tailscale.
+The final move reached depth 7 with 91,456 evaluations, 250.0 ms search
+time, and 250.9 ms round-trip time. The phone run exposed a collision
+between the theme picker and the title. The browser tests now verify
+their separation at a 390 px viewport across all eight themes.
+
+An ordinary laptop, Firefox, and Safari remain to be checked. The
+[benchmark report](../experiments/browser-ai/REPORT.md) contains the
+earlier A52s fixed-depth measurements.

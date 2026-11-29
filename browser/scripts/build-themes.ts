@@ -5,7 +5,8 @@ const output = new URL("../../dist/browser/", import.meta.url);
 const themes = ["modern", "arcade", "terminal", "neon", "paper", "midnight", "sunset", "hacker"];
 
 const debugRows = `<div class="debug-row"><span>Completed depth:</span><span id="dbg-depth">—</span></div>
-            <div class="debug-row"><span>Time:</span><span id="dbg-time">—</span></div>
+            <div class="debug-row"><span>Search time:</span><span id="dbg-time">—</span></div>
+            <div class="debug-row"><span>Round trip:</span><span id="dbg-round-trip">—</span></div>
             <div class="debug-row"><span>Score:</span><span id="dbg-score">—</span></div>
             <div class="debug-row"><span>Completion:</span><span id="dbg-reason">—</span></div>`;
 
@@ -42,20 +43,12 @@ function adaptTheme(source: string, theme: string): string {
     html = html.replace("keys: 0-6 drop", "keys: 1-7 drop");
   }
 
-  return html.replace("</head>", `    <style>
-        [hidden] { display: none !important; }
-        .board.input-locked .cell { pointer-events: none; }
-        .col-num[aria-disabled="true"] { cursor: default; }
-        #retry-search { margin-inline-start: .5rem; }
-        @media (prefers-reduced-motion: reduce) {
-            .cell.dropping, .cell.winning { animation: none; }
-        }
-    </style>
-</head>`);
+  return html.replace("</head>", '    <link href="./game.css" rel="stylesheet">\n</head>');
 }
 
 await mkdir(output, { recursive: true });
 await cp(new URL("index.html", themeSource), new URL("index.html", output));
+await cp(new URL("../assets/game.css", import.meta.url), new URL("game.css", output));
 await cp(new URL("../assets/fonts/", import.meta.url), new URL("fonts/", output), { recursive: true });
 for (const theme of themes) {
   const source = await readFile(new URL(`${theme}.html`, themeSource), "utf8");

@@ -26,6 +26,7 @@ const debug = element("debug-mode", "input");
 const debugPanel = element("debug-panel", "div");
 const debugDepth = element("dbg-depth", "span");
 const debugTime = element("dbg-time", "span");
+const debugRoundTrip = element("dbg-round-trip", "span");
 const debugScore = element("dbg-score", "span");
 const debugReason = element("dbg-reason", "span");
 const debugChose = element("dbg-chose", "span");
@@ -54,9 +55,8 @@ function statusMessage(game: GameStatus): string | null {
 function renderSearch(result: SearchStats | null): void {
   stats.textContent = result ? `${result.evaluations.toLocaleString()} positions` : "";
   debugDepth.textContent = result?.completedDepth?.toString() ?? "—";
-  debugTime.textContent = result
-    ? `${result.elapsedMs.toFixed(1)} ms search · ${result.roundTripMs.toFixed(1)} ms round trip`
-    : "—";
+  debugTime.textContent = result ? `${result.elapsedMs.toFixed(1)} ms` : "—";
+  debugRoundTrip.textContent = result ? `${result.roundTripMs.toFixed(1)} ms` : "—";
   debugScore.textContent = result?.score?.toFixed(2) ?? "—";
   debugChose.textContent = result ? `Column ${result.column + 1}` : "—";
   switch (result?.reason) {
@@ -87,14 +87,12 @@ function render(game: GameView): void {
 
 function startGame(): void {
   controller.newGame(aiFirst.checked, Number(depth.value));
+  boardElement.focus({ preventScroll: true });
 }
 
 newGameButton.addEventListener("click", () => {
   if (isActive(controller.view.status.kind)) controller.resign();
-  else {
-    startGame();
-    boardElement.focus({ preventScroll: true });
-  }
+  else startGame();
 });
 retryButton.addEventListener("click", () => controller.retry());
 aiFirst.addEventListener("change", () => {
@@ -105,14 +103,15 @@ debug.addEventListener("change", () => {
   debugPanel.style.display = debug.checked ? "block" : "none";
 });
 document.addEventListener("keydown", event => {
-  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
-      (event.target instanceof HTMLElement && event.target.closest("select, input, button"))) return;
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
 
   if (event.key.toLowerCase() === "n") {
+    event.preventDefault();
     if (!event.repeat) startGame();
     return;
   }
 
+  if (event.target instanceof HTMLElement && event.target.closest("select, input, button")) return;
   const { legalColumns } = controller.view;
   if (legalColumns.length === 0) return;
   if (/^[1-7]$/.test(event.key)) {

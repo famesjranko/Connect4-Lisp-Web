@@ -51,6 +51,8 @@ Run from the repository root with Node 22.18 or newer and a Vulkan ICD.
 Select a software ICD explicitly for a reproducible software run.
 
 ```sh
+npm --prefix browser ci
+npm --prefix experiments/browser-ai/cpu run build
 npm install --prefix experiments/browser-ai/gpu-ab/.dawn --no-save webgpu@0.4.0
 VK_DRIVER_FILES=/path/to/vk_swiftshader_icd.json \
   node --test experiments/browser-ai/gpu-ab/gpu.test.mjs
