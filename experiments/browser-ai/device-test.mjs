@@ -5,6 +5,12 @@ const $ = id => document.getElementById(id);
 const suite = new URLSearchParams(location.search).get('suite');
 const frontier = suite === 'gpu-frontier';
 const alphaBeta = suite === 'alpha-beta';
+const canSave = await fetch('./device-results')
+  .then(response => response.ok ? response.json() : null)
+  .then(config => config?.uploads === true)
+  .catch(() => false);
+$('save').hidden = !canSave;
+const resultAction = canSave ? 'Save the result on workbench.' : 'Use Download JSON to keep the result.';
 if (alphaBeta || frontier) {
   document.querySelector('h1').textContent = 'Connect 4 alpha-beta A/B test';
   $('description').textContent = 'Compare TypeScript CPU and full WebGPU alpha-beta at depths 4, 6, and 8. Each result is checked against the original Lisp engine. Keep this page open.';
@@ -60,8 +66,8 @@ $('run').onclick = async () => {
       if (frontier && !result.comparison.error) result.budgetProfile = budgetProfile(result.engines);
       display();
       $('status').textContent = result.comparison.error
-        ? `Test stopped: ${result.comparison.error}. Save the result, including the error.`
-        : 'Finished. All measured moves and scores matched Lisp. Save the result on workbench.';
+        ? `Test stopped: ${result.comparison.error}. ${resultAction}`
+        : `Finished. All measured moves and scores matched Lisp. ${resultAction}`;
       return;
     }
     const engines = [['TypeScript CPU', './cpu/dist/engine.js'], ['WebGPU', './gpu/gpu.mjs'],
@@ -76,7 +82,8 @@ $('run').onclick = async () => {
       display();
     }
     result.cancelled = controller.signal.aborted;
-    $('status').textContent = result.cancelled ? 'Cancelled. Partial results are available.' : 'Finished. Save the result so it can be compared with the desktop run.';
+    const status = result.cancelled ? 'Cancelled. Partial results are available.' : 'Finished.';
+    $('status').textContent = `${status} ${resultAction}`;
   } catch (error) {
     result.error = String(error);
     $('status').textContent = `Test failed: ${error}`;
@@ -84,7 +91,8 @@ $('run').onclick = async () => {
   finally {
     $('run').disabled = false;
     $('cancel').disabled = true;
-    $('save').disabled = $('download').disabled = false;
+    $('save').disabled = !canSave;
+    $('download').disabled = false;
   }
 };
 $('cancel').onclick = () => controller?.abort();

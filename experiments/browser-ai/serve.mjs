@@ -1,17 +1,45 @@
 import http from 'node:http';
 import {readFile, mkdir, writeFile} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
+import {isIPv4} from 'node:net';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {parseArgs} from 'node:util';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const port = Number(process.argv[2] || 8765);
+const {values, positionals} = parseArgs({
+  options: {
+    host: {type: 'string', default: '127.0.0.1'},
+    'download-only': {type: 'boolean', default: false},
+  },
+  allowPositionals: true,
+});
+if (positionals.length > 1) throw new Error('Usage: node serve.mjs [port] [--host address] [--download-only]');
+const {host} = values;
+const port = Number(positionals[0] ?? 8765);
+const loopback = host === '127.0.0.1';
+const privateIPv4 = /^(?:10\.|172\.(?:1[6-9]|2\d|3[01])\.|192\.168\.)/;
+if (!loopback && (!isIPv4(host) || !privateIPv4.test(host))) {
+  throw new Error('--host must be 127.0.0.1 or a private LAN IPv4 address');
+}
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.json': 'application/json', '.wasm': 'application/wasm', '.wgsl': 'text/plain'};
-http.createServer(async (request, response) => {
+function allowsUploads(request) {
+  // A hostname that rebinds to loopback can still send same-origin headers.
+  return loopback && !values['download-only'] &&
+    /^(?:127\.0\.0\.1|localhost)(?::\d+)?$/i.test(request.headers.host ?? '');
+}
+
+const server = http.createServer(async (request, response) => {
   try {
+    if (request.method === 'GET' && request.url === '/device-results') {
+      response.writeHead(200, {'Content-Type': 'application/json', 'Cache-Control': 'no-store'})
+        .end(JSON.stringify({uploads: allowsUploads(request)}));
+      return;
+    }
     if (request.method === 'POST' && request.url === '/device-results') {
-      if (request.headers['content-type'] !== 'application/json' ||
+      if (!allowsUploads(request) ||
+          request.headers['content-type'] !== 'application/json' ||
           request.headers['sec-fetch-site'] !== 'same-origin') {
         response.writeHead(403).end(); return;
       }
@@ -42,4 +70,5 @@ http.createServer(async (request, response) => {
     response.writeHead(200, {'Content-Type': types[path.extname(target)] || 'application/octet-stream',
       'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'}).end(body);
   } catch { response.writeHead(404).end('Not found'); }
-}).listen(port, '0.0.0.0', () => console.log(`Benchmark server listening on port ${port}`));
+});
+server.listen(port, host, () => console.log(`Benchmark server listening on ${host}, port ${server.address().port}`));

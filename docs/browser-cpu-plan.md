@@ -1,9 +1,10 @@
-# Browser CPU game: decision and implementation plan
+# Browser CPU game decision and historical implementation plan
 
-Status: engine design accepted. See the [browser implementation](../browser/README.md)
-for build instructions, verification, and device coverage.
-Decision date: 2026-11-29.
-Target: phones and ordinary laptops.
+This is the original plan for phones and ordinary laptops, dated 2026-11-29.
+The shipped browser game uses the TypeScript CPU engine in a dedicated
+worker. The plan below records the proposed settings and the evidence for
+the engine choice. For current depth and time settings, tactical shortcuts,
+deployment, and device coverage, see the [browser game README](../browser/README.md).
 
 ## Decision
 
