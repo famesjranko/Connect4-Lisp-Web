@@ -136,6 +136,7 @@ body {
 
 @media (max-width: 600px) {
   body {
+    min-height: 100dvh;
     flex-direction: column;
     justify-content: flex-start;
     padding: 12px;
