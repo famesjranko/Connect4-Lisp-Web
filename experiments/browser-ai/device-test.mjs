@@ -1,5 +1,12 @@
 import {benchmark, probe} from './benchmark.mjs';
+import {benchmarkPair} from './alpha-beta-benchmark.mjs';
 const $ = id => document.getElementById(id);
+const alphaBeta = new URLSearchParams(location.search).get('suite') === 'alpha-beta';
+if (alphaBeta) {
+  document.querySelector('h1').textContent = 'Connect 4 alpha-beta A/B test';
+  $('description').textContent = 'Compare TypeScript CPU and full WebGPU alpha-beta at depths 4, 6, and 8. Each result is checked against the original Lisp engine. Keep this page open.';
+  $('lisp').closest('p').hidden = true;
+}
 let controller;
 let result;
 
@@ -24,6 +31,21 @@ $('run').onclick = async () => {
   try {
     result.environment.gpu = await probe().catch(error => ({available: false, reason: String(error)}));
     display();
+    if (alphaBeta) {
+      result.suite = 'alpha-beta';
+      const response = await fetch('./results/native-alpha-beta.json');
+      if (!response.ok) throw new Error(`Reference fetch failed: HTTP ${response.status}`);
+      result.comparison = await benchmarkPair({reference: await response.json(), signal: controller.signal,
+        onProgress: message => { $('status').textContent = message; }});
+      result.engines = result.comparison.engines;
+      delete result.comparison.engines;
+      result.cancelled = result.comparison.cancelled;
+      display();
+      $('status').textContent = result.comparison.error
+        ? `Test stopped: ${result.comparison.error}. Save the result, including the error.`
+        : 'Finished. All measured moves and scores matched Lisp. Save the result on workbench.';
+      return;
+    }
     const engines = [['TypeScript CPU', './cpu/dist/engine.js'], ['WebGPU', './gpu/gpu.mjs'],
       ['Exhaustive CPU control', './gpu/cpu.mjs']];
     if ($('lisp').checked) engines.push(['Compiled Lisp CPU', './lisp/dist/engine.mjs']);
@@ -37,7 +59,10 @@ $('run').onclick = async () => {
     }
     result.cancelled = controller.signal.aborted;
     $('status').textContent = result.cancelled ? 'Cancelled. Partial results are available.' : 'Finished. Save the result so it can be compared with the desktop run.';
-  } catch (error) { $('status').textContent = `Test failed: ${error}`; }
+  } catch (error) {
+    result.error = String(error);
+    $('status').textContent = `Test failed: ${error}`;
+  }
   finally {
     $('run').disabled = false;
     $('cancel').disabled = true;

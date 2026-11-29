@@ -53,6 +53,40 @@ Each engine exports `search(moves, depth)`, returning `column`, `score`, and
 synchronous or asynchronous engines. Engine-specific build instructions live in
 their own directories.
 
+### Full GPU alpha-beta comparison
+
+Open the same device page with `?suite=alpha-beta` to compare TypeScript CPU
+alpha-beta with `gpu-ab/gpu.mjs`. This is a separate experiment from the first
+WebGPU prototype, which generates an exhaustive tree on CPU and evaluates its
+leaves on GPU. Earlier phone results do not measure GPU alpha-beta.
+
+The paired test uses the five fixed positions at depths 4, 6, and 8. Both engines
+load into separate workers before measurement. Each position gets one warmup
+per engine, followed by six samples per engine in alternating AB/BA order.
+Only one search runs at a time. Reported elapsed time includes worker messaging,
+GPU dispatch, and result readback. Initialization is recorded separately.
+
+Every warmup and measured result must match the sequential SBCL reference:
+the column must be identical and the score must be within 0.00005. A mismatch,
+unsupported adapter, or runtime limit stops the comparison with an explicit
+error. Save partial reports too, as they show which case failed. The default
+run retains 180 measured samples. The error field must be absent before those
+samples are used to declare a successful comparison.
+
+The GPU engine searches root branches independently. It prunes within each
+branch but cannot use a result from one root branch to prune another. Compare
+evaluation counts as well as latency; the two engines can perform different
+amounts of work while returning the same answer. This experiment measures this
+GPU design, not the best possible GPU search implementation.
+
+Regenerate the deeper reference and test the paired harness from the repository
+root:
+
+```sh
+sbcl --script experiments/browser-ai/native-reference.lisp experiments/browser-ai/alpha-beta-reference-config.lisp > experiments/browser-ai/results/native-alpha-beta.json
+node --test experiments/browser-ai/alpha-beta-benchmark.test.mjs
+```
+
 Automation with a short response deadline can use
 `await connect4Bench.startSession(module)` and await individual
 `session.search(moves, depth)` calls. Discard one warm-up, keep five samples,

@@ -67,12 +67,18 @@ export async function probe() {
 }
 
 // A session lets automation collect long benchmarks one search at a time.
-export async function startSession(module) {
+export async function startSession(module, {signal} = {}) {
   const rpc = client();
+  const close = () => {
+    signal?.removeEventListener('abort', close);
+    rpc.close();
+  };
+  signal?.addEventListener('abort', close, {once: true});
   try {
+    if (signal?.aborted) throw new Error('Benchmark cancelled');
     const load = await rpc.call('load', [], module);
-    return {load, search: (moves, depth) => rpc.call('search', [moves, depth]), close: rpc.close};
-  } catch (error) { rpc.close(); throw error; }
+    return {load, search: (moves, depth) => rpc.call('search', [moves, depth]), close};
+  } catch (error) { close(); throw error; }
 }
 
 globalThis.connect4Bench = {benchmark, probe, startSession};

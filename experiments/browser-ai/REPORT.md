@@ -10,6 +10,13 @@ come from one desktop Linux Chromium environment and a user-run Samsung Galaxy
 A52s test. Safari, Firefox, and other physical devices remain untested. The next
 release decision needs broader device checks and a search time budget.
 
+The recommendation covers the measured prototypes below. A new `gpu-ab/`
+prototype now performs move generation, terminal checks, heuristic evaluation,
+and alpha-beta pruning in WGSL. It passed software-GPU correctness checks;
+hardware timings remain pending. The earlier A52s results do not compare CPU
+alpha-beta against GPU alpha-beta. Use `?suite=alpha-beta` on the device test
+page for that comparison at depths 4, 6, and 8.
+
 ## What was built
 
 - `cpu/`: TypeScript rules, heuristic, and sequential alpha-beta search. It
