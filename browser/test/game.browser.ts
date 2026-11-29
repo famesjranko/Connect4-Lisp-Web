@@ -167,7 +167,12 @@ test("every theme can be opened and played at desktop and phone widths", async (
     for (const theme of themes) {
       await page.locator("#theme-dropdown").selectOption(theme);
       await page.waitForURL(baseURL + theme);
-      if (width === 390) await page.locator("#game-settings-toggle").click();
+      if (width === 390) {
+        await page.locator("#game-settings-toggle").click();
+        const toggle = await page.locator("label.toggle-switch").boundingBox();
+        const depth = await page.locator("#depth").boundingBox();
+        assert(toggle && depth && toggle.x + toggle.width < depth.x && Math.abs(toggle.y - depth.y) < 20, theme);
+      }
       await page.locator("#depth").selectOption("1");
       await page.locator("#new-game").click();
       await page.keyboard.press("ArrowLeft");
@@ -335,4 +340,30 @@ test("a forced desktop viewport on a phone fills the screen without moving the c
   } finally {
     await phone.close();
   }
+});
+
+test("phone settings explain search depth and apply both choices to the next game", async () => {
+  // Given a phone-width game with settings collapsed.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openGame();
+  assert.equal(await page.locator("#depth-help").isVisible(), false);
+
+  // When the player opens settings, picks AI first and depth one, and starts a game.
+  await page.locator("#game-settings-toggle").click();
+  const depth = page.locator("#depth");
+  assert.equal(await page.locator("#depth-help").isVisible(), true);
+  assert.equal(await depth.getAttribute("aria-describedby"), "depth-help");
+  const toggle = await page.locator("label.toggle-switch").boundingBox();
+  const select = await depth.boundingBox();
+  assert(toggle && select && toggle.x + toggle.width < select.x && Math.abs(toggle.y - select.y) < 20);
+  await page.locator("label.toggle-switch").click();
+  await depth.selectOption("1");
+  await page.locator("#mobile-debug-toggle").click();
+  await page.locator("#new-game").click();
+
+  // Then the AI opens the game and Debug reports the selected depth cap.
+  await waitForStatus("Your turn");
+  assert.equal(await page.locator(".cell.ai").count(), 1);
+  assert.equal(await page.locator(".cell.player").count(), 0);
+  assert.equal(await page.locator("#dbg-depth").innerText(), "1 of 1");
 });

@@ -40,7 +40,12 @@ function adaptTheme(source: string, theme: string): string {
     '<option value="8">8</option>\n                        <option value="9">9</option>\n                        <option value="10" selected>10</option>');
   html = replaceOne(html, /<input type="checkbox" id="ai-first-toggle">/g,
     '<input type="checkbox" id="ai-first-toggle" aria-label="Computer moves first">');
-  html = replaceOne(html, /<select id="depth"/g, '<select id="depth" aria-label="Maximum search depth"');
+  html = replaceOne(html, /(<span(?: class="setting-label")?>:?first[:=]?<\/span>)(?=\s*<div class="toggle)/gi,
+    '$1\n                    <label class="mobile-only" for="ai-first-toggle">First move</label>');
+  html = replaceOne(html, /<select id="depth"/g,
+    '<label class="mobile-only" for="depth">Search depth</label>\n                    <select id="depth" aria-label="Maximum search depth" aria-describedby="depth-help"');
+  html = replaceOne(html, /(<label class="debug-check"><input type="checkbox" id="debug-mode")/g,
+    '<p class="mobile-only" id="depth-help">The AI can look this many moves ahead. It may stop sooner at the time limit.</p>\n            $1');
   html = html.replaceAll("<footer><footer>", "<footer>");
   html = html.replace("<title>Connect 4 · Lisp AI</title>", "<title>Connect 4</title>");
   html = html.replace(/<p class="tagline">[^<]*lisp ai[^<]*<\/p>/ig, '<p class="tagline">Runs in your browser</p>');
