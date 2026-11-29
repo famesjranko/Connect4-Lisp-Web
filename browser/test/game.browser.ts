@@ -44,7 +44,7 @@ before(async () => {
   baseURL = `http://127.0.0.1:${address.port}${prefix}`;
   browser = await chromium.launch();
   page = await browser.newPage({ reducedMotion: "reduce" });
-  page.setDefaultTimeout(2_500);
+  page.setDefaultTimeout(6_000);
 });
 
 after(async () => {
@@ -348,7 +348,7 @@ test("phone settings explain search depth and apply both choices to the next gam
   await openGame();
   assert.equal(await page.locator("#depth-help").isVisible(), false);
 
-  // When the player opens settings, picks AI first and depth one, and starts a game.
+  // When the player opens settings, selects AI first and depth one, and turns the limit off.
   await page.locator("#game-settings-toggle").click();
   const depth = page.locator("#depth");
   assert.equal(await page.locator("#depth-help").isVisible(), true);
@@ -358,6 +358,12 @@ test("phone settings explain search depth and apply both choices to the next gam
   assert(toggle && select && toggle.x + toggle.width < select.x && Math.abs(toggle.y - select.y) < 20);
   await page.locator("label.toggle-switch").click();
   await depth.selectOption("1");
+  const limit = page.getByRole("switch", { name: "Time limit" });
+  assert.equal(await limit.isChecked(), true);
+  assert.equal(await page.locator("#search-time-limit-help").innerText(), "3 s per AI move");
+  await limit.uncheck();
+  assert.equal(await page.locator("#search-time-limit-help").innerText(), "Searches to the selected depth");
+
   await page.locator("#mobile-debug-toggle").click();
   await page.locator("#new-game").click();
 

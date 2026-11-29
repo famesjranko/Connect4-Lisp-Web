@@ -86,3 +86,21 @@ test("debug scores describe the completed search and identify the immediate thre
     else assert.ok(row.score >= exact);
   }
 });
+
+test("without a time limit the search completes the chosen depth", () => {
+  // Given a position and a clock that advances far beyond the timed budget.
+  const moves = [1, 2, 1, 2, 5];
+  const depth = 4;
+  let reads = 0;
+
+  // When the worker searches without a budget.
+  const result = searchWithinBudget(moves, depth, null, () => reads++ === 0 ? 0 : 60_000);
+
+  // Then the result matches a complete search at the chosen depth.
+  assert.equal(result.reason, "depth-limit");
+  assert.equal(result.completedDepth, depth);
+  const expected = search(moves, depth);
+  assert.equal(result.column, expected.column);
+  assert.equal(result.score, expected.score);
+  assert.equal(result.evaluations, expected.evaluations);
+});

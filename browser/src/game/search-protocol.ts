@@ -3,7 +3,7 @@ import type { TimedResult } from "./engine.js";
 import { CAPACITY, WIDTH, isColumn, type Column } from "./rules.js";
 
 export const MAX_DEPTH = 10;
-export const SEARCH_BUDGET_MS = 250;
+export const SEARCH_BUDGET_MS = 3_000;
 
 export interface SearchIdentity {
   readonly requestId: number;
@@ -13,7 +13,7 @@ export interface SearchIdentity {
 export interface SearchRequest extends SearchIdentity {
   readonly moves: readonly Column[];
   readonly maxDepth: number;
-  readonly budgetMs: number;
+  readonly budgetMs: number | null;
 }
 
 export type SearchReply =
@@ -47,7 +47,9 @@ export function readRequest(value: unknown): SearchRequest {
   const columns = Array.from(history);
   if (!columns.every(isColumn)) throw new TypeError("Invalid column in move history");
   if (!isPositiveInteger(maxDepth) || maxDepth > MAX_DEPTH) throw new RangeError("Invalid depth cap");
-  if (!isNonnegativeFinite(budgetMs) || budgetMs > SEARCH_BUDGET_MS) throw new RangeError("Invalid time budget");
+  if (budgetMs !== null && (!isNonnegativeFinite(budgetMs) || budgetMs > SEARCH_BUDGET_MS)) {
+    throw new RangeError("Invalid time budget");
+  }
   return { ...identity, moves: columns, maxDepth, budgetMs };
 }
 

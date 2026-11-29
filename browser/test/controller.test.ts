@@ -232,3 +232,15 @@ test("a result in a full column preserves the board and allows retry", async () 
   assert.equal(game.view.status.kind, "human");
   assert.equal(game.view.cells[12], -1);
 });
+
+test("the time limit setting is included in each new game request", () => {
+  // Given a controller with a computer-first game.
+  const { game, searches } = createGame();
+
+  // When the player starts with each time limit setting.
+  game.newGame(true, 10);
+  game.newGame(true, 10, false);
+
+  // Then the enabled game uses three seconds and the disabled game has no deadline.
+  assert.deepEqual(searches.map(search => search.request.budgetMs), [3_000, null]);
+});

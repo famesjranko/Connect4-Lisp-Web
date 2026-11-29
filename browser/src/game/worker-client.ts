@@ -1,4 +1,5 @@
 import type { TimedResult } from "./engine.js";
+import { CAPACITY } from "./rules.js";
 import { readReply, type SearchRequest } from "./search-protocol.js";
 
 export interface SearchClient {
@@ -6,7 +7,7 @@ export interface SearchClient {
   cancel(): void;
 }
 
-const WORKER_TIMEOUT_MS = 5_000;
+const WORKER_OVERHEAD_MS = 2_000;
 
 export class WorkerSearchClient implements SearchClient {
   private worker: Worker | undefined;
@@ -20,7 +21,7 @@ export class WorkerSearchClient implements SearchClient {
 
     return new Promise((resolve, reject) => {
       const clear = () => {
-        window.clearTimeout(timeout);
+        if (timeout !== undefined) window.clearTimeout(timeout);
         worker.onmessage = null;
         worker.onerror = null;
         worker.onmessageerror = null;
@@ -31,7 +32,10 @@ export class WorkerSearchClient implements SearchClient {
         this.terminate();
         reject(error);
       };
-      const timeout = window.setTimeout(() => fail(new Error("Computer search did not respond")), WORKER_TIMEOUT_MS);
+      const timeout = request.budgetMs === null ? undefined : window.setTimeout(
+        () => fail(new Error("Computer search did not respond")),
+        request.budgetMs + WORKER_OVERHEAD_MS,
+      );
       this.failPending = fail;
 
       worker.onmessage = ({ data }: MessageEvent<unknown>) => {
@@ -42,7 +46,11 @@ export class WorkerSearchClient implements SearchClient {
           if (identity && (identity.requestId !== request.requestId || identity.revision !== request.revision)) return;
           if (reply.kind === "error") throw new Error(reply.message);
           const depth = reply.result.completedDepth;
-          if (depth !== null && depth > request.maxDepth) throw new Error("Computer exceeded the depth cap");
+          const depthCap = Math.min(request.maxDepth, CAPACITY - request.moves.length);
+          if (depth !== null && depth > depthCap) throw new Error("Computer exceeded the depth cap");
+          if (request.budgetMs === null && (reply.result.reason !== "depth-limit" || depth !== depthCap)) {
+            throw new Error("Computer search stopped before the selected depth");
+          }
 
           clear();
           resolve(reply.result);

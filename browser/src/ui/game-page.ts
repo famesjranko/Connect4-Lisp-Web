@@ -1,5 +1,6 @@
 import { GameController, type GameStatus, type GameView } from "../game/controller.js";
 import { isColumn } from "../game/rules.js";
+import { SEARCH_BUDGET_MS } from "../game/search-protocol.js";
 import { WorkerSearchClient } from "../game/worker-client.js";
 import { BoardView } from "./board-view.js";
 import { DebugView } from "./debug-view.js";
@@ -19,6 +20,8 @@ const mobileDebugToggle = element("mobile-debug-toggle", "button");
 const retryButton = element("retry-search", "button");
 const depth = element("depth", "select");
 const aiFirst = element("ai-first-toggle", "input");
+const timeLimit = element("search-time-limit", "input");
+const timeLimitHelp = element("search-time-limit-help", "small");
 const settings = element("settings-row", "div");
 const status = element("status", "span");
 const statusText = element("status-text", "span");
@@ -60,7 +63,7 @@ function renderControls(kind: GameStatus["kind"]): void {
   newGameButton.textContent = active ? "Resign" : newGameLabel;
   newGameButton.classList.toggle("game-active", active);
   settings.classList.toggle("locked", active);
-  depth.disabled = aiFirst.disabled = active;
+  depth.disabled = aiFirst.disabled = timeLimit.disabled = active;
   retryButton.hidden = kind !== "error";
   restartButton.hidden = !active;
 }
@@ -111,7 +114,7 @@ function render(game: GameView): void {
 }
 
 function startGame(): void {
-  controller.newGame(aiFirst.checked, Number(depth.value));
+  controller.newGame(aiFirst.checked, Number(depth.value), timeLimit.checked);
   boardElement.focus({ preventScroll: true });
 }
 
@@ -128,6 +131,14 @@ aiFirst.addEventListener("change", () => {
   element("label-you", "span").classList.toggle("active", !aiFirst.checked);
   element("label-ai", "span").classList.toggle("active", aiFirst.checked);
 });
+function showTimeLimit(): void {
+  timeLimitHelp.textContent = timeLimit.checked
+    ? `${SEARCH_BUDGET_MS / 1_000} s per AI move`
+    : "Searches to the selected depth";
+}
+timeLimit.addEventListener("change", showTimeLimit);
+showTimeLimit();
+
 function showDebug(): void {
   debugView.setVisible(debug.checked);
   mobileDebugToggle.setAttribute("aria-expanded", String(debug.checked));

@@ -23,7 +23,9 @@ the completed depth, and timings. A score marked `≤` is an upper bound
 from a pruned search. When the deadline interrupts the first iteration,
 the fallback has no search score.
 
-The depth selector sets a cap. The default is 10, with 250 ms for each move.
+The depth selector defaults to 10. Time limit is on by default and gives
+each AI move up to 3 seconds to search. Turn it off before starting a game
+to search to the selected depth, or to the end when fewer moves remain.
 New Game and Resign remain available below the board on mobile. Press `N`
 to start a new game from the keyboard.
 
@@ -63,8 +65,8 @@ the retained sequential Lisp fixture and seeded corpus.
 
 ## Timing and device coverage
 
-In headless Chromium 153 on an Intel Core i7-7700 Linux host, five moves at
-the default cap completed depths 7–8. Worker search took 250.0–250.1 ms,
+With the earlier 250 ms budget, five moves in headless Chromium 153 on
+an Intel Core i7-7700 Linux host completed depths 7–8. Worker search took 250.0–250.1 ms,
 with at most 0.1 ms reported budget overshoot. Round-trip time was
 250.3–265.7 ms, including worker startup on the first move. The page
 scheduled 15–16 animation frames during each search, with a longest frame

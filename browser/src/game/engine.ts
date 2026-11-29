@@ -167,13 +167,13 @@ const DEADLINE = Symbol("search deadline");
 export function searchWithinBudget(
   moves: readonly number[],
   maxDepth: number,
-  budgetMs: number,
+  budgetMs: number | null,
   now: () => number = () => performance.now(),
 ): TimedResult {
   if (!Number.isSafeInteger(maxDepth) || maxDepth < 1) {
     throw new RangeError("maxDepth must be a positive safe integer");
   }
-  if (!Number.isFinite(budgetMs) || budgetMs < 0) {
+  if (budgetMs !== null && (!Number.isFinite(budgetMs) || budgetMs < 0)) {
     throw new RangeError("budgetMs must be finite and nonnegative");
   }
 
@@ -184,26 +184,27 @@ export function searchWithinBudget(
     throw new RangeError("Cannot search for a move in a finished game");
   }
 
-  const deadline = start + budgetMs;
-  const checkTime = () => { if (now() >= deadline) throw DEADLINE; };
+  const deadline = budgetMs === null ? null : start + budgetMs;
+  const traversal: Traversal = { evaluations: 0 };
   let visits = 0;
-  const traversal: Traversal = {
-    evaluations: 0,
-    checkDeadline() {
+  const checkTime = deadline === null ? undefined : () => { if (now() >= deadline) throw DEADLINE; };
+  if (checkTime) {
+    traversal.checkDeadline = () => {
       // Sample periodically to keep clock reads out of most search nodes.
       if (++visits % 32 === 0) checkTime();
-    },
-  };
+    };
+  }
   const instantWins = winningColumns(position.board, position.turn);
   const threats = instantWins.length === 0 ? winningColumns(position.board, opposite(position.turn)) : [];
   let completed: { column: Column; score: number; completedDepth: number; columns: ColumnScore[] } | undefined;
   const cap = Math.min(maxDepth, position.emptyCells);
   try {
-    checkTime();
-    for (let depth = 1; depth <= cap; depth++) {
+    checkTime?.();
+    // An unlimited search only needs the final depth.
+    for (let depth = budgetMs === null ? cap : 1; depth <= cap; depth++) {
       const columns: ColumnScore[] = [];
       const { column, score } = searchDepth(position, depth, traversal, columns);
-      checkTime();
+      checkTime?.();
       if (column === null) throw new Error("Search returned no move for a playable position");
       completed = { column, score, completedDepth: depth, columns };
     }

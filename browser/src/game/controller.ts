@@ -29,6 +29,7 @@ export class GameController {
   private revision = 0;
   private requestId = 0;
   private maxDepth = MAX_DEPTH;
+  private budgetMs: number | null = SEARCH_BUDGET_MS;
 
   constructor(
     private readonly client: SearchClient,
@@ -50,7 +51,7 @@ export class GameController {
     };
   }
 
-  newGame(aiFirst: boolean, maxDepth: number): void {
+  newGame(aiFirst: boolean, maxDepth: number, timeLimit = true): void {
     if (!Number.isSafeInteger(maxDepth) || maxDepth < 1 || maxDepth > MAX_DEPTH) {
       throw new RangeError("Invalid depth cap");
     }
@@ -59,6 +60,7 @@ export class GameController {
     this.position = replay(this.history);
     this.humanPiece = aiFirst ? -1 : 1;
     this.maxDepth = maxDepth;
+    this.budgetMs = timeLimit ? SEARCH_BUDGET_MS : null;
     this.stats = null;
     this.advance();
   }
@@ -118,7 +120,7 @@ export class GameController {
         revision: this.revision,
         moves: this.history,
         maxDepth: this.maxDepth,
-        budgetMs: SEARCH_BUDGET_MS,
+        budgetMs: this.budgetMs,
       };
       void this.playComputerMove(this.pending);
     }
