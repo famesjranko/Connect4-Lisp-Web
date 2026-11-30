@@ -507,6 +507,7 @@ h1 {
   font-size: .72rem;
   font-weight: 700;
   color: rgba(255, 245, 240, .75);
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 

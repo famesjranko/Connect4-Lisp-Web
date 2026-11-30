@@ -22,8 +22,9 @@ export function bindColorMode(toggle: HTMLElement): void {
   const root = document.documentElement;
   const buttons = [...toggle.querySelectorAll<HTMLButtonElement>("button[data-mode]")];
   const systemLight = matchMedia("(prefers-color-scheme: light)");
+  const saved = storedMode();
   // A click counts as a choice even when storage is blocked.
-  let chosen = storedMode() !== null;
+  let chosen = saved !== null;
 
   const apply = (mode: ColorMode) => {
     root.dataset.mode = mode;
@@ -46,5 +47,5 @@ export function bindColorMode(toggle: HTMLElement): void {
   systemLight.addEventListener("change", () => {
     if (!chosen) apply(systemLight.matches ? "light" : "dark");
   });
-  apply(isColorMode(root.dataset.mode) ? root.dataset.mode : systemLight.matches ? "light" : "dark");
+  apply(saved ?? (systemLight.matches ? "light" : "dark"));
 }
