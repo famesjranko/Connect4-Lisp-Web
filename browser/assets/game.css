@@ -12,6 +12,7 @@
   --orange: #ff7e5f;
   --pink: #feb47b;
   --coral: #ff6b6b;
+  --title-gradient: linear-gradient(135deg, var(--orange), var(--pink), var(--coral));
   --warm-glow: rgba(255, 126, 95, .4);
   /* Text on the orange gradients. White reads at under 3:1 there; this
      navy reads at 5.5:1 or better in both modes. */
@@ -48,7 +49,9 @@
   --surface: rgba(255, 255, 255, .85);
   --border: rgba(29, 35, 64, .12);
   --text: #1d2340;
-  --text-dim: rgba(29, 35, 64, .6);
+  /* Dim text and the title reach 4.5:1 and 3:1 on the light page. */
+  --text-dim: rgba(29, 35, 64, .72);
+  --title-gradient: linear-gradient(135deg, #dd4a2a, #c9502a, #d6455c);
   --warm-glow: rgba(255, 126, 95, .28);
   --track: rgba(29, 35, 64, .12);
   --field: #fff;
@@ -63,10 +66,10 @@
   --panel-border: var(--border);
   --well: rgba(29, 35, 64, .05);
   --well-strong: rgba(29, 35, 64, .07);
-  --score-pos: #15803d;
+  --score-pos: #166534;
   --score-neg: #b91c1c;
-  --score-best: #c2410c;
-  --win-text: #c2410c;
+  --score-best: #9a3412;
+  --win-text: #9a3412;
   --lose-text: #b91c1c;
   --status-glow: none;
   --spinner-track: rgba(29, 35, 64, .15);
@@ -125,7 +128,7 @@ h1 {
   font-size: 2.2rem;
   font-weight: 700;
   letter-spacing: 3px;
-  background: linear-gradient(135deg, var(--orange), var(--pink), var(--coral));
+  background: var(--title-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -499,7 +502,7 @@ h1 {
   text-align: center;
   font-size: .62rem;
   letter-spacing: .04em;
-  color: rgba(255, 245, 240, .5);
+  color: rgba(255, 245, 240, .6);
 }
 
 .ai-score {
@@ -716,13 +719,11 @@ footer {
   padding-top: 10px;
   border-top: 1px solid var(--border);
   font-size: .65rem;
-  opacity: .5;
 }
 
 .version {
   margin-top: 6px;
   font-size: .6rem;
-  opacity: .4;
 }
 
 @media (prefers-reduced-motion: reduce) {

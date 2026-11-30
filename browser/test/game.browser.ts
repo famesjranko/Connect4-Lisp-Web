@@ -352,6 +352,97 @@ test("text on the orange buttons meets 4.5:1 contrast in both colour modes", asy
   }
 });
 
+/** Lists visible text below WCAG AA contrast: 4.5:1, or 3:1 for large text. Disabled settings are exempt. */
+async function lowContrastText(target: Page): Promise<string[]> {
+  return target.evaluate(() => {
+    type Colour = { r: number; g: number; b: number; a: number };
+    const parse = (value: string): Colour => {
+      const [r = 0, g = 0, b = 0, a = 1] = (value.match(/[\d.]+/g) ?? []).map(Number);
+      return { r, g, b, a };
+    };
+    const stops = (image: string) => (image.match(/rgba?\([^)]+\)/g) ?? []).map(parse);
+    const over = (top: Colour, under: Colour): Colour => ({
+      r: top.r * top.a + under.r * (1 - top.a),
+      g: top.g * top.a + under.g * (1 - top.a),
+      b: top.b * top.a + under.b * (1 - top.a),
+      a: 1,
+    });
+    const luminance = ({ r, g, b }: Colour) => {
+      const channel = (value: number) => {
+        const c = value / 255;
+        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+    };
+    const ratio = (a: Colour, b: Colour) => {
+      const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+      return (light! + 0.05) / (dark! + 0.05);
+    };
+    // Every colour the text can sit on: the page gradient, then each ancestor's fill.
+    const backdrops = (element: Element) => {
+      const chain: Element[] = [];
+      for (let node: Element | null = element; node && node !== document.body; node = node.parentElement) chain.unshift(node);
+      let colours = stops(getComputedStyle(document.body).backgroundImage);
+      for (const node of chain) {
+        const style = getComputedStyle(node);
+        if (style.backgroundClip === "text") continue;
+        const fills = stops(style.backgroundImage);
+        if (fills.length > 0) colours = fills.flatMap(fill => colours.map(base => over(fill, base)));
+        const fill = parse(style.backgroundColor);
+        if (fill.a > 0) colours = colours.map(base => over(fill, base));
+      }
+      return colours;
+    };
+    const failures: string[] = [];
+    for (const element of document.querySelectorAll("body *")) {
+      const hasText = [...element.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
+      const box = element.getBoundingClientRect();
+      if (!hasText || box.width === 0 || box.height === 0) continue;
+      if (element.closest(".settings-row.locked .setting-group, .search-time-limit:has(input:disabled)")) continue;
+      const style = getComputedStyle(element);
+      let opacity = 1;
+      for (let node: Element | null = element; node; node = node.parentElement) opacity *= Number(getComputedStyle(node).opacity);
+      const size = parseFloat(style.fontSize);
+      const large = size >= 24 || (Number(style.fontWeight) >= 700 && size >= 18.66);
+      const inks = style.backgroundClip === "text" ? stops(style.backgroundImage) : [parse(style.color)];
+      let worst = Infinity;
+      for (const ink of inks) {
+        for (const backdrop of backdrops(element)) worst = Math.min(worst, ratio(over({ ...ink, a: ink.a * opacity }, backdrop), backdrop));
+      }
+      if (worst < (large ? 3 : 4.5)) failures.push(`"${element.textContent?.trim().slice(0, 30)}" ${worst.toFixed(2)}:1`);
+    }
+    return failures;
+  });
+}
+
+test("all visible text meets WCAG AA contrast in both colour modes", async () => {
+  for (const colorScheme of ["light", "dark"] as const) {
+    // Given a laptop screen in light or dark mode with Debug open.
+    const context = await browser.newContext({ colorScheme, viewport: { width: 1730, height: 857 }, reducedMotion: "reduce" });
+    try {
+      const visitor = await context.newPage();
+      await visitor.goto(baseURL);
+      await visitor.locator(".cell").last().waitFor();
+      await visitor.locator("#depth").selectOption("3");
+      await visitor.locator("#search-time-limit").uncheck();
+      await visitor.locator("#debug-mode").check();
+      await visitor.locator("#new-game").click();
+
+      // When the player reaches a position with positive, negative, and chosen scores.
+      for (const key of "317544") {
+        await visitor.waitForFunction(() => document.querySelector("#status-text")?.textContent === "Your turn");
+        await visitor.keyboard.press(key);
+      }
+      await visitor.waitForFunction(() => document.querySelector("#status-text")?.textContent === "Your turn");
+
+      // Then no visible text falls below its contrast target.
+      assert.deepEqual(await lowContrastText(visitor), [], `${colorScheme} mode`);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
 // 1730x857 is the 1903x943 laptop that first showed the overflow, at 110% zoom.
 const laptops = [
   { width: 1366, height: 768 },
