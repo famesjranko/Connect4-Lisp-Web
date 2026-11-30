@@ -1,23 +1,702 @@
+/* Colour tokens. The inline script in index.html sets data-mode before the
+   first paint; ui/color-mode.ts changes it after that. */
+:root {
+  color-scheme: dark;
+  --bg-top: #1a1a2e;
+  --bg-bottom: #16213e;
+  --glow-opacity: 1;
+  --surface: rgba(255, 255, 255, .08);
+  --border: rgba(255, 255, 255, .15);
+  --text: #fff5f0;
+  --text-dim: rgba(255, 245, 240, .6);
+  --orange: #ff7e5f;
+  --pink: #feb47b;
+  --coral: #ff6b6b;
+  --warm-glow: rgba(255, 126, 95, .4);
+  --track: rgba(255, 255, 255, .1);
+  --field: rgba(255, 255, 255, .1);
+  --option-bg: #1a1a2e;
+  --board-bg: var(--surface);
+  --board-border: var(--border);
+  --board-shadow: 0 10px 40px rgba(0, 0, 0, .2);
+  --board-text: var(--text-dim);
+  --hole: rgba(0, 0, 0, .2);
+  --hole-border: rgba(255, 255, 255, .1);
+  --panel: rgba(0, 0, 0, .5);
+  --panel-border: transparent;
+  --well: rgba(255, 255, 255, .05);
+  --well-strong: rgba(255, 255, 255, .08);
+  --score-pos: #4ade80;
+  --score-neg: #f87171;
+  --score-best: #fbbf24;
+  --win-text: var(--pink);
+  --lose-text: var(--coral);
+  --status-glow: 0 0 10px currentColor;
+  --spinner-track: rgba(255, 255, 255, .2);
+}
+
+/* Light mode keeps the board a dark block so the pieces read the same in
+   both modes. */
+:root[data-mode="light"] {
+  color-scheme: light;
+  --bg-top: #f7f8fc;
+  --bg-bottom: #e8ebf5;
+  --glow-opacity: .35;
+  --surface: rgba(255, 255, 255, .85);
+  --border: rgba(29, 35, 64, .12);
+  --text: #1d2340;
+  --text-dim: rgba(29, 35, 64, .6);
+  --warm-glow: rgba(255, 126, 95, .28);
+  --track: rgba(29, 35, 64, .12);
+  --field: #fff;
+  --option-bg: #fff;
+  --board-bg: linear-gradient(180deg, #232b4d, #1b2240);
+  --board-border: #1b2240;
+  --board-shadow: 0 14px 40px rgba(29, 35, 64, .25);
+  --board-text: rgba(255, 245, 240, .6);
+  --hole: rgba(0, 0, 0, .28);
+  --hole-border: rgba(255, 255, 255, .08);
+  --panel: #fff;
+  --panel-border: var(--border);
+  --well: rgba(29, 35, 64, .05);
+  --well-strong: rgba(29, 35, 64, .07);
+  --score-pos: #15803d;
+  --score-neg: #b91c1c;
+  --score-best: #c2410c;
+  --win-text: #c2410c;
+  --lose-text: #b91c1c;
+  --status-glow: none;
+  --spinner-track: rgba(29, 35, 64, .15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
   overflow-x: hidden;
   overflow-y: auto;
+  font-family: 'Quicksand', sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+}
+
+/* Sunset glow */
+body::before {
+  content: '';
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(255, 126, 95, .2) 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 100%, rgba(254, 180, 123, .15) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 100%, rgba(255, 107, 107, .15) 0%, transparent 40%);
+  opacity: var(--glow-opacity);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
   max-inline-size: clamp(460px, 70vh, 680px);
+}
+
+header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, var(--orange), var(--pink), var(--coral));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 10px var(--warm-glow));
+}
+
+.tagline {
+  margin-top: 4px;
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+/* Colour mode */
+.mode-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+}
+
+.mode-toggle button {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mode-toggle button:hover {
+  color: var(--text);
+}
+
+.mode-toggle button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--orange), var(--pink));
+  color: #fff;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  padding: 12px 32px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, var(--orange), var(--pink));
+  color: white;
+  font-family: 'Quicksand', sans-serif;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px var(--warm-glow);
+  transition: all .3s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px var(--warm-glow);
+}
+
+.btn.game-active {
+  background: linear-gradient(135deg, var(--coral), var(--orange));
+  animation: warm-pulse 2s ease-in-out infinite;
+}
+
+@keyframes warm-pulse {
+  0%, 100% { box-shadow: 0 4px 15px var(--warm-glow); }
+  50% { box-shadow: 0 4px 30px var(--warm-glow); }
+}
+
+.settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 24px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  transition: opacity .3s;
+}
+
+.settings-row.locked {
+  pointer-events: none;
+}
+
+.settings-row.locked .setting-group {
+  opacity: .4;
+}
+
+.setting-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.setting-label {
+  font-size: .7rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-label {
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  transition: all .2s;
+}
+
+.toggle-label.active {
+  color: var(--text);
+}
+
+.toggle-switch {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  cursor: pointer;
+}
+
+.toggle-switch input {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  background: var(--track);
+  transition: all .3s;
+}
+
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  bottom: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--coral), var(--orange));
+  box-shadow: 0 2px 8px rgba(255, 107, 107, .5);
+  transition: transform .3s;
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(22px);
+  background: linear-gradient(135deg, var(--orange), var(--pink));
+  box-shadow: 0 2px 8px rgba(254, 180, 123, .5);
+}
+
+.depth-select {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--field);
+  color: var(--text);
+  font-family: 'Quicksand', sans-serif;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.depth-select option {
+  background: var(--option-bg);
+  color: var(--text);
+}
+
+.search-time-limit {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  font-size: .8rem;
+  cursor: pointer;
+}
+
+.search-time-limit input {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  inline-size: 2.1em;
+  block-size: 1.2em;
+  margin: 0;
+  padding: .12em;
+  border: 1px solid currentColor;
+  border-radius: 1em;
+  color: inherit;
+}
+
+.search-time-limit input::before {
+  content: "";
+  inline-size: .72em;
+  block-size: .72em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.search-time-limit input:checked {
+  justify-content: flex-end;
+  color: var(--orange);
+}
+
+#search-time-limit-help {
+  opacity: .82;
+}
+
+.search-time-limit:has(input:disabled) {
+  opacity: .5;
+}
+
+.debug-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .75rem;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.debug-check:hover {
+  color: var(--text);
+}
+
+.debug-check input {
+  cursor: pointer;
+}
+
+/* Debug stays switchable while a game locks the other settings. */
+.settings-row.locked .debug-check,
+.settings-row.locked .debug-check input {
+  pointer-events: auto;
+}
+
+.mobile-only {
+  display: none;
+}
+
+/* Board */
+.board-wrapper {
+  margin-bottom: 16px;
+  padding: 20px;
+  border: 1px solid var(--board-border);
+  border-radius: 24px;
+  background: var(--board-bg);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--board-shadow);
 }
 
 .board,
 .columns {
-  inline-size: 100%;
+  display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  inline-size: 100%;
 }
 
-.board .cell {
-  inline-size: auto;
-  block-size: auto;
+.cell {
   min-inline-size: 0;
   aspect-ratio: 1;
+  border: 1px solid var(--hole-border);
+  border-radius: 50%;
+  background: var(--hole);
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.cell:hover {
+  border-color: var(--orange);
+  box-shadow: 0 0 15px var(--warm-glow);
+}
+
+.cell.player {
+  border-color: var(--coral);
+  background: linear-gradient(135deg, var(--coral) 0%, #ff5252 100%);
+  box-shadow: 0 4px 20px rgba(255, 107, 107, .5), inset 0 -3px 6px rgba(0, 0, 0, .2);
+}
+
+.cell.ai {
+  border-color: var(--orange);
+  background: linear-gradient(135deg, var(--pink) 0%, var(--orange) 100%);
+  box-shadow: 0 4px 20px var(--warm-glow), inset 0 -3px 6px rgba(0, 0, 0, .2);
+}
+
+.cell.dropping {
+  animation: warm-drop .4s ease-out;
+}
+
+@keyframes warm-drop {
+  from { transform: translateY(var(--drop-distance, -100px)); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.cell.winning {
+  animation: warm-win .5s ease-in-out infinite alternate;
+}
+
+@keyframes warm-win {
+  to {
+    transform: scale(1.12);
+    box-shadow: 0 6px 30px currentColor;
+  }
+}
+
+.board.input-locked .cell {
+  pointer-events: none;
+}
+
+.columns {
+  margin-top: 12px;
+}
+
+.col-num {
+  padding: 4px;
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--board-text);
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.col-num:hover,
+.col-num.selected {
+  color: var(--orange);
+}
+
+.col-num[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* Status */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 14px 20px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.status.win {
+  color: var(--win-text);
+  text-shadow: var(--status-glow);
+}
+
+.status.lose {
+  color: var(--lose-text);
+  text-shadow: var(--status-glow);
+}
+
+.stats {
+  font-size: .7rem;
+  color: var(--text-dim);
+}
+
+#retry-search {
+  margin-inline-start: .5rem;
+}
+
+#retry-search[hidden] {
+  display: none;
+}
+
+.spinner {
+  display: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--spinner-track);
+  border-top-color: var(--orange);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+.spinner.active {
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.legend-dot.player {
+  background: linear-gradient(135deg, var(--coral), #ff5252);
+  box-shadow: 0 2px 8px rgba(255, 107, 107, .4);
+}
+
+.legend-dot.ai {
+  background: linear-gradient(135deg, var(--pink), var(--orange));
+  box-shadow: 0 2px 8px var(--warm-glow);
+}
+
+/* Debug */
+.debug-panel {
+  display: none;
+  margin-top: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.debug-row {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: 6px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--well);
+  font-size: .9rem;
+}
+
+.debug-row span:first-child {
+  color: var(--text-dim);
+}
+
+.debug-row span:last-child {
+  color: var(--text);
+  font-weight: 600;
+  text-align: end;
+}
+
+.debug-scores {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.debug-col {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 4px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--well-strong);
+  text-align: center;
+}
+
+.debug-col .num {
+  margin-bottom: 4px;
+  font-size: .75rem;
+  color: var(--text-dim);
+}
+
+.debug-col .score {
+  overflow: hidden;
+  font-family: monospace;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.debug-col .score.pos { color: var(--score-pos); }
+.debug-col .score.neg { color: var(--score-neg); }
+.debug-col .score.best { color: var(--score-best); }
+.debug-col .score.x { color: var(--text-dim); opacity: .5; }
+
+.debug-chose {
+  padding-top: 8px;
+  text-align: center;
+  font-size: .9rem;
+}
+
+.debug-chose span {
+  color: var(--score-best);
+  font-weight: bold;
+}
+
+#dbg-bound-note,
+.debug-evaluations {
+  font-size: .75rem;
+  opacity: .8;
+}
+
+.debug-evaluations:not(:empty) {
+  margin-block-start: .5rem;
+}
+
+footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: .7rem;
+  line-height: 1.8;
+  color: var(--text-dim);
+}
+
+.keys {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: .65rem;
+  opacity: .5;
+}
+
+.version {
+  margin-top: 6px;
+  font-size: .6rem;
+  opacity: .4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell.dropping, .cell.winning {
+    animation: none;
+  }
+
+  .cell.winning {
+    outline: 2px solid var(--text);
+    outline-offset: -3px;
+  }
 }
 
 /* Requesting a desktop site on a phone can expose a wide layout viewport.
@@ -35,37 +714,29 @@ body {
   .container {
     max-inline-size: clamp(460px, 80vh, 920px);
   }
-
 }
 
 /* A single column cannot fit a playable board, the controls, and Debug in a
    laptop viewport. Wide landscape screens put the board on the left at full
-   height and stack everything else in a sidebar. Portrait screens keep the
+   height and centre everything else in a sidebar. Portrait screens keep the
    single column, including phones that request the desktop site. */
 @media (min-width: 900px) and (orientation: landscape) {
   :root {
     --sidebar-width: 360px;
     /* Space around the board cells: page padding, the board frame, column
-       numbers, and the sidebar gap. Sized for the deepest theme frames
-       (Hacker's banner, Terminal's window, Paper's sheet) so every theme fits. */
-    --board-chrome-block: 165px;
-    --board-chrome-inline: 220px;
+       numbers, and the sidebar gap. */
+    --board-chrome-block: 140px;
+    --board-chrome-inline: 160px;
     --menu-clearance: 0px;
   }
 
   .container {
-    max-inline-size: none;
-    inline-size: auto;
-  }
-
-  :is(.container:not(:has(.terminal-body)), .terminal-body) {
     display: grid;
     grid-template-columns: auto var(--sidebar-width);
     /* The two flexible rows centre the sidebar stack beside the board and
        keep the footer at the bottom. */
-    grid-template-rows: auto minmax(var(--menu-clearance), 1fr) repeat(5, auto) 1fr auto;
+    grid-template-rows: minmax(var(--menu-clearance), 1fr) repeat(5, auto) 1fr auto;
     grid-template-areas:
-      "banner banner"
       "board ."
       "board header"
       "board controls"
@@ -76,16 +747,13 @@ body {
       "board footer";
     column-gap: 36px;
     align-items: start;
-  }
-
-  /* Hacker draws a banner above the page. Keep it above both columns. */
-  .matrix-rain + .container::before {
-    grid-area: banner;
+    max-inline-size: none;
+    inline-size: auto;
   }
 
   /* Start, not centre: with Debug open the sidebar can be taller than the
      screen, and a centred board would then slide below the fold. */
-  :is(.board-wrapper, .board-container) {
+  .board-wrapper {
     grid-area: board;
     align-self: start;
     margin: 0;
@@ -107,30 +775,17 @@ body {
 
   .controls {
     grid-area: controls;
+    align-items: stretch;
     gap: 14px;
     margin-block: 0 18px;
   }
 
-  /* Some themes put New Game beside the settings. The sidebar is too narrow
-     for that, so stack them. */
-  .controls,
-  .controls .control-row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  #settings-row {
-    flex-direction: row;
-    align-items: center;
+  .settings-row {
     justify-content: space-between;
     gap: 12px 16px;
   }
 
-  #settings-row .debug-check {
-    margin: 0;
-  }
-
-  :is(.status-bar, .status-line) {
+  .status-bar {
     grid-area: status;
   }
 
@@ -214,110 +869,16 @@ body {
   }
 }
 
-/* Below this width the sidebar reaches under the fixed theme menu. Keep a
-   tall sidebar stack from sliding up beneath it. */
+/* Below this width the sidebar reaches under the fixed colour-mode toggle.
+   Keep a tall sidebar stack from sliding up beneath it. */
 @media (min-width: 900px) and (max-width: 1599px) and (orientation: landscape) {
   :root {
     --menu-clearance: 48px;
   }
 }
 
-#settings-row {
-  flex-wrap: wrap;
-}
-
-.search-time-limit {
-  display: flex;
-  align-items: center;
-  gap: .4em;
-  font-size: .8rem;
-  cursor: pointer;
-}
-
-.search-time-limit input {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  inline-size: 2.1em;
-  block-size: 1.2em;
-  margin: 0;
-  padding: .12em;
-  border: 1px solid currentColor;
-  border-radius: 1em;
-  color: inherit;
-}
-
-.search-time-limit input::before {
-  content: "";
-  inline-size: .72em;
-  block-size: .72em;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.search-time-limit input:checked {
-  justify-content: flex-end;
-  color: var(--orange, var(--accent, currentColor));
-}
-
-#search-time-limit-help {
-  opacity: .82;
-}
-
-.search-time-limit:has(input:disabled) {
-  opacity: .5;
-}
-
-#retry-search[hidden] {
-  display: none;
-}
-
-#retry-search {
-  margin-inline-start: .5rem;
-}
-
-.board.input-locked .cell {
-  pointer-events: none;
-}
-
-.col-num[aria-disabled="true"] {
-  cursor: default;
-}
-
-.debug-row {
-  gap: .75rem;
-}
-
-.debug-row span:last-child {
-  text-align: end;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cell.dropping, .cell.winning {
-    animation: none;
-  }
-
-  .cell.winning {
-    outline: 2px solid var(--text, currentColor);
-    outline-offset: -3px;
-  }
-}
-
-.mobile-only {
-  display: none;
-}
-
-#dbg-bound-note,
-.debug-evaluations {
-  font-size: .75rem;
-  opacity: .8;
-}
-
-.debug-evaluations:not(:empty) {
-  margin-block-start: .5rem;
-}
-
+/* Phones: status first, then the board, then the controls. Settings and
+   Debug open from disclosures. */
 @media (max-width: 600px) {
   body {
     min-height: 100dvh;
@@ -326,68 +887,58 @@ body {
     padding: 12px;
   }
 
-  .container:not(:has(.terminal-body)),
-  .terminal-body {
+  .container {
     display: flex;
     flex-direction: column;
   }
 
-  .container > header,
-  .terminal-body > header {
+  .container > header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding-block: 4px;
     margin-block: 0 6px;
+    padding-block: 4px;
     text-align: start;
   }
 
   header h1 {
+    margin: 0;
     font-size: 1.25rem;
     letter-spacing: .05em;
-    margin: 0;
   }
 
-  header :is(.tagline, .prompt, .comment),
-  .theme-select > span {
+  header .tagline {
     display: none;
   }
 
-  .theme-select {
+  .mode-toggle {
     position: static;
-    margin: 0;
     flex: none;
   }
 
-  .theme-select select {
+  .mode-toggle button {
     min-height: 36px;
   }
 
-  .status-bar,
-  .status-line {
+  .status-bar {
     order: 1;
     margin-block: 0 7px;
     padding-block: 6px;
   }
 
-  :is(.board-wrapper, .board-container) {
+  .board-wrapper {
     order: 2;
     margin-block: 0;
   }
 
   .controls {
     order: 3;
-    width: 100%;
-    margin-block: 9px 0;
-  }
-
-  .controls:not(:has(.control-row)),
-  .controls .control-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
     width: 100%;
+    margin-block: 9px 0;
   }
 
   .controls .btn {
@@ -407,13 +958,13 @@ body {
     gap: 6px 12px;
     padding: 8px 0 0;
     border: 0;
-    border-top: 1px solid var(--border, currentColor);
+    border-top: 1px solid var(--border);
     border-radius: 0;
     background: transparent;
     backdrop-filter: none;
   }
 
-  #settings-row > :is(.setting, .setting-group) {
+  #settings-row > .setting-group {
     display: grid;
     align-content: start;
     min-width: 0;
@@ -421,7 +972,7 @@ body {
     font-size: .85rem;
   }
 
-  #settings-row :is(.toggle, .toggle-container),
+  #settings-row .toggle-container,
   #depth {
     min-height: 40px;
   }
@@ -447,9 +998,8 @@ body {
   }
 
   #game-settings-toggle[aria-expanded="false"] ~ #settings-row,
-  #settings-row::before,
-  #settings-row :is(.debug-check, .settings-divider),
-  #settings-row > :is(.setting, .setting-group) > span {
+  #settings-row .debug-check,
+  #settings-row > .setting-group > span {
     display: none;
   }
 
@@ -465,8 +1015,8 @@ body {
     color: inherit;
     font: inherit;
     font-size: .85rem;
-    cursor: pointer;
     text-align: start;
+    cursor: pointer;
   }
 
   #mobile-debug-toggle {

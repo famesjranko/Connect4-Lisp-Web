@@ -1,0 +1,10 @@
+# The game used to ship one page per theme. Send old links to the game.
+# Pages already redirects /name.html to /name.
+/sunset    /  301
+/modern    /  301
+/arcade    /  301
+/terminal  /  301
+/neon      /  301
+/paper     /  301
+/midnight  /  301
+/hacker    /  301

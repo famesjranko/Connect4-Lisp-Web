@@ -16,9 +16,9 @@ Play against the computer in your browser.
 
 [Play Connect 4](https://connect4.andrewjmcdonald.com/)
 
-The game includes eight themes and a debug panel that shows how the computer
-evaluates moves. The TypeScript engine runs alpha-beta search in a Web Worker.
-The browser game requires no game server.
+The game has light and dark modes and a debug panel that shows how the
+computer evaluates moves. The TypeScript engine runs alpha-beta search in a
+Web Worker. The browser game requires no game server.
 
 ## Controls
 
@@ -36,9 +36,8 @@ npm --prefix browser ci
 npm --prefix browser run build
 ```
 
-Serve `dist/browser/` over HTTP and open `index.html`. The game starts in the
-Sunset theme. See [browser build, tests, and deployment](browser/README.md)
-for details.
+Serve `dist/browser/` over HTTP and open `index.html`. See
+[browser build, tests, and deployment](browser/README.md) for details.
 
 ## Run the Lisp server
 

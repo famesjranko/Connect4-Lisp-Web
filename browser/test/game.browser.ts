@@ -234,110 +234,141 @@ test("a failed worker can be retried from the board at the time it failed", asyn
   }
 });
 
-test("every theme can be opened and played at desktop and phone widths", async () => {
-  // Given the theme menu on the default static page.
-  await openGame();
-  const themes = await page.locator("#theme-dropdown option").evaluateAll(options =>
-    options.map(option => (option as HTMLOptionElement).value)
-  );
-
-  // When each theme is selected at both viewport sizes.
+test("the game can be played at desktop and phone widths", async () => {
   for (const width of [1366, 390]) {
+    // Given the game at desktop or phone width.
     await page.setViewportSize({ width, height: 844 });
-    for (const theme of themes) {
-      await page.locator("#theme-dropdown").selectOption(theme);
-      await page.waitForURL(baseURL + theme);
-      if (width === 390) {
-        await page.locator("#game-settings-toggle").click();
-        const toggle = await page.locator("label.toggle-switch").boundingBox();
-        const depth = await page.locator("#depth").boundingBox();
-        assert(toggle && depth && toggle.x + toggle.width < depth.x && Math.abs(toggle.y - depth.y) < 20, theme);
-      }
-      await page.locator("#depth").selectOption("1");
-      await page.locator("#new-game").click();
-      await page.keyboard.press("ArrowLeft");
-      await page.keyboard.press("Enter");
-      await waitForStatus("Your turn");
+    await openGame();
+    if (width === 390) {
+      await page.locator("#game-settings-toggle").click();
+      const toggle = await page.locator("label.toggle-switch").boundingBox();
+      const depth = await page.locator("#depth").boundingBox();
+      assert(toggle && depth && toggle.x + toggle.width < depth.x && Math.abs(toggle.y - depth.y) < 20);
+    }
+    await page.locator("#depth").selectOption("1");
 
-      // Then the board renders both moves and the theme picker clears the title at phone width.
-      assert.equal(await page.locator(".cell.player, .cell.ai").count(), 2, theme);
-      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), theme);
-      if (width === 390) {
-        const picker = await page.locator(".theme-select").boundingBox();
-        const title = await page.locator("h1").boundingBox();
-        assert(picker && title && title.x + title.width <= picker.x, theme);
-        const board = await page.locator("#board").boundingBox();
-        const action = await page.locator("#new-game").boundingBox();
-        assert(board && action && board.y + board.height <= action.y, theme);
-      }
+    // When the player starts a game and drops a token from the keyboard.
+    await page.locator("#new-game").click();
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("Enter");
+    await waitForStatus("Your turn");
+
+    // Then the board shows both moves and the page does not scroll sideways.
+    assert.equal(await page.locator(".cell.player, .cell.ai").count(), 2, `at ${width}px`);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `at ${width}px`);
+    // And, at phone width, the colour-mode toggle clears the title and the board sits above New Game.
+    if (width === 390) {
+      const toggle = await page.locator("#mode-toggle").boundingBox();
+      const title = await page.locator("h1").boundingBox();
+      assert(toggle && title && title.x + title.width <= toggle.x);
+      const board = await page.locator("#board").boundingBox();
+      const action = await page.locator("#new-game").boundingBox();
+      assert(board && action && board.y + board.height <= action.y);
     }
   }
-  assert.equal(themes.length, 8);
 });
 
-// Debug must fit on the laptop that first showed the overflow, at 100% and
-// 110% zoom. On 1366x768 a long Debug value can wrap and need a short scroll.
+test("the colour mode follows the system setting until the player picks one", async () => {
+  for (const colorScheme of ["light", "dark"] as const) {
+    // Given a first visit from a system set to light or dark.
+    const context = await browser.newContext({ colorScheme });
+    try {
+      const visitor = await context.newPage();
+
+      // When the game opens.
+      await visitor.goto(baseURL);
+      await visitor.locator(".cell").last().waitFor();
+
+      // Then the page uses the system mode and the matching button is pressed.
+      assert.equal(await visitor.evaluate(() => document.documentElement.dataset.mode), colorScheme);
+      assert.equal(await visitor.locator('#mode-toggle [aria-pressed="true"]').getAttribute("data-mode"), colorScheme);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
+test("a picked colour mode overrides the system setting and survives a reload", async () => {
+  // Given a first visit from a system set to dark.
+  const context = await browser.newContext({ colorScheme: "dark" });
+  try {
+    const visitor = await context.newPage();
+    await visitor.goto(baseURL);
+    await visitor.locator(".cell").last().waitFor();
+    const darkText = await visitor.evaluate(() => getComputedStyle(document.body).color);
+
+    // When the player picks Light and reloads the page.
+    await visitor.locator('#mode-toggle [data-mode="light"]').click();
+    await visitor.reload();
+    await visitor.locator(".cell").last().waitFor();
+
+    // Then the page stays light with Light pressed.
+    assert.equal(await visitor.evaluate(() => document.documentElement.dataset.mode), "light");
+    assert.equal(await visitor.locator('#mode-toggle [aria-pressed="true"]').getAttribute("data-mode"), "light");
+    // And the light colours apply.
+    assert.equal(await visitor.evaluate(() => getComputedStyle(document.body).color), "rgb(29, 35, 64)");
+    assert.notEqual(darkText, "rgb(29, 35, 64)");
+  } finally {
+    await context.close();
+  }
+});
+
+// 1730x857 is the 1903x943 laptop that first showed the overflow, at 110% zoom.
 const laptops = [
-  { width: 1366, height: 768, debugFits: false },
-  { width: 1730, height: 857, debugFits: true },
-  { width: 1903, height: 943, debugFits: true },
+  { width: 1366, height: 768 },
+  { width: 1730, height: 857 },
+  { width: 1903, height: 943 },
 ];
 
-for (const { width, height, debugFits } of laptops) {
-  test(`every theme fits the board beside the sidebar at ${width}x${height}`, async () => {
-    for (const theme of ["modern", "arcade", "terminal", "neon", "paper", "midnight", "sunset", "hacker"]) {
-      // Given a laptop screen, a theme, and an untimed depth-four game with Debug open.
-      await page.setViewportSize({ width, height });
-      await page.goto(`${baseURL}${theme}.html`);
-      await page.locator(".cell").last().waitFor();
-      await page.locator("#depth").selectOption("4");
-      await page.locator("#search-time-limit").uncheck();
-      await page.locator("#debug-mode").check();
-      await page.locator("#new-game").click();
+for (const { width, height } of laptops) {
+  test(`the board and a filled Debug panel fit side by side at ${width}x${height}`, async () => {
+    // Given a laptop screen and an untimed depth-four game with Debug open.
+    await page.setViewportSize({ width, height });
+    await openGame();
+    await page.locator("#depth").selectOption("4");
+    await page.locator("#search-time-limit").uncheck();
+    await page.locator("#debug-mode").check();
+    await page.locator("#new-game").click();
 
-      // When the player moves and the AI answers.
-      await waitForStatus("Your turn");
-      await page.keyboard.press("4");
-      await waitForStatus("Your turn");
+    // When the player moves and the AI answers.
+    await waitForStatus("Your turn");
+    await page.keyboard.press("4");
+    await waitForStatus("Your turn");
 
-      // Then the whole board and the status are on screen without scrolling.
-      const layout = await page.evaluate(() => {
-        const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
-        return {
-          board: box("#board"),
-          columns: box(".columns"),
-          controls: box(".controls"),
-          status: box("#status"),
-          debug: box("#debug-panel"),
-          menu: box(".theme-select"),
-          content: [".board-wrapper, .board-container", "header", ".controls", "#status", ".legend", "#debug-panel"]
-            .map(box),
-          scrollWidth: document.documentElement.scrollWidth,
-        };
-      });
-      assert(layout.board.top >= 0 && layout.columns.bottom <= height, `Board is off screen in ${theme}`);
-      assert(layout.status.bottom <= height, `Status is off screen in ${theme}`);
-      // And the board stays large and sits to the left of the controls.
-      assert(layout.board.height >= height * 0.6, `Board is only ${Math.round(layout.board.height)}px tall in ${theme}`);
-      assert(layout.board.right <= layout.controls.left, `Board is not beside the controls in ${theme}`);
-      // And the page does not scroll sideways.
-      assert(layout.scrollWidth <= width, `Page scrolls sideways in ${theme}`);
-      // And the fixed theme menu covers none of the game content.
-      const { menu } = layout;
-      const covered = layout.content.some(box =>
-        box.left < menu.right && box.right > menu.left && box.top < menu.bottom && box.bottom > menu.top);
-      assert(!covered, `Theme menu covers content in ${theme}`);
-      // And, on the larger laptop, the filled Debug panel is on screen too.
-      if (debugFits) assert(layout.debug.bottom <= height, `Debug is off screen in ${theme}`);
-    }
+    // Then the whole board, the status, and the filled Debug panel are on screen without scrolling.
+    const layout = await page.evaluate(() => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+      return {
+        board: box("#board"),
+        columns: box(".columns"),
+        controls: box(".controls"),
+        status: box("#status"),
+        debug: box("#debug-panel"),
+        menu: box("#mode-toggle"),
+        content: [".board-wrapper", "header", ".controls", "#status", ".legend", "#debug-panel"].map(box),
+        scrollWidth: document.documentElement.scrollWidth,
+      };
+    });
+    assert(layout.board.top >= 0 && layout.columns.bottom <= height, "Board is off screen");
+    assert(layout.status.bottom <= height, "Status is off screen");
+    assert(layout.debug.bottom <= height, "Debug is off screen");
+    // And the board stays large and sits to the left of the controls.
+    assert(layout.board.height >= height * 0.6, `Board is only ${Math.round(layout.board.height)}px tall`);
+    assert(layout.board.right <= layout.controls.left, "Board is not beside the controls");
+    // And the page does not scroll sideways.
+    assert(layout.scrollWidth <= width, "Page scrolls sideways");
+    // And the fixed colour-mode toggle covers none of the game content.
+    const { menu } = layout;
+    const covered = layout.content.some(box =>
+      box.left < menu.right && box.right > menu.left && box.top < menu.bottom && box.bottom > menu.top);
+    assert(!covered, "Colour-mode toggle covers content");
   });
 }
 
-test("Sunset shows long score bounds without truncating them in the desktop sidebar", async () => {
+test("Debug shows long score bounds without truncating them in the desktop sidebar", async () => {
   // Given Debug open in the desktop sidebar and an untimed depth-three game.
   await page.setViewportSize({ width: 1366, height: 768 });
-  await page.goto(baseURL + "sunset.html");
-  await page.locator(".cell").last().waitFor();
+  await openGame();
   await page.locator("#depth").selectOption("3");
   await page.locator("#search-time-limit").uncheck();
   await page.locator("#debug-mode").check();
@@ -376,29 +407,26 @@ test("mobile Debug stays open and shows the scores for the next completed move",
   assert.match(await page.locator("#dbg-round-trip").innerText(), /^\d+\.\d ms$/);
 });
 
-test("desktop players can scroll to the timing rows in Hacker and Midnight", async () => {
-  // Given desktop viewports too short for Debug in the two themes that use fixed backgrounds.
+test("desktop players can scroll to the timing rows on a short screen", async () => {
+  // Given a desktop viewport too short for the sidebar with Debug open.
   await page.setViewportSize({ width: 1366, height: 600 });
-  for (const theme of ["hacker", "midnight"]) {
-    await page.goto(baseURL + theme + ".html");
-    await page.locator(".cell").last().waitFor();
-    await page.locator("#debug-mode").check();
+  await openGame();
+  await page.locator("#debug-mode").check();
 
-    // When the player scrolls down to see Debug.
-    await page.mouse.wheel(0, 700);
+  // When the player scrolls down to see Debug.
+  await page.mouse.wheel(0, 700);
 
-    // Then the round-trip row is inside the viewport.
-    await page.waitForFunction(() => {
-      const row = document.querySelector("#dbg-round-trip")?.getBoundingClientRect();
-      return row && row.top >= 0 && row.bottom <= innerHeight && window.scrollY > 0;
-    });
-  }
+  // Then the round-trip row is inside the viewport.
+  await page.waitForFunction(() => {
+    const row = document.querySelector("#dbg-round-trip")?.getBoundingClientRect();
+    return row && row.top >= 0 && row.bottom <= innerHeight && window.scrollY > 0;
+  });
 });
 
-test("Terminal shows long score bounds without truncating them on a phone", async () => {
-  // Given AI Debug open in Terminal at phone width and depth three.
+test("Debug shows long score bounds without truncating them on a phone", async () => {
+  // Given AI Debug open at phone width and depth three.
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(baseURL + "terminal.html");
+  await openGame();
   await page.locator("#game-settings-toggle").click();
   await page.locator("#depth").selectOption("3");
   await page.locator("#game-settings-toggle").click();
@@ -476,14 +504,14 @@ test("a forced desktop viewport on a phone fills the screen without moving the c
     hasTouch: true,
   });
   try {
-    await phone.route("**/sunset.html", async route => {
+    await phone.route(baseURL, async route => {
       const response = await route.fetch();
       const body = (await response.text()).replace("width=device-width, initial-scale=1.0", "width=980");
       await route.fulfill({ response, body });
     });
 
     // When the desktop layout opens.
-    await phone.goto(baseURL + "sunset.html");
+    await phone.goto(baseURL);
     await phone.locator(".cell").last().waitFor();
 
     // Then the board occupies most of the visible width, below the game controls.
