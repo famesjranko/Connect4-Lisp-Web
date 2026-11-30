@@ -381,10 +381,63 @@ test("Debug shows long score bounds without truncating them in the desktop sideb
   }
   await waitForStatus("Your turn");
 
-  // Then the terminal-score bound and the other column scores fit their cells.
-  const scores = page.locator("#dbg-scores .score");
+  // Then the terminal-score bound and the other column scores fit their cells in Debug and the strip.
+  const scores = page.locator("#dbg-scores .score, .ai-score");
   assert((await scores.allInnerTexts()).includes("≤-50k"));
   assert(await scores.evaluateAll(fields => fields.every(field => field.scrollWidth <= field.clientWidth)));
+});
+
+async function playToMixedScores(): Promise<void> {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await openGame();
+  await page.locator("#depth").selectOption("3");
+  await page.locator("#search-time-limit").uncheck();
+  await page.locator("#new-game").click();
+  for (const key of "317544") {
+    await waitForStatus("Your turn");
+    await page.keyboard.press(key);
+  }
+  await waitForStatus("Your turn");
+}
+
+test("the strip under the board shows the AI's last scores with Debug closed", async () => {
+  // Given a depth-three game with Debug closed.
+  // When the player reaches a position where the AI's column scores differ.
+  await playToMixedScores();
+
+  // Then the strip is visible while Debug stays hidden.
+  assert.equal(await page.locator("#debug-panel").isVisible(), false);
+  assert.equal(await page.locator("#ai-strip-scores").isVisible(), true);
+  // And the strip shows the same seven scores as Debug.
+  const strip = await page.locator(".ai-score").allTextContents();
+  assert.deepEqual(strip, await page.locator("#dbg-scores .score").allTextContents());
+  assert(strip.includes("≤-50k"));
+  // And it highlights the column the AI chose.
+  const chosen = Number((await page.locator("#dbg-chose").textContent())?.replace("Column ", ""));
+  assert.equal(await page.locator(".ai-score.best").count(), 1);
+  assert.equal(await page.locator(".ai-score").nth(chosen - 1).evaluate(field => field.classList.contains("best")), true);
+});
+
+test("scores show green when positive and red when negative", async () => {
+  // Given dark mode and a depth-three game.
+  await page.emulateMedia({ colorScheme: "dark" });
+  try {
+    // When the player reaches a position with positive and negative scores and opens Debug.
+    await playToMixedScores();
+    await page.locator("#debug-mode").check();
+
+    // Then each score except the AI's choice is green above zero and red below it, in the strip and Debug.
+    const colours = await page.locator("#dbg-scores .score, .ai-score").evaluateAll(fields => fields
+      .filter(field => !field.classList.contains("best"))
+      .map(field => [field.textContent ?? "", getComputedStyle(field).color] as const));
+    const negative = colours.filter(([text]) => /^≤?-/.test(text));
+    const positive = colours.filter(([text]) => /^≤?[1-9]/.test(text));
+    assert(negative.length > 0 && positive.length > 0, "Expected both positive and negative scores");
+    for (const [text, colour] of negative) assert.equal(colour, "rgb(248, 113, 113)", `${text} is not red`);
+    for (const [text, colour] of positive) assert.equal(colour, "rgb(74, 222, 128)", `${text} is not green`);
+  } finally {
+    await page.emulateMedia({ colorScheme: null });
+  }
 });
 
 test("mobile Debug stays open and shows the scores for the next completed move", async () => {
@@ -440,8 +493,8 @@ test("Debug shows long score bounds without truncating them on a phone", async (
   }
   await waitForStatus("Your turn");
 
-  // Then the terminal-score bounds and the other column scores fit their cells.
-  const scores = page.locator("#dbg-scores .score");
+  // Then the terminal-score bound and the other column scores fit their cells in Debug and the strip.
+  const scores = page.locator("#dbg-scores .score, .ai-score");
   assert((await scores.allInnerTexts()).includes("≤-50k"));
   assert(await scores.evaluateAll(fields => fields.every(field => field.scrollWidth <= field.clientWidth)));
 });

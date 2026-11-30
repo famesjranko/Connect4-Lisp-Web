@@ -401,7 +401,8 @@ h1 {
 }
 
 .board,
-.columns {
+.columns,
+.ai-strip-scores {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 10px;
@@ -481,6 +482,38 @@ h1 {
 .col-num[aria-disabled="true"] {
   cursor: default;
 }
+
+/* The board frame is dark in both modes, so the strip keeps the dark-mode
+   score colours. */
+.ai-strip {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.ai-strip-caption {
+  margin-bottom: 4px;
+  text-align: center;
+  font-size: .62rem;
+  letter-spacing: .04em;
+  color: rgba(255, 245, 240, .5);
+}
+
+.ai-score {
+  min-width: 0;
+  overflow: hidden;
+  text-align: center;
+  font-family: monospace;
+  font-size: .72rem;
+  font-weight: 700;
+  color: rgba(255, 245, 240, .75);
+  white-space: nowrap;
+}
+
+.ai-score.pos { color: #4ade80; }
+.ai-score.neg { color: #f87171; }
+.ai-score.best { color: #fbbf24; }
+.ai-score.x { opacity: .3; }
 
 /* Status */
 .status-bar {
@@ -725,7 +758,7 @@ footer {
     --sidebar-width: 360px;
     /* Space around the board cells: page padding, the board frame, column
        numbers, and the sidebar gap. */
-    --board-chrome-block: 140px;
+    --board-chrome-block: 176px;
     --board-chrome-inline: 160px;
     --menu-clearance: 0px;
   }
@@ -760,7 +793,8 @@ footer {
   }
 
   .board,
-  .columns {
+  .columns,
+  .ai-strip-scores {
     inline-size: min(
       800px,
       calc((100dvh - var(--board-chrome-block)) * 7 / 6),
@@ -794,35 +828,10 @@ footer {
     margin-block: 14px 4px;
   }
 
-  /* Debug shares the sidebar height with the controls, so its label and
-     value pairs become three tiles per row. */
   .debug-panel {
     grid-area: debug;
     margin: 12px 0 0;
     padding: 12px 14px;
-  }
-
-  .debug-stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4px;
-  }
-
-  .debug-stats .debug-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    margin: 0;
-    padding: 6px 8px;
-  }
-
-  .debug-stats .debug-row span:first-child {
-    font-size: .68rem;
-  }
-
-  .debug-stats .debug-row span:last-child {
-    font-size: .85rem;
-    text-align: start;
   }
 
   /* Seven score cells share the sidebar width. Bounds such as "≤-50k"
@@ -866,6 +875,34 @@ footer {
   footer .keys::before {
     content: "";
     display: block;
+  }
+}
+
+/* In the desktop sidebar and on phones Debug shares the height with the
+   board and controls, so its label and value pairs become three tiles per
+   row. */
+@media (max-width: 600px), (min-width: 900px) and (orientation: landscape) {
+  .debug-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .debug-stats .debug-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin: 0;
+    padding: 6px 8px;
+  }
+
+  .debug-stats .debug-row span:first-child {
+    font-size: .68rem;
+  }
+
+  .debug-stats .debug-row span:last-child {
+    font-size: .85rem;
+    text-align: start;
   }
 }
 
@@ -1047,22 +1084,52 @@ footer {
     margin-block: 8px 0;
   }
 
+  /* Debug opens below the controls, so it stays short enough to read
+     without much scrolling. The status bar already shows the position
+     count. */
   .debug-panel {
     order: 5;
     margin-block-start: 8px;
-    padding-inline: 10px;
+    padding: 8px 10px;
+  }
+
+  .debug-stats .debug-row {
+    gap: 1px;
+    padding: 4px 6px;
+    font-size: .78rem;
+  }
+
+  .debug-stats .debug-row span:first-child {
+    font-size: .62rem;
   }
 
   .debug-scores {
     gap: 3px;
+    margin: 6px 0;
   }
 
   .debug-col {
-    padding-inline: 1px;
+    padding: 4px 1px;
   }
 
-  .debug-col .score {
+  .debug-col .num {
+    margin-bottom: 1px;
+    font-size: .62rem;
+  }
+
+  .debug-col .score,
+  .ai-score {
     font-size: clamp(.55rem, 2.35vw, .8rem);
+  }
+
+  #dbg-bound-note,
+  .debug-evaluations {
+    display: none;
+  }
+
+  .debug-chose {
+    padding: 2px 0 6px;
+    font-size: .8rem;
   }
 
   footer {

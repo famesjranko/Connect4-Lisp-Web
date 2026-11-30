@@ -70,7 +70,12 @@ then for an opponent win it can block. It takes the first applicable move
 in centre-first order and skips depth search. Debug shows the reason and
 displays a dash for the completed depth. For searched moves, Debug shows column
 scores, the chosen move, completed depth, and timings. A score marked `≤`
-is an upper bound from a pruned search.
+is an upper bound from a pruned search. Positive scores are green and
+negative scores are red.
+
+A strip under the board always shows the column scores from the AI's last
+move and highlights the column it chose. On a phone, Debug shows its
+values as small tiles to keep the panel short.
 
 ## Source map
 
@@ -103,8 +108,8 @@ npm --prefix browser run check
 The Chromium suite serves the build under a URL subpath. It plays a win and
 draw from the keyboard, plays at 1366 px and 390 px, and tests
 computer-first play, reset, and retry after a worker load failure. It
-checks the colour mode, and that the board and a filled Debug panel fit
-side by side on laptop screens.
+checks the colour mode, the score strip and its colours, and that the
+board and a filled Debug panel fit side by side on laptop screens.
 It also checks the phone layout and the Debug output for an immediate block.
 The CPU checks compare fixed-depth search with the saved sequential Lisp
 fixture and seeded corpus.
