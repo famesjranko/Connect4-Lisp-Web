@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- Source for assets/og-image.jpg. Run `npm run og-image` to render it. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+/* Colours and the board come from assets/game.css, dark mode. */
+:root {
+  --navy: #1d2340;
+  --text: #fff5f0;
+  --dim: rgba(255, 245, 240, .62);
+  --orange: #ff7e5f;
+  --pink: #feb47b;
+  --coral: #ff6b6b;
+  --grad: linear-gradient(135deg, var(--orange), var(--pink), var(--coral));
+  --cell: 58px;
+  --gap: 10px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body {
+  position: relative;
+  font-family: Quicksand, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, #1a1a2e, #16213e);
+}
+.glow { position: absolute; border-radius: 50%; filter: blur(80px); }
+.glow.warm { left: 640px; top: 40px; width: 560px; height: 560px; background: rgba(255, 126, 95, .28); }
+.glow.coral { left: -160px; top: 380px; width: 420px; height: 420px; background: rgba(255, 107, 107, .12); }
+
+.left {
+  position: absolute; left: 70px; top: 0; bottom: 0;
+  display: flex; flex-direction: column; justify-content: center; gap: 22px;
+}
+.logo { inline-size: 84px; block-size: 84px; }
+.title {
+  font-size: 84px; font-weight: 700; letter-spacing: 3px; line-height: 1; white-space: nowrap;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 14px rgba(255, 126, 95, .45));
+}
+.sub { font: 500 21px ui-monospace, 'DejaVu Sans Mono', monospace; letter-spacing: .5px; color: var(--dim); }
+
+.wrap {
+  position: absolute; right: 64px; top: 50%; transform: translateY(-50%);
+  padding: 18px; border-radius: 26px; border: 1px solid rgba(255, 255, 255, .15);
+  background: rgba(255, 255, 255, .07); box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+}
+.board, .cols { display: grid; grid-template-columns: repeat(7, var(--cell)); gap: var(--gap); }
+.cell {
+  inline-size: var(--cell); block-size: var(--cell); border-radius: 50%;
+  background: rgba(0, 0, 0, .22); border: 1px solid rgba(255, 255, 255, .1);
+}
+.P {
+  border-color: var(--coral); background: linear-gradient(135deg, var(--coral), #ff5252);
+  box-shadow: 0 4px 18px rgba(255, 107, 107, .45), inset 0 -4px 7px rgba(0, 0, 0, .22);
+}
+.A {
+  border-color: var(--orange); background: linear-gradient(135deg, var(--pink), var(--orange));
+  box-shadow: 0 4px 18px rgba(255, 126, 95, .4), inset 0 -4px 7px rgba(0, 0, 0, .22);
+}
+.W {
+  outline: 4px solid rgba(255, 245, 240, .92); outline-offset: 3px;
+  box-shadow: 0 0 34px rgba(254, 180, 123, .85), inset 0 -4px 7px rgba(0, 0, 0, .22);
+}
+.cols { margin-top: 10px; text-align: center; font-weight: 600; font-size: 15px; color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="glow warm"></div>
+<div class="glow coral"></div>
+<div class="left">
+  <img class="logo" src="../assets/favicon.svg" alt="">
+  <div class="title">CONNECT 4</div>
+  <div class="sub">alpha-beta search · depth 1–11</div>
+</div>
+<div class="wrap">
+  <div class="board" id="board"></div>
+  <div class="cols"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+</div>
+<script>
+// Top row first. A is the computer, P the player, and lower case marks the
+// winning four. The position is reachable: the player moved first, and the
+// computer's diagonal ends the game.
+const position = [
+  ".......",
+  ".......",
+  "...a...",
+  "..aP...",
+  ".aPPP..",
+  "aPPAPAA",
+];
+const board = document.getElementById("board");
+for (const piece of position.join("")) {
+  const cell = document.createElement("div");
+  cell.className = "cell";
+  if (piece !== ".") cell.classList.add(piece.toUpperCase());
+  if (piece === "a" || piece === "p") cell.classList.add("W");
+  board.append(cell);
+}
+</script>
+</body>
+</html>

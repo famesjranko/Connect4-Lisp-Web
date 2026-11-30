@@ -14,9 +14,15 @@ root or mount it under a path such as `/games/connect4/`. Serve `.js` files
 as JavaScript and `.woff2` files as `font/woff2`. Open the HTTP URL in a
 browser that supports module workers. The entry point is `index.html`.
 The build copies [assets/](assets/) and adds the compiled JavaScript. The
-assets are the page, its stylesheet, the Latin Quicksand webfont, and a
-Cloudflare `_redirects` file that sends the old theme URLs, such as
-`/neon`, to the game.
+assets are the page, its stylesheet, the Latin Quicksand webfont, the
+favicon, the link preview image, and a Cloudflare `_redirects` file that
+sends the old theme URLs, such as `/neon`, to the game.
+
+The link preview image, `assets/og-image.jpg`, is rendered from
+[og/og-image.html](og/og-image.html). After you change that page, run
+`npm --prefix browser run og-image` and commit the new JPEG. The page's
+`og:image` URL points at the production domain, so pull request previews
+show the production image.
 
 ## Cloudflare Pages deployments
 
