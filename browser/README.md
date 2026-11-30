@@ -18,9 +18,9 @@ assets are the page, its stylesheet, the Latin Quicksand webfont, the
 favicon, the link preview image, and a Cloudflare `_redirects` file that
 sends the old theme URLs, such as `/neon`, to the game.
 
-The link preview image, `assets/og-image.png`, is rendered from
+The link preview image, `assets/og-image.jpg`, is rendered from
 [og/og-image.html](og/og-image.html). After you change that page, run
-`npm --prefix browser run og-image` and commit the new PNG. The page's
+`npm --prefix browser run og-image` and commit the new JPEG. The page's
 `og:image` URL points at the production domain, so pull request previews
 show the production image.
 
