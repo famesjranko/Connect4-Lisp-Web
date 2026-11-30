@@ -313,6 +313,45 @@ test("a picked colour mode overrides the system setting and survives a reload", 
   }
 });
 
+test("text on the orange buttons meets 4.5:1 contrast in both colour modes", async () => {
+  for (const colorScheme of ["light", "dark"] as const) {
+    // Given the game in light or dark mode.
+    const context = await browser.newContext({ colorScheme });
+    try {
+      const visitor = await context.newPage();
+      await visitor.goto(baseURL);
+      await visitor.locator(".cell").last().waitFor();
+
+      // When the contrast of each button's text against every colour of its gradient is measured.
+      const ratios = await visitor.locator('#new-game, #mode-toggle [aria-pressed="true"]').evaluateAll(buttons => {
+        const channels = (colour: string) => colour.match(/[\d.]+/g)!.slice(0, 3).map(Number);
+        const luminance = (colour: string) => {
+          const [r, g, b] = channels(colour).map(value => {
+            const c = value / 255;
+            return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+        };
+        return buttons.map(button => {
+          const style = getComputedStyle(button);
+          const stops = style.backgroundImage.match(/rgba?\([^)]+\)/g) ?? [];
+          const text = luminance(style.color);
+          return Math.min(...stops.map(stop => {
+            const [light, dark] = [text, luminance(stop)].sort((a, b) => b - a);
+            return (light! + 0.05) / (dark! + 0.05);
+          }));
+        });
+      });
+
+      // Then both buttons reach at least 4.5:1 on every gradient colour.
+      assert.equal(ratios.length, 2);
+      for (const ratio of ratios) assert(ratio >= 4.5, `Contrast ${ratio.toFixed(2)}:1 in ${colorScheme} mode`);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
 // 1730x857 is the 1903x943 laptop that first showed the overflow, at 110% zoom.
 const laptops = [
   { width: 1366, height: 768 },

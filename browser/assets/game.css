@@ -13,6 +13,9 @@
   --pink: #feb47b;
   --coral: #ff6b6b;
   --warm-glow: rgba(255, 126, 95, .4);
+  /* Text on the orange gradients. White reads at under 3:1 there; this
+     navy reads at 5.5:1 or better in both modes. */
+  --on-accent: #1d2340;
   --track: rgba(255, 255, 255, .1);
   --field: rgba(255, 255, 255, .1);
   --option-bg: #1a1a2e;
@@ -169,7 +172,7 @@ h1 {
 
 .mode-toggle button[aria-pressed="true"] {
   background: linear-gradient(135deg, var(--orange), var(--pink));
-  color: #fff;
+  color: var(--on-accent);
 }
 
 /* Controls */
@@ -186,7 +189,7 @@ h1 {
   border: none;
   border-radius: 30px;
   background: linear-gradient(135deg, var(--orange), var(--pink));
-  color: white;
+  color: var(--on-accent);
   font-family: 'Quicksand', sans-serif;
   font-size: .85rem;
   font-weight: 600;
