@@ -275,6 +275,64 @@ test("every theme can be opened and played at desktop and phone widths", async (
   assert.equal(themes.length, 8);
 });
 
+// Debug must fit on the laptop that first showed the overflow, at 100% and
+// 110% zoom. On 1366x768 a long Debug value can wrap and need a short scroll.
+const laptops = [
+  { width: 1366, height: 768, debugFits: false },
+  { width: 1730, height: 857, debugFits: true },
+  { width: 1903, height: 943, debugFits: true },
+];
+
+for (const { width, height, debugFits } of laptops) {
+  test(`every theme fits the board beside the sidebar at ${width}x${height}`, async () => {
+    for (const theme of ["modern", "arcade", "terminal", "neon", "paper", "midnight", "sunset", "hacker"]) {
+      // Given a laptop screen, a theme, and an untimed depth-four game with Debug open.
+      await page.setViewportSize({ width, height });
+      await page.goto(`${baseURL}${theme}.html`);
+      await page.locator(".cell").last().waitFor();
+      await page.locator("#depth").selectOption("4");
+      await page.locator("#search-time-limit").uncheck();
+      await page.locator("#debug-mode").check();
+      await page.locator("#new-game").click();
+
+      // When the player moves and the AI answers.
+      await waitForStatus("Your turn");
+      await page.keyboard.press("4");
+      await waitForStatus("Your turn");
+
+      // Then the whole board and the status are on screen without scrolling.
+      const layout = await page.evaluate(() => {
+        const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+        return {
+          board: box("#board"),
+          columns: box(".columns"),
+          controls: box(".controls"),
+          status: box("#status"),
+          debug: box("#debug-panel"),
+          menu: box(".theme-select"),
+          content: [".board-wrapper, .board-container", "header", ".controls", "#status", ".legend", "#debug-panel"]
+            .map(box),
+          scrollWidth: document.documentElement.scrollWidth,
+        };
+      });
+      assert(layout.board.top >= 0 && layout.columns.bottom <= height, `Board is off screen in ${theme}`);
+      assert(layout.status.bottom <= height, `Status is off screen in ${theme}`);
+      // And the board stays large and sits to the left of the controls.
+      assert(layout.board.height >= height * 0.6, `Board is only ${Math.round(layout.board.height)}px tall in ${theme}`);
+      assert(layout.board.right <= layout.controls.left, `Board is not beside the controls in ${theme}`);
+      // And the page does not scroll sideways.
+      assert(layout.scrollWidth <= width, `Page scrolls sideways in ${theme}`);
+      // And the fixed theme menu covers none of the game content.
+      const { menu } = layout;
+      const covered = layout.content.some(box =>
+        box.left < menu.right && box.right > menu.left && box.top < menu.bottom && box.bottom > menu.top);
+      assert(!covered, `Theme menu covers content in ${theme}`);
+      // And, on the larger laptop, the filled Debug panel is on screen too.
+      if (debugFits) assert(layout.debug.bottom <= height, `Debug is off screen in ${theme}`);
+    }
+  });
+}
+
 test("mobile Debug stays open and shows the scores for the next completed move", async () => {
   // Given a phone-width game with Debug open while settings remain collapsed.
   await page.setViewportSize({ width: 390, height: 844 });
@@ -296,8 +354,8 @@ test("mobile Debug stays open and shows the scores for the next completed move",
 });
 
 test("desktop players can scroll to the timing rows in Hacker and Midnight", async () => {
-  // Given short desktop viewports in the two themes that use fixed backgrounds.
-  await page.setViewportSize({ width: 1366, height: 768 });
+  // Given desktop viewports too short for Debug in the two themes that use fixed backgrounds.
+  await page.setViewportSize({ width: 1366, height: 600 });
   for (const theme of ["hacker", "midnight"]) {
     await page.goto(baseURL + theme + ".html");
     await page.locator(".cell").last().waitFor();

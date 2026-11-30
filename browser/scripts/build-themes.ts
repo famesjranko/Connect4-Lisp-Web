@@ -4,9 +4,12 @@ const themeSource = new URL("../../static/", import.meta.url);
 const output = new URL("../../dist/browser/", import.meta.url);
 const themes = ["modern", "arcade", "terminal", "neon", "paper", "midnight", "sunset", "hacker"];
 
-const debugTiming = `<div class="debug-row"><span>Search time:</span><span id="dbg-time">—</span></div>
+// Debug label and value pairs are grouped so wide layouts can show them as tiles.
+const debugTiming = `<div class="debug-stats">
+            <div class="debug-row"><span>Search time:</span><span id="dbg-time">—</span></div>
             <div class="debug-row"><span>Round trip:</span><span id="dbg-round-trip">—</span></div>
-            <div class="debug-row"><span>Completion:</span><span id="dbg-reason">—</span></div>`;
+            <div class="debug-row"><span>Completion:</span><span id="dbg-reason">—</span></div>
+            </div>`;
 
 const mobileControls = `<button type="button" class="btn mobile-only" id="restart-game" hidden>New Game</button>
             $1
@@ -21,13 +24,16 @@ function replaceOne(html: string, pattern: RegExp, replacement: string): string 
 
 function adaptTheme(source: string, theme: string): string {
   // These hooks are shared by the existing server pages. Keep their layout and CSS.
-  let html = replaceOne(source, /<script src="game-client\.js"><\/script>/g, '<script type="module" src="./ui/game-page.js"></script>');
+  let html = replaceOne(source, /<html lang="en">/g, `<html lang="en" data-theme="${theme}">`);
+  html = replaceOne(html, /<script src="game-client\.js"><\/script>/g, '<script type="module" src="./ui/game-page.js"></script>');
   html = replaceOne(html, /<link href="https:\/\/fonts\.googleapis\.com\/[^"]+" rel="stylesheet">/g, '<link href="./fonts/themes.css" rel="stylesheet">');
   html = replaceOne(html, /<div class="slot-indicator">\s*<span[^>]+>[^<]+<\/span>\s*<button[^>]+>[^<]+<\/button>\s*<\/div>/g, "");
   html = replaceOne(html, /<span class="status" id="status">/g, '<span class="status" id="status" role="status">');
   html = replaceOne(html, /<span class="stats" id="stats"><\/span>/g,
     '<span class="stats" id="stats"></span>\n            <button type="button" class="btn" id="retry-search" hidden>Retry</button>');
   html = replaceOne(html, /<span>Depth:<\/span>(<span id="dbg-depth">)/g, '<span>Completed depth:</span>$1');
+  html = replaceOne(html, /(<div class="debug-row"><span>Completed depth:[\s\S]*?<span id="dbg-block">[^<]*<\/span><\/div>)/g,
+    '<div class="debug-stats">\n            $1\n            </div>');
   html = replaceOne(html, /(<div class="debug-chose">[^\n]+<\/div>)/g,
     `<p id="dbg-bound-note" hidden>≤ means the score may be lower.</p>\n            $1\n            ${debugTiming}`);
   html = replaceOne(html, /(<button class="btn" id="new-game">[^<]+<\/button>)/g, mobileControls);

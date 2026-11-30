@@ -45,10 +45,12 @@ summary has the Pages URL.
 
 ## Gameplay and search
 
-On a phone the board appears above the controls. Open Game settings to
-choose the first player and search depth. AI Debug opens separately and
-stays open across moves. On desktop, use the Debug checkbox. The controls
-include New Game and Resign. Press N to start a new game from the keyboard.
+On a wide landscape screen the board is on the left and the controls,
+status, and Debug are in a sidebar on the right. On a phone the board
+appears above the controls. Open Game settings to choose the first player
+and search depth. AI Debug opens separately and stays open across moves.
+On desktop, use the Debug checkbox. The controls include New Game and
+Resign. Press N to start a new game from the keyboard.
 
 The depth selector defaults to 10 and goes up to 11. Time limit is on by
 default and sets a 3-second search budget per AI move. With the limit on,

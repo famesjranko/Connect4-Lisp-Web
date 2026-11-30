@@ -22,7 +22,7 @@ body {
 
 /* Requesting a desktop site on a phone can expose a wide layout viewport.
    Keep the desktop control order but use more of that width on touch screens. */
-@media (min-width: 601px) and (max-width: 1100px) and (hover: none) and (pointer: coarse) {
+@media (min-width: 601px) and (max-width: 1100px) and (orientation: portrait) and (hover: none) and (pointer: coarse) {
   html {
     font-size: clamp(16px, 3vw, 28px);
   }
@@ -36,6 +36,185 @@ body {
     max-inline-size: clamp(460px, 80vh, 920px);
   }
 
+}
+
+/* A single column cannot fit a playable board, the controls, and Debug in a
+   laptop viewport. Wide landscape screens put the board on the left at full
+   height and stack everything else in a sidebar. Portrait screens keep the
+   single column, including phones that request the desktop site. */
+@media (min-width: 900px) and (orientation: landscape) {
+  :root {
+    --sidebar-width: 360px;
+    /* Space around the board cells: page padding, the board frame, column
+       numbers, and the sidebar gap. Sized for the deepest theme frames
+       (Hacker's banner, Terminal's window, Paper's sheet) so every theme fits. */
+    --board-chrome-block: 165px;
+    --board-chrome-inline: 220px;
+    --menu-clearance: 0px;
+  }
+
+  .container {
+    max-inline-size: none;
+    inline-size: auto;
+  }
+
+  :is(.container:not(:has(.terminal-body)), .terminal-body) {
+    display: grid;
+    grid-template-columns: auto var(--sidebar-width);
+    /* The two flexible rows centre the sidebar stack beside the board and
+       keep the footer at the bottom. */
+    grid-template-rows: auto minmax(var(--menu-clearance), 1fr) repeat(5, auto) 1fr auto;
+    grid-template-areas:
+      "banner banner"
+      "board ."
+      "board header"
+      "board controls"
+      "board status"
+      "board legend"
+      "board debug"
+      "board ."
+      "board footer";
+    column-gap: 36px;
+    align-items: start;
+  }
+
+  /* Hacker draws a banner above the page. Keep it above both columns. */
+  [data-theme="hacker"] .container::before {
+    grid-area: banner;
+  }
+
+  /* Start, not centre: with Debug open the sidebar can be taller than the
+     screen, and a centred board would then slide below the fold. */
+  :is(.board-wrapper, .board-container) {
+    grid-area: board;
+    align-self: start;
+    margin: 0;
+  }
+
+  .board,
+  .columns {
+    inline-size: min(
+      800px,
+      calc((100dvh - var(--board-chrome-block)) * 7 / 6),
+      calc(100vw - var(--sidebar-width) - var(--board-chrome-inline))
+    );
+  }
+
+  header {
+    grid-area: header;
+    margin-block: 0 26px;
+  }
+
+  .controls {
+    grid-area: controls;
+    gap: 14px;
+    margin-block: 0 18px;
+  }
+
+  /* Some themes put New Game beside the settings. The sidebar is too narrow
+     for that, so stack them. */
+  .controls,
+  .controls .control-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #settings-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+  }
+
+  #settings-row .debug-check {
+    margin: 0;
+  }
+
+  :is(.status-bar, .status-line) {
+    grid-area: status;
+  }
+
+  .legend {
+    grid-area: legend;
+    margin-block: 14px 4px;
+  }
+
+  /* Debug shares the sidebar height with the controls, so its label and
+     value pairs become three tiles per row. */
+  .debug-panel {
+    grid-area: debug;
+    margin-block: 12px 0;
+    padding: 12px 14px;
+  }
+
+  .debug-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .debug-stats .debug-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin: 0;
+    padding: 6px 8px;
+  }
+
+  .debug-stats .debug-row span:first-child {
+    font-size: .68rem;
+  }
+
+  .debug-stats .debug-row span:last-child {
+    font-size: .85rem;
+    text-align: start;
+  }
+
+  .debug-scores {
+    gap: 4px;
+    margin-block: 8px;
+  }
+
+  #dbg-bound-note {
+    margin-block: 0 4px;
+  }
+
+  .debug-chose {
+    padding-block: 4px 6px;
+  }
+
+  /* The footer shrinks to two quiet lines: credits, then keys and version. */
+  footer {
+    grid-area: footer;
+    align-self: end;
+    margin-block: 10px 0;
+    line-height: 1.4;
+  }
+
+  footer p {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  footer p + p::before {
+    content: " · ";
+  }
+
+  footer .keys::before {
+    content: "";
+    display: block;
+  }
+}
+
+/* Below this width the sidebar reaches under the fixed theme menu. Keep a
+   tall sidebar stack from sliding up beneath it. */
+@media (min-width: 900px) and (max-width: 1599px) and (orientation: landscape) {
+  :root {
+    --menu-clearance: 48px;
+  }
 }
 
 #settings-row {
