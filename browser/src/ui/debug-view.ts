@@ -19,13 +19,27 @@ function scoreLabel(row: ColumnScore): string {
   return Number.isInteger(row.score) ? String(row.score) : row.score.toFixed(1);
 }
 
+function paintScore(field: HTMLElement, row: ColumnScore | undefined, best: boolean): void {
+  field.textContent = row ? scoreLabel(row) : "—";
+  field.classList.toggle("best", best);
+  field.classList.toggle("x", row?.kind === "full");
+  field.classList.toggle("pos", row !== undefined && "score" in row && row.score > 0);
+  field.classList.toggle("neg", row !== undefined && "score" in row && row.score < 0);
+  field.title = row?.kind === "upper-bound" ? `Upper bound ${row.score}` : "";
+}
+
 export class DebugView {
-  private readonly scores: readonly HTMLElement[];
+  private readonly scoreSets: readonly (readonly HTMLElement[])[];
   private readonly boundNote: HTMLElement;
   private readonly evaluations: HTMLElement;
 
-  constructor(private readonly panel: HTMLElement) {
-    this.scores = [...panel.querySelectorAll<HTMLElement>("#dbg-scores .score")];
+  /** Paints column scores into the Debug panel and into the always-visible strip under the board. */
+  constructor(private readonly panel: HTMLElement, strip: HTMLElement) {
+    this.scoreSets = [
+      [...panel.querySelectorAll<HTMLElement>("#dbg-scores .score")],
+      [...strip.querySelectorAll<HTMLElement>(".ai-score")],
+    ];
+    if (this.scoreSets.some(fields => fields.length !== 7)) throw new Error("Expected seven score fields");
     const note = panel.querySelector<HTMLElement>("#dbg-bound-note");
     if (!note) throw new Error("Missing column score legend");
     this.boundNote = note;
@@ -56,12 +70,10 @@ export class DebugView {
     this.evaluations.textContent = result ? `${result.evaluations.toLocaleString()} positions evaluated` : "";
     this.boundNote.hidden = !diagnostics?.columns.some(row => row.kind === "upper-bound");
 
-    for (const [column, field] of this.scores.entries()) {
-      const row = diagnostics?.columns.find(row => row.column === column);
-      field.textContent = row ? scoreLabel(row) : "—";
-      field.classList.toggle("best", result?.column === column);
-      field.classList.toggle("x", row?.kind === "full");
-      field.title = row?.kind === "upper-bound" ? `Upper bound ${row.score}` : "";
+    for (const fields of this.scoreSets) {
+      for (const [column, field] of fields.entries()) {
+        paintScore(field, diagnostics?.columns.find(row => row.column === column), result?.column === column);
+      }
     }
   }
 }

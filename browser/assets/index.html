@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect 4</title>
+    <script>
+        // Set the colour mode before the first paint. ui/color-mode.ts owns the
+        // same storage key and keeps the mode in step after load.
+        (() => {
+            let mode = null;
+            try { mode = localStorage.getItem("connect4-color-mode"); } catch {}
+            if (mode !== "light" && mode !== "dark") {
+                mode = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            }
+            document.documentElement.dataset.mode = mode;
+        })();
+    </script>
+    <link href="./fonts/fonts.css" rel="stylesheet">
+    <link href="./game.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CONNECT 4</h1>
+            <p class="tagline">Runs in your browser</p>
+            <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Colour mode">
+                <button type="button" data-mode="light" aria-pressed="false">☀ Light</button>
+                <button type="button" data-mode="dark" aria-pressed="false">☾ Dark</button>
+            </div>
+        </header>
+
+        <div class="controls">
+            <button type="button" class="btn mobile-only" id="restart-game" hidden>New Game</button>
+            <button type="button" class="btn" id="new-game">New Game</button>
+            <button type="button" class="mobile-only disclosure" id="game-settings-toggle" aria-expanded="false" aria-controls="settings-row">Game settings</button>
+            <button type="button" class="mobile-only disclosure" id="mobile-debug-toggle" aria-expanded="false" aria-controls="debug-panel">AI Debug</button>
+            <div class="settings-row" id="settings-row">
+                <div class="setting-group">
+                    <span class="setting-label">First</span>
+                    <label class="mobile-only" for="ai-first-toggle">First move</label>
+                    <div class="toggle-container">
+                        <span class="toggle-label active" id="label-you">You</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="ai-first-toggle" aria-label="Computer moves first">
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span class="toggle-label" id="label-ai">AI</span>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <span class="setting-label">Depth</span>
+                    <label class="mobile-only" for="depth">Search depth</label>
+                    <select id="depth" class="depth-select" aria-label="Maximum search depth" aria-describedby="depth-help">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10" selected>10</option>
+                        <option value="11">11</option>
+                    </select>
+                </div>
+                <p class="mobile-only" id="depth-help">How many moves ahead the AI can look.</p>
+                <label class="search-time-limit">
+                    <input type="checkbox" role="switch" id="search-time-limit" checked aria-describedby="search-time-limit-help">
+                    <span>Time limit</span><small id="search-time-limit-help"></small>
+                </label>
+                <label class="debug-check"><input type="checkbox" id="debug-mode"><span>Debug</span></label>
+            </div>
+        </div>
+
+        <div class="board-wrapper">
+            <div class="board" id="board"></div>
+            <div class="columns">
+                <span class="col-num" data-col="0">1</span>
+                <span class="col-num" data-col="1">2</span>
+                <span class="col-num" data-col="2">3</span>
+                <span class="col-num" data-col="3">4</span>
+                <span class="col-num" data-col="4">5</span>
+                <span class="col-num" data-col="5">6</span>
+                <span class="col-num" data-col="6">7</span>
+            </div>
+            <div class="ai-strip">
+                <p class="ai-strip-caption">AI’s view of its last move</p>
+                <div class="ai-strip-scores" id="ai-strip-scores">
+                    <span class="ai-score">—</span>
+                    <span class="ai-score">—</span>
+                    <span class="ai-score">—</span>
+                    <span class="ai-score">—</span>
+                    <span class="ai-score">—</span>
+                    <span class="ai-score">—</span>
+                    <span class="ai-score">—</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <span class="status" id="status" role="status"><span class="spinner" id="spinner"></span><span id="status-text">Press New Game to start</span></span>
+            <span class="stats" id="stats"></span>
+            <button type="button" class="btn" id="retry-search" hidden>Retry</button>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item"><span class="legend-dot player"></span><span>You</span></div>
+            <div class="legend-item"><span class="legend-dot ai"></span><span>AI</span></div>
+        </div>
+
+        <div class="debug-panel" id="debug-panel">
+            <div class="debug-stats">
+                <div class="debug-row"><span>Completed depth</span><span id="dbg-depth">—</span></div>
+                <div class="debug-row"><span>Instant Win</span><span id="dbg-win">—</span></div>
+                <div class="debug-row"><span>Must Block</span><span id="dbg-block">—</span></div>
+            </div>
+            <div class="debug-scores" id="dbg-scores">
+                <div class="debug-col"><div class="num">1</div><div class="score">—</div></div>
+                <div class="debug-col"><div class="num">2</div><div class="score">—</div></div>
+                <div class="debug-col"><div class="num">3</div><div class="score">—</div></div>
+                <div class="debug-col"><div class="num">4</div><div class="score">—</div></div>
+                <div class="debug-col"><div class="num">5</div><div class="score">—</div></div>
+                <div class="debug-col"><div class="num">6</div><div class="score">—</div></div>
+                <div class="debug-col"><div class="num">7</div><div class="score">—</div></div>
+            </div>
+            <p id="dbg-bound-note" hidden>≤ means the score may be lower.</p>
+            <div class="debug-chose">AI Chose: <span id="dbg-chose">—</span></div>
+            <div class="debug-stats">
+                <div class="debug-row"><span>Search time</span><span id="dbg-time">—</span></div>
+                <div class="debug-row"><span>Round trip</span><span id="dbg-round-trip">—</span></div>
+                <div class="debug-row"><span>Completion</span><span id="dbg-reason">—</span></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Original Lisp engine by Andrew McDonald</p>
+            <p>Minimax with α-β pruning</p>
+            <p class="keys">1-7 drop · ← → select · enter confirm</p>
+            <p class="version">v3.2</p>
+        </footer>
+    </div>
+
+    <script type="module" src="./ui/game-page.js"></script>
+</body>
+</html>

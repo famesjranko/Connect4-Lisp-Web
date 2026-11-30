@@ -12,9 +12,11 @@ npm --prefix browser run build
 Serve `dist/browser/` with any static HTTP host. Use it as the document
 root or mount it under a path such as `/games/connect4/`. Serve `.js` files
 as JavaScript and `.woff2` files as `font/woff2`. Open the HTTP URL in a
-browser that supports module workers. The entry point, `index.html`, opens
-the Sunset theme. The build includes all eight themes and their Latin
-webfonts.
+browser that supports module workers. The entry point is `index.html`.
+The build copies [assets/](assets/) and adds the compiled JavaScript. The
+assets are the page, its stylesheet, the Latin Quicksand webfont, and a
+Cloudflare `_redirects` file that sends the old theme URLs, such as
+`/neon`, to the game.
 
 ## Cloudflare Pages deployments
 
@@ -45,10 +47,15 @@ summary has the Pages URL.
 
 ## Gameplay and search
 
-On a phone the board appears above the controls. Open Game settings to
-choose the first player and search depth. AI Debug opens separately and
-stays open across moves. On desktop, use the Debug checkbox. The controls
-include New Game and Resign. Press N to start a new game from the keyboard.
+On a wide landscape screen the board is on the left and the controls,
+status, and Debug are in a sidebar on the right. On a phone the board
+appears above the controls. Open Game settings to choose the first player
+and search depth. AI Debug opens separately and stays open across moves.
+On desktop, use the Debug checkbox. The controls include New Game and
+Resign. Press N to start a new game from the keyboard. The Light and Dark
+buttons at the top right switch the colour mode. The game follows the
+system setting until you pick one, and then the browser remembers the
+choice.
 
 The depth selector defaults to 10 and goes up to 11. Time limit is on by
 default and sets a 3-second search budget per AI move. With the limit on,
@@ -63,7 +70,12 @@ then for an opponent win it can block. It takes the first applicable move
 in centre-first order and skips depth search. Debug shows the reason and
 displays a dash for the completed depth. For searched moves, Debug shows column
 scores, the chosen move, completed depth, and timings. A score marked `≤`
-is an upper bound from a pruned search.
+is an upper bound from a pruned search. Positive scores are green and
+negative scores are red.
+
+A strip under the board always shows the column scores from the AI's last
+move and highlights the column it chose. On a phone, Debug shows its
+values as small tiles to keep the panel short.
 
 ## Source map
 
@@ -74,8 +86,10 @@ is an upper bound from a pruned search.
 | [search-protocol.ts](src/game/search-protocol.ts) and [worker.ts](src/game/worker.ts) | Validate messages and execute search in a dedicated worker. |
 | [worker-client.ts](src/game/worker-client.ts) | Start and cancel searches and handle worker failures. |
 | [controller.ts](src/game/controller.ts) | Own the move history, turn state, and request lifecycle. |
+| [index.html](assets/index.html) and [game.css](assets/game.css) | Lay out the game page in light and dark. |
 | [game-page.ts](src/ui/game-page.ts) and [board-view.ts](src/ui/board-view.ts) | Bind controls and render game state. |
-| [build-themes.ts](scripts/build-themes.ts) | Generate browser versions of the existing theme pages. |
+| [color-mode.ts](src/ui/color-mode.ts) | Switch and remember the colour mode. |
+| [copy-assets.ts](scripts/copy-assets.ts) | Copy the page, stylesheet, font, and redirects into the build. |
 
 The controller derives each position from the move history. Each search
 gets a snapshot and runs on its own board in the worker. Reset or
@@ -92,8 +106,10 @@ npm --prefix browser run check
 ```
 
 The Chromium suite serves the build under a URL subpath. It plays a win and
-draw from the keyboard, exercises all eight themes at 1366 px and 390 px,
-and tests computer-first play, reset, and retry after a worker load failure.
+draw from the keyboard, plays at 1366 px and 390 px, and tests
+computer-first play, reset, and retry after a worker load failure. It
+checks the colour mode, the score strip and its colours, and that the
+board and a filled Debug panel fit side by side on laptop screens.
 It also checks the phone layout and the Debug output for an immediate block.
 The CPU checks compare fixed-depth search with the saved sequential Lisp
 fixture and seeded corpus.

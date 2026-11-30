@@ -1,0 +1,17 @@
+# The game used to ship one page per theme. Send old links to the game.
+/sunset         /  301
+/sunset.html    /  301
+/modern         /  301
+/modern.html    /  301
+/arcade         /  301
+/arcade.html    /  301
+/terminal       /  301
+/terminal.html  /  301
+/neon           /  301
+/neon.html      /  301
+/paper          /  301
+/paper.html     /  301
+/midnight       /  301
+/midnight.html  /  301
+/hacker         /  301
+/hacker.html    /  301

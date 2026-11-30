@@ -234,45 +234,340 @@ test("a failed worker can be retried from the board at the time it failed", asyn
   }
 });
 
-test("every theme can be opened and played at desktop and phone widths", async () => {
-  // Given the theme menu on the default static page.
-  await openGame();
-  const themes = await page.locator("#theme-dropdown option").evaluateAll(options =>
-    options.map(option => (option as HTMLOptionElement).value)
-  );
-
-  // When each theme is selected at both viewport sizes.
+test("the game can be played at desktop and phone widths", async () => {
   for (const width of [1366, 390]) {
+    // Given the game at desktop or phone width.
     await page.setViewportSize({ width, height: 844 });
-    for (const theme of themes) {
-      await page.locator("#theme-dropdown").selectOption(theme);
-      await page.waitForURL(baseURL + theme);
-      if (width === 390) {
-        await page.locator("#game-settings-toggle").click();
-        const toggle = await page.locator("label.toggle-switch").boundingBox();
-        const depth = await page.locator("#depth").boundingBox();
-        assert(toggle && depth && toggle.x + toggle.width < depth.x && Math.abs(toggle.y - depth.y) < 20, theme);
-      }
-      await page.locator("#depth").selectOption("1");
-      await page.locator("#new-game").click();
-      await page.keyboard.press("ArrowLeft");
-      await page.keyboard.press("Enter");
-      await waitForStatus("Your turn");
+    await openGame();
+    if (width === 390) {
+      await page.locator("#game-settings-toggle").click();
+      const toggle = await page.locator("label.toggle-switch").boundingBox();
+      const depth = await page.locator("#depth").boundingBox();
+      assert(toggle && depth && toggle.x + toggle.width < depth.x && Math.abs(toggle.y - depth.y) < 20);
+    }
+    await page.locator("#depth").selectOption("1");
 
-      // Then the board renders both moves and the theme picker clears the title at phone width.
-      assert.equal(await page.locator(".cell.player, .cell.ai").count(), 2, theme);
-      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), theme);
-      if (width === 390) {
-        const picker = await page.locator(".theme-select").boundingBox();
-        const title = await page.locator("h1").boundingBox();
-        assert(picker && title && title.x + title.width <= picker.x, theme);
-        const board = await page.locator("#board").boundingBox();
-        const action = await page.locator("#new-game").boundingBox();
-        assert(board && action && board.y + board.height <= action.y, theme);
-      }
+    // When the player starts a game and drops a token from the keyboard.
+    await page.locator("#new-game").click();
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("Enter");
+    await waitForStatus("Your turn");
+
+    // Then the board shows both moves and the page does not scroll sideways.
+    assert.equal(await page.locator(".cell.player, .cell.ai").count(), 2, `at ${width}px`);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `at ${width}px`);
+    // And, at phone width, the colour-mode toggle clears the title and the board sits above New Game.
+    if (width === 390) {
+      const toggle = await page.locator("#mode-toggle").boundingBox();
+      const title = await page.locator("h1").boundingBox();
+      assert(toggle && title && title.x + title.width <= toggle.x);
+      const board = await page.locator("#board").boundingBox();
+      const action = await page.locator("#new-game").boundingBox();
+      assert(board && action && board.y + board.height <= action.y);
     }
   }
-  assert.equal(themes.length, 8);
+});
+
+test("the colour mode follows the system setting until the player picks one", async () => {
+  for (const colorScheme of ["light", "dark"] as const) {
+    // Given a first visit from a system set to light or dark.
+    const context = await browser.newContext({ colorScheme });
+    try {
+      const visitor = await context.newPage();
+
+      // When the game opens.
+      await visitor.goto(baseURL);
+      await visitor.locator(".cell").last().waitFor();
+
+      // Then the page uses the system mode and the matching button is pressed.
+      assert.equal(await visitor.evaluate(() => document.documentElement.dataset.mode), colorScheme);
+      assert.equal(await visitor.locator('#mode-toggle [aria-pressed="true"]').getAttribute("data-mode"), colorScheme);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
+test("a picked colour mode overrides the system setting and survives a reload", async () => {
+  // Given a first visit from a system set to dark.
+  const context = await browser.newContext({ colorScheme: "dark" });
+  try {
+    const visitor = await context.newPage();
+    await visitor.goto(baseURL);
+    await visitor.locator(".cell").last().waitFor();
+    const darkText = await visitor.evaluate(() => getComputedStyle(document.body).color);
+
+    // When the player picks Light and reloads the page.
+    await visitor.locator('#mode-toggle [data-mode="light"]').click();
+    await visitor.reload();
+    await visitor.locator(".cell").last().waitFor();
+
+    // Then the page stays light with Light pressed.
+    assert.equal(await visitor.evaluate(() => document.documentElement.dataset.mode), "light");
+    assert.equal(await visitor.locator('#mode-toggle [aria-pressed="true"]').getAttribute("data-mode"), "light");
+    // And the light colours apply.
+    assert.equal(await visitor.evaluate(() => getComputedStyle(document.body).color), "rgb(29, 35, 64)");
+    assert.notEqual(darkText, "rgb(29, 35, 64)");
+  } finally {
+    await context.close();
+  }
+});
+
+test("text on the orange buttons meets 4.5:1 contrast in both colour modes", async () => {
+  for (const colorScheme of ["light", "dark"] as const) {
+    // Given the game in light or dark mode.
+    const context = await browser.newContext({ colorScheme });
+    try {
+      const visitor = await context.newPage();
+      await visitor.goto(baseURL);
+      await visitor.locator(".cell").last().waitFor();
+
+      // When the contrast of each button's text against every colour of its gradient is measured.
+      const ratios = await visitor.locator('#new-game, #mode-toggle [aria-pressed="true"]').evaluateAll(buttons => {
+        const channels = (colour: string) => colour.match(/[\d.]+/g)!.slice(0, 3).map(Number);
+        const luminance = (colour: string) => {
+          const [r, g, b] = channels(colour).map(value => {
+            const c = value / 255;
+            return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+        };
+        return buttons.map(button => {
+          const style = getComputedStyle(button);
+          const stops = style.backgroundImage.match(/rgba?\([^)]+\)/g) ?? [];
+          const text = luminance(style.color);
+          return Math.min(...stops.map(stop => {
+            const [light, dark] = [text, luminance(stop)].sort((a, b) => b - a);
+            return (light! + 0.05) / (dark! + 0.05);
+          }));
+        });
+      });
+
+      // Then both buttons reach at least 4.5:1 on every gradient colour.
+      assert.equal(ratios.length, 2);
+      for (const ratio of ratios) assert(ratio >= 4.5, `Contrast ${ratio.toFixed(2)}:1 in ${colorScheme} mode`);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
+/** Lists visible text below WCAG AA contrast: 4.5:1, or 3:1 for large text. Disabled settings are exempt. */
+async function lowContrastText(target: Page): Promise<string[]> {
+  return target.evaluate(() => {
+    type Colour = { r: number; g: number; b: number; a: number };
+    const parse = (value: string): Colour => {
+      const [r = 0, g = 0, b = 0, a = 1] = (value.match(/[\d.]+/g) ?? []).map(Number);
+      return { r, g, b, a };
+    };
+    const stops = (image: string) => (image.match(/rgba?\([^)]+\)/g) ?? []).map(parse);
+    const over = (top: Colour, under: Colour): Colour => ({
+      r: top.r * top.a + under.r * (1 - top.a),
+      g: top.g * top.a + under.g * (1 - top.a),
+      b: top.b * top.a + under.b * (1 - top.a),
+      a: 1,
+    });
+    const luminance = ({ r, g, b }: Colour) => {
+      const channel = (value: number) => {
+        const c = value / 255;
+        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+    };
+    const ratio = (a: Colour, b: Colour) => {
+      const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+      return (light! + 0.05) / (dark! + 0.05);
+    };
+    // Every colour the text can sit on: the page gradient, then each ancestor's fill.
+    const backdrops = (element: Element) => {
+      const chain: Element[] = [];
+      for (let node: Element | null = element; node && node !== document.body; node = node.parentElement) chain.unshift(node);
+      let colours = stops(getComputedStyle(document.body).backgroundImage);
+      for (const node of chain) {
+        const style = getComputedStyle(node);
+        if (style.backgroundClip === "text") continue;
+        const fills = stops(style.backgroundImage);
+        if (fills.length > 0) colours = fills.flatMap(fill => colours.map(base => over(fill, base)));
+        const fill = parse(style.backgroundColor);
+        if (fill.a > 0) colours = colours.map(base => over(fill, base));
+      }
+      return colours;
+    };
+    const failures: string[] = [];
+    for (const element of document.querySelectorAll("body *")) {
+      const hasText = [...element.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
+      const box = element.getBoundingClientRect();
+      if (!hasText || box.width === 0 || box.height === 0) continue;
+      if (element.closest(".settings-row.locked .setting-group, .search-time-limit:has(input:disabled)")) continue;
+      const style = getComputedStyle(element);
+      let opacity = 1;
+      for (let node: Element | null = element; node; node = node.parentElement) opacity *= Number(getComputedStyle(node).opacity);
+      const size = parseFloat(style.fontSize);
+      const large = size >= 24 || (Number(style.fontWeight) >= 700 && size >= 18.66);
+      const inks = style.backgroundClip === "text" ? stops(style.backgroundImage) : [parse(style.color)];
+      let worst = Infinity;
+      for (const ink of inks) {
+        for (const backdrop of backdrops(element)) worst = Math.min(worst, ratio(over({ ...ink, a: ink.a * opacity }, backdrop), backdrop));
+      }
+      if (worst < (large ? 3 : 4.5)) failures.push(`"${element.textContent?.trim().slice(0, 30)}" ${worst.toFixed(2)}:1`);
+    }
+    return failures;
+  });
+}
+
+test("all visible text meets WCAG AA contrast in both colour modes", async () => {
+  for (const colorScheme of ["light", "dark"] as const) {
+    // Given a laptop screen in light or dark mode with Debug open.
+    const context = await browser.newContext({ colorScheme, viewport: { width: 1730, height: 857 }, reducedMotion: "reduce" });
+    try {
+      const visitor = await context.newPage();
+      await visitor.goto(baseURL);
+      await visitor.locator(".cell").last().waitFor();
+      await visitor.locator("#depth").selectOption("3");
+      await visitor.locator("#search-time-limit").uncheck();
+      await visitor.locator("#debug-mode").check();
+      await visitor.locator("#new-game").click();
+
+      // When the player reaches a position with positive, negative, and chosen scores.
+      for (const key of "317544") {
+        await visitor.waitForFunction(() => document.querySelector("#status-text")?.textContent === "Your turn");
+        await visitor.keyboard.press(key);
+      }
+      await visitor.waitForFunction(() => document.querySelector("#status-text")?.textContent === "Your turn");
+
+      // Then no visible text falls below its contrast target.
+      assert.deepEqual(await lowContrastText(visitor), [], `${colorScheme} mode`);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
+// 1730x857 is the 1903x943 laptop that first showed the overflow, at 110% zoom.
+const laptops = [
+  { width: 1366, height: 768 },
+  { width: 1730, height: 857 },
+  { width: 1903, height: 943 },
+];
+
+for (const { width, height } of laptops) {
+  test(`the board and a filled Debug panel fit side by side at ${width}x${height}`, async () => {
+    // Given a laptop screen and an untimed depth-four game with Debug open.
+    await page.setViewportSize({ width, height });
+    await openGame();
+    await page.locator("#depth").selectOption("4");
+    await page.locator("#search-time-limit").uncheck();
+    await page.locator("#debug-mode").check();
+    await page.locator("#new-game").click();
+
+    // When the player moves and the AI answers.
+    await waitForStatus("Your turn");
+    await page.keyboard.press("4");
+    await waitForStatus("Your turn");
+
+    // Then the whole board, the status, and the filled Debug panel are on screen without scrolling.
+    const layout = await page.evaluate(() => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+      return {
+        board: box("#board"),
+        columns: box(".columns"),
+        controls: box(".controls"),
+        status: box("#status"),
+        debug: box("#debug-panel"),
+        menu: box("#mode-toggle"),
+        content: [".board-wrapper", "header", ".controls", "#status", ".legend", "#debug-panel"].map(box),
+        scrollWidth: document.documentElement.scrollWidth,
+      };
+    });
+    assert(layout.board.top >= 0 && layout.columns.bottom <= height, "Board is off screen");
+    assert(layout.status.bottom <= height, "Status is off screen");
+    assert(layout.debug.bottom <= height, "Debug is off screen");
+    // And the board stays large and sits to the left of the controls.
+    assert(layout.board.height >= height * 0.6, `Board is only ${Math.round(layout.board.height)}px tall`);
+    assert(layout.board.right <= layout.controls.left, "Board is not beside the controls");
+    // And the page does not scroll sideways.
+    assert(layout.scrollWidth <= width, "Page scrolls sideways");
+    // And the fixed colour-mode toggle covers none of the game content.
+    const { menu } = layout;
+    const covered = layout.content.some(box =>
+      box.left < menu.right && box.right > menu.left && box.top < menu.bottom && box.bottom > menu.top);
+    assert(!covered, "Colour-mode toggle covers content");
+  });
+}
+
+test("Debug shows long score bounds without truncating them in the desktop sidebar", async () => {
+  // Given Debug open in the desktop sidebar and an untimed depth-three game.
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await openGame();
+  await page.locator("#depth").selectOption("3");
+  await page.locator("#search-time-limit").uncheck();
+  await page.locator("#debug-mode").check();
+  await page.locator("#new-game").click();
+
+  // When the player reaches a position with a forced loss in one of the searched branches.
+  for (const key of "317544") {
+    await waitForStatus("Your turn");
+    await page.keyboard.press(key);
+  }
+  await waitForStatus("Your turn");
+
+  // Then the terminal-score bound and the other column scores fit their cells in Debug and the strip.
+  const scores = page.locator("#dbg-scores .score, .ai-score");
+  assert((await scores.allInnerTexts()).includes("≤-50k"));
+  assert(await scores.evaluateAll(fields => fields.every(field => field.scrollWidth <= field.clientWidth)));
+});
+
+async function playToMixedScores(): Promise<void> {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await openGame();
+  await page.locator("#depth").selectOption("3");
+  await page.locator("#search-time-limit").uncheck();
+  await page.locator("#new-game").click();
+  for (const key of "317544") {
+    await waitForStatus("Your turn");
+    await page.keyboard.press(key);
+  }
+  await waitForStatus("Your turn");
+}
+
+test("the strip under the board shows the AI's last scores with Debug closed", async () => {
+  // Given a depth-three game with Debug closed.
+  // When the player reaches a position where the AI's column scores differ.
+  await playToMixedScores();
+
+  // Then the strip is visible while Debug stays hidden.
+  assert.equal(await page.locator("#debug-panel").isVisible(), false);
+  assert.equal(await page.locator("#ai-strip-scores").isVisible(), true);
+  // And the strip shows the same seven scores as Debug.
+  const strip = await page.locator(".ai-score").allTextContents();
+  assert.deepEqual(strip, await page.locator("#dbg-scores .score").allTextContents());
+  assert(strip.includes("≤-50k"));
+  // And it highlights the column the AI chose.
+  const chosen = Number((await page.locator("#dbg-chose").textContent())?.replace("Column ", ""));
+  assert.equal(await page.locator(".ai-score.best").count(), 1);
+  assert.equal(await page.locator(".ai-score").nth(chosen - 1).evaluate(field => field.classList.contains("best")), true);
+});
+
+test("scores show green when positive and red when negative", async () => {
+  // Given dark mode and a depth-three game.
+  await page.emulateMedia({ colorScheme: "dark" });
+  try {
+    // When the player reaches a position with positive and negative scores and opens Debug.
+    await playToMixedScores();
+    await page.locator("#debug-mode").check();
+
+    // Then each score except the AI's choice is green above zero and red below it, in the strip and Debug.
+    const colours = await page.locator("#dbg-scores .score, .ai-score").evaluateAll(fields => fields
+      .filter(field => !field.classList.contains("best"))
+      .map(field => [field.textContent ?? "", getComputedStyle(field).color] as const));
+    const negative = colours.filter(([text]) => /^≤?-/.test(text));
+    const positive = colours.filter(([text]) => /^≤?[1-9]/.test(text));
+    assert(negative.length > 0 && positive.length > 0, "Expected both positive and negative scores");
+    for (const [text, colour] of negative) assert.equal(colour, "rgb(248, 113, 113)", `${text} is not red`);
+    for (const [text, colour] of positive) assert.equal(colour, "rgb(74, 222, 128)", `${text} is not green`);
+  } finally {
+    await page.emulateMedia({ colorScheme: null });
+  }
 });
 
 test("mobile Debug stays open and shows the scores for the next completed move", async () => {
@@ -295,29 +590,26 @@ test("mobile Debug stays open and shows the scores for the next completed move",
   assert.match(await page.locator("#dbg-round-trip").innerText(), /^\d+\.\d ms$/);
 });
 
-test("desktop players can scroll to the timing rows in Hacker and Midnight", async () => {
-  // Given short desktop viewports in the two themes that use fixed backgrounds.
-  await page.setViewportSize({ width: 1366, height: 768 });
-  for (const theme of ["hacker", "midnight"]) {
-    await page.goto(baseURL + theme + ".html");
-    await page.locator(".cell").last().waitFor();
-    await page.locator("#debug-mode").check();
+test("desktop players can scroll to the timing rows on a short screen", async () => {
+  // Given a desktop viewport too short for the sidebar with Debug open.
+  await page.setViewportSize({ width: 1366, height: 600 });
+  await openGame();
+  await page.locator("#debug-mode").check();
 
-    // When the player scrolls down to see Debug.
-    await page.mouse.wheel(0, 700);
+  // When the player scrolls down to see Debug.
+  await page.mouse.wheel(0, 700);
 
-    // Then the round-trip row is inside the viewport.
-    await page.waitForFunction(() => {
-      const row = document.querySelector("#dbg-round-trip")?.getBoundingClientRect();
-      return row && row.top >= 0 && row.bottom <= innerHeight && window.scrollY > 0;
-    });
-  }
+  // Then the round-trip row is inside the viewport.
+  await page.waitForFunction(() => {
+    const row = document.querySelector("#dbg-round-trip")?.getBoundingClientRect();
+    return row && row.top >= 0 && row.bottom <= innerHeight && window.scrollY > 0;
+  });
 });
 
-test("Terminal shows long score bounds without truncating them on a phone", async () => {
-  // Given AI Debug open in Terminal at phone width and depth three.
+test("Debug shows long score bounds without truncating them on a phone", async () => {
+  // Given AI Debug open at phone width and depth three.
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(baseURL + "terminal.html");
+  await openGame();
   await page.locator("#game-settings-toggle").click();
   await page.locator("#depth").selectOption("3");
   await page.locator("#game-settings-toggle").click();
@@ -331,8 +623,8 @@ test("Terminal shows long score bounds without truncating them on a phone", asyn
   }
   await waitForStatus("Your turn");
 
-  // Then the terminal-score bounds and the other column scores fit their cells.
-  const scores = page.locator("#dbg-scores .score");
+  // Then the terminal-score bound and the other column scores fit their cells in Debug and the strip.
+  const scores = page.locator("#dbg-scores .score, .ai-score");
   assert((await scores.allInnerTexts()).includes("≤-50k"));
   assert(await scores.evaluateAll(fields => fields.every(field => field.scrollWidth <= field.clientWidth)));
 });
@@ -395,14 +687,14 @@ test("a forced desktop viewport on a phone fills the screen without moving the c
     hasTouch: true,
   });
   try {
-    await phone.route("**/sunset.html", async route => {
+    await phone.route(baseURL, async route => {
       const response = await route.fetch();
       const body = (await response.text()).replace("width=device-width, initial-scale=1.0", "width=980");
       await route.fulfill({ response, body });
     });
 
     // When the desktop layout opens.
-    await phone.goto(baseURL + "sunset.html");
+    await phone.goto(baseURL);
     await phone.locator(".cell").last().waitFor();
 
     // Then the board occupies most of the visible width, below the game controls.

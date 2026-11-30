@@ -3,6 +3,7 @@ import { isColumn } from "../game/rules.js";
 import { SEARCH_BUDGET_MS } from "../game/search-protocol.js";
 import { WorkerSearchClient } from "../game/worker-client.js";
 import { BoardView } from "./board-view.js";
+import { bindColorMode } from "./color-mode.js";
 import { DebugView } from "./debug-view.js";
 
 function element<K extends keyof HTMLElementTagNameMap>(id: string, tag: K): HTMLElementTagNameMap[K] {
@@ -12,6 +13,7 @@ function element<K extends keyof HTMLElementTagNameMap>(id: string, tag: K): HTM
   return node as HTMLElementTagNameMap[K];
 }
 
+bindColorMode(element("mode-toggle", "div"));
 const newGameButton = element("new-game", "button");
 const newGameLabel = newGameButton.textContent;
 const restartButton = element("restart-game", "button");
@@ -29,7 +31,7 @@ const initialStatus = statusText.textContent;
 const spinner = element("spinner", "span");
 const stats = element("stats", "span");
 const debug = element("debug-mode", "input");
-const debugView = new DebugView(element("debug-panel", "div"));
+const debugView = new DebugView(element("debug-panel", "div"), element("ai-strip-scores", "div"));
 const controller = new GameController(new WorkerSearchClient(), render);
 const boardElement = element("board", "div");
 boardElement.tabIndex = -1;
