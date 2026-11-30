@@ -234,6 +234,23 @@ test("a failed worker can be retried from the board at the time it failed", asyn
   }
 });
 
+test("a new game searches one move ahead by default", async () => {
+  // Given a fresh page with Debug open and the search settings untouched.
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await openGame();
+  await page.locator("#debug-mode").check();
+
+  // When the player opens in the centre and the AI answers.
+  await page.locator("#new-game").click();
+  await waitForStatus("Your turn");
+  await page.keyboard.press("4");
+  await waitForStatus("Your turn");
+
+  // Then the AI searched exactly one move deep.
+  assert.equal(await page.locator("#depth").inputValue(), "1");
+  assert.equal(await page.locator("#dbg-depth").textContent(), "1 of 1");
+});
+
 test("the game can be played at desktop and phone widths", async () => {
   for (const width of [1366, 390]) {
     // Given the game at desktop or phone width.
@@ -722,18 +739,18 @@ test("phone settings explain search depth and apply both choices to the next gam
   await openGame();
   assert.equal(await page.locator("#depth-help").isVisible(), false);
 
-  // When the player opens settings, selects AI first and depth one, and turns the limit off.
+  // When the player opens settings, selects AI first and depth two, and turns the limit off.
   await page.locator("#game-settings-toggle").click();
   const depth = page.locator("#depth");
   assert.equal(await page.locator("#depth-help").isVisible(), true);
   assert.equal(await depth.getAttribute("aria-describedby"), "depth-help");
-  assert.equal(await depth.inputValue(), "10");
+  assert.equal(await depth.inputValue(), "1");
   assert.equal(await depth.locator("option").last().getAttribute("value"), "11");
   const toggle = await page.locator("label.toggle-switch").boundingBox();
   const select = await depth.boundingBox();
   assert(toggle && select && toggle.x + toggle.width < select.x && Math.abs(toggle.y - select.y) < 20);
   await page.locator("label.toggle-switch").click();
-  await depth.selectOption("1");
+  await depth.selectOption("2");
   const limit = page.getByRole("switch", { name: "Time limit" });
   assert.equal(await limit.isChecked(), true);
   assert.equal(await page.locator("#search-time-limit-help").innerText(), "3 s per AI move");
@@ -747,5 +764,5 @@ test("phone settings explain search depth and apply both choices to the next gam
   await waitForStatus("Your turn");
   assert.equal(await page.locator(".cell.ai").count(), 1);
   assert.equal(await page.locator(".cell.player").count(), 0);
-  assert.equal(await page.locator("#dbg-depth").innerText(), "1 of 1");
+  assert.equal(await page.locator("#dbg-depth").innerText(), "2 of 2");
 });

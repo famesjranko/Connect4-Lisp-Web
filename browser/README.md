@@ -57,7 +57,7 @@ buttons at the top right switch the colour mode. The game follows the
 system setting until you pick one, and then the browser remembers the
 choice.
 
-The depth selector defaults to 10 and goes up to 11. Time limit is on by
+The depth selector defaults to 1 and goes up to 11. Time limit is on by
 default and sets a 3-second search budget per AI move. With the limit on,
 the worker searches successively deeper and returns the last fully
 completed result if time runs out. If it cannot finish depth one, it
