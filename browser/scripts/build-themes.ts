@@ -24,8 +24,7 @@ function replaceOne(html: string, pattern: RegExp, replacement: string): string 
 
 function adaptTheme(source: string, theme: string): string {
   // These hooks are shared by the existing server pages. Keep their layout and CSS.
-  let html = replaceOne(source, /<html lang="en">/g, `<html lang="en" data-theme="${theme}">`);
-  html = replaceOne(html, /<script src="game-client\.js"><\/script>/g, '<script type="module" src="./ui/game-page.js"></script>');
+  let html = replaceOne(source, /<script src="game-client\.js"><\/script>/g, '<script type="module" src="./ui/game-page.js"></script>');
   html = replaceOne(html, /<link href="https:\/\/fonts\.googleapis\.com\/[^"]+" rel="stylesheet">/g, '<link href="./fonts/themes.css" rel="stylesheet">');
   html = replaceOne(html, /<div class="slot-indicator">\s*<span[^>]+>[^<]+<\/span>\s*<button[^>]+>[^<]+<\/button>\s*<\/div>/g, "");
   html = replaceOne(html, /<span class="status" id="status">/g, '<span class="status" id="status" role="status">');

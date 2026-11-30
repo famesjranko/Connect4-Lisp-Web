@@ -333,6 +333,29 @@ for (const { width, height, debugFits } of laptops) {
   });
 }
 
+test("Sunset shows long score bounds without truncating them in the desktop sidebar", async () => {
+  // Given Debug open in the desktop sidebar and an untimed depth-three game.
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto(baseURL + "sunset.html");
+  await page.locator(".cell").last().waitFor();
+  await page.locator("#depth").selectOption("3");
+  await page.locator("#search-time-limit").uncheck();
+  await page.locator("#debug-mode").check();
+  await page.locator("#new-game").click();
+
+  // When the player reaches a position with a forced loss in one of the searched branches.
+  for (const key of "317544") {
+    await waitForStatus("Your turn");
+    await page.keyboard.press(key);
+  }
+  await waitForStatus("Your turn");
+
+  // Then the terminal-score bound and the other column scores fit their cells.
+  const scores = page.locator("#dbg-scores .score");
+  assert((await scores.allInnerTexts()).includes("≤-50k"));
+  assert(await scores.evaluateAll(fields => fields.every(field => field.scrollWidth <= field.clientWidth)));
+});
+
 test("mobile Debug stays open and shows the scores for the next completed move", async () => {
   // Given a phone-width game with Debug open while settings remain collapsed.
   await page.setViewportSize({ width: 390, height: 844 });

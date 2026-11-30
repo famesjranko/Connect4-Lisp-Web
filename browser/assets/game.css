@@ -79,7 +79,7 @@ body {
   }
 
   /* Hacker draws a banner above the page. Keep it above both columns. */
-  [data-theme="hacker"] .container::before {
+  .matrix-rain + .container::before {
     grid-area: banner;
   }
 
@@ -121,7 +121,6 @@ body {
 
   #settings-row {
     flex-direction: row;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px 16px;
@@ -144,7 +143,7 @@ body {
      value pairs become three tiles per row. */
   .debug-panel {
     grid-area: debug;
-    margin-block: 12px 0;
+    margin: 12px 0 0;
     padding: 12px 14px;
   }
 
@@ -171,9 +170,15 @@ body {
     text-align: start;
   }
 
+  /* Seven score cells share the sidebar width. Bounds such as "≤-50k"
+     need almost all of each cell. */
   .debug-scores {
-    gap: 4px;
+    gap: 3px;
     margin-block: 8px;
+  }
+
+  .debug-col {
+    padding-inline: 1px;
   }
 
   #dbg-bound-note {
